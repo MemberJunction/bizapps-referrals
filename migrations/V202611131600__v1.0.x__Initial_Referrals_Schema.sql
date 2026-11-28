@@ -420,7 +420,7 @@ GO
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Practice Areas */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -469,78 +469,78 @@ GO
 
 /* SQL generated to create new application __mj_BizAppsReferrals */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[Application] WHERE [ID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2'
+      SELECT 1 FROM [${mjSchema}].[Application] WHERE [ID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[Application] ([ID], [Name], [Description], [SchemaAutoAddNewEntities], [Path], [AutoUpdatePath], [DefaultForNewUser])
+      INSERT INTO [${mjSchema}].[Application] ([ID], [Name], [Description], [SchemaAutoAddNewEntities], [Path], [AutoUpdatePath], [DefaultForNewUser])
                        VALUES ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', '__mj_BizAppsReferrals', 'Generated for schema', '__mj_BizAppsReferrals', 'mjbizappsreferrals', 1, 0)
    END;
 
 /* Adding role UI to application __mj_BizAppsReferrals */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'E0AFCCEC-6A37-EF11-86D4-000D3A4E707E'
+      SELECT 1 FROM [${mjSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'E0AFCCEC-6A37-EF11-86D4-000D3A4E707E'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[ApplicationRole]
+      INSERT INTO [${mjSchema}].[ApplicationRole]
                                  ([ApplicationID], [RoleID], [CanAccess], [CanAdmin]) VALUES
                                  ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', 'E0AFCCEC-6A37-EF11-86D4-000D3A4E707E', 1, 0)
    END;
 
 /* Adding role Developer to application __mj_BizAppsReferrals */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'DEAFCCEC-6A37-EF11-86D4-000D3A4E707E'
+      SELECT 1 FROM [${mjSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'DEAFCCEC-6A37-EF11-86D4-000D3A4E707E'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[ApplicationRole]
+      INSERT INTO [${mjSchema}].[ApplicationRole]
                                  ([ApplicationID], [RoleID], [CanAccess], [CanAdmin]) VALUES
                                  ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', 'DEAFCCEC-6A37-EF11-86D4-000D3A4E707E', 1, 1)
    END;
 
 /* Adding role Integration to application __mj_BizAppsReferrals */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'DFAFCCEC-6A37-EF11-86D4-000D3A4E707E'
+      SELECT 1 FROM [${mjSchema}].[ApplicationRole] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' AND [RoleID] = 'DFAFCCEC-6A37-EF11-86D4-000D3A4E707E'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[ApplicationRole]
+      INSERT INTO [${mjSchema}].[ApplicationRole]
                                  ([ApplicationID], [RoleID], [CanAccess], [CanAdmin]) VALUES
                                  ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', 'DFAFCCEC-6A37-EF11-86D4-000D3A4E707E', 1, 0)
    END;
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Practice Areas to application ID: 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', 'c6a1d082-6230-40dc-ba5c-7cee7ea820af', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2'), GETUTCDATE(), GETUTCDATE());
+                                    ('e66ee2f8-d87b-49c7-ab5c-c6284163aef2', 'c6a1d082-6230-40dc-ba5c-7cee7ea820af', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'e66ee2f8-d87b-49c7-ab5c-c6284163aef2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Practice Areas for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Practice Areas for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Practice Areas for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c6a1d082-6230-40dc-ba5c-7cee7ea820af' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Jurisdictions */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -588,40 +588,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Jurisdictions to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'b6923104-236c-4100-ba23-c4ac354b47a8', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'b6923104-236c-4100-ba23-c4ac354b47a8', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Jurisdictions for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Jurisdictions for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Jurisdictions for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b6923104-236c-4100-ba23-c4ac354b47a8' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Referral Tiers */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -669,40 +669,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Referral Tiers to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '48baf761-cb15-47b8-be87-c6d1b54f25f6', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '48baf761-cb15-47b8-be87-c6d1b54f25f6', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Tiers for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Tiers for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Tiers for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('48baf761-cb15-47b8-be87-c6d1b54f25f6' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Professional Profiles */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -750,40 +750,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Professional Profiles to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '7492a921-ffcf-4a3e-b59a-56c88d16dde1', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '7492a921-ffcf-4a3e-b59a-56c88d16dde1', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Profiles for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Profiles for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Profiles for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7492a921-ffcf-4a3e-b59a-56c88d16dde1' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Professional Practice Areas */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -831,40 +831,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Professional Practice Areas to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'fbe2e751-72f9-4136-9b77-755c1d192185', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'fbe2e751-72f9-4136-9b77-755c1d192185', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Practice Areas for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Practice Areas for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Practice Areas for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('fbe2e751-72f9-4136-9b77-755c1d192185' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Professional Jurisdictions */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -912,40 +912,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Professional Jurisdictions to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '9210d51b-1131-4c40-80df-62dc5799affb', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '9210d51b-1131-4c40-80df-62dc5799affb', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Jurisdictions for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Jurisdictions for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Jurisdictions for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('9210d51b-1131-4c40-80df-62dc5799affb' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Referral Requests */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -993,40 +993,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Referral Requests to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'c1cebbe7-15e6-4134-b303-96f38d585f65', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'c1cebbe7-15e6-4134-b303-96f38d585f65', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Requests for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Requests for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Requests for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('c1cebbe7-15e6-4134-b303-96f38d585f65' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Conflict Check Parties */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -1074,40 +1074,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Conflict Check Parties to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'b932cd45-c00e-4c73-a21f-fae50020af94', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', 'b932cd45-c00e-4c73-a21f-fae50020af94', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Conflict Check Parties for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Conflict Check Parties for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Conflict Check Parties for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('b932cd45-c00e-4c73-a21f-fae50020af94' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Referral Assignments */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -1155,40 +1155,40 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Referral Assignments to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '7eb379c8-6c97-4640-b0aa-94f0874f4182', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '7eb379c8-6c97-4640-b0aa-94f0874f4182', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Assignments for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Assignments for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Assignments for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('7eb379c8-6c97-4640-b0aa-94f0874f4182' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to create new entity MJ_BizApps_Referrals: Referral Feedbacks */
 
-      INSERT INTO [${flyway:defaultSchema}].[Entity] (
+      INSERT INTO [${mjSchema}].[Entity] (
          [ID],
          [Name],
          [DisplayName],
@@ -1236,34 +1236,34 @@ INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
       );
 
 /* SQL generated to add entity MJ_BizApps_Referrals: Referral Feedbacks to application ID: 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2' */
-INSERT INTO [${flyway:defaultSchema}].[ApplicationEntity]
+INSERT INTO [${mjSchema}].[ApplicationEntity]
                                     ([ApplicationID], [EntityID], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt]) VALUES
-                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '21b34f7d-822b-4ba5-985c-52215d3ddb9d', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${flyway:defaultSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
+                                    ('E66EE2F8-D87B-49C7-AB5C-C6284163AEF2', '21b34f7d-822b-4ba5-985c-52215d3ddb9d', (SELECT COALESCE(MAX([Sequence]),0)+1 FROM [${mjSchema}].[ApplicationEntity] WHERE [ApplicationID] = 'E66EE2F8-D87B-49C7-AB5C-C6284163AEF2'), GETUTCDATE(), GETUTCDATE());
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Feedbacks for role UI */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 0, 0, 0, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier) AND [RoleID] = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Feedbacks for role Developer */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier) AND [RoleID] = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
 /* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Feedbacks for role Integration */
-INSERT INTO [${flyway:defaultSchema}].[EntityPermission]
+INSERT INTO [${mjSchema}].[EntityPermission]
                 ([EntityID], [RoleID], [Type], [CanRead], [CanCreate], [CanUpdate], [CanDelete], [__mj_CreatedAt], [__mj_UpdatedAt])
               SELECT CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier), 'Allow', 1, 1, 1, 1, GETUTCDATE(), GETUTCDATE()
               WHERE NOT EXISTS (
-                SELECT 1 FROM [${flyway:defaultSchema}].[EntityPermission]
+                SELECT 1 FROM [${mjSchema}].[EntityPermission]
                 WHERE [EntityID] = CAST('21b34f7d-822b-4ba5-985c-52215d3ddb9d' AS uniqueidentifier) AND [RoleID] = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS uniqueidentifier) AND [Type] = 'Allow'
               );
 
@@ -1589,8 +1589,8 @@ GO
 
 /* SQL text to insert 136 new entity field(s) */
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6fd12f3e-4799-4f3f-852c-6e89f3d90748' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6fd12f3e-4799-4f3f-852c-6e89f3d90748' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1624,7 +1624,7 @@ GO
          (
             '6fd12f3e-4799-4f3f-852c-6e89f3d90748',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'ID',
             'ID',
             NULL,
@@ -1652,8 +1652,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '2bf3d781-1ea2-4f69-8ea6-18cd41e6e180' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ReferralRequestID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '2bf3d781-1ea2-4f69-8ea6-18cd41e6e180' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ReferralRequestID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1687,7 +1687,7 @@ GO
          (
             '2bf3d781-1ea2-4f69-8ea6-18cd41e6e180',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'ReferralRequestID',
             'Referral Request ID',
             NULL,
@@ -1715,8 +1715,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a0238f00-628e-499f-9d23-33da4f08ceb8' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ReferralAssignmentID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a0238f00-628e-499f-9d23-33da4f08ceb8' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ReferralAssignmentID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1750,7 +1750,7 @@ GO
          (
             'a0238f00-628e-499f-9d23-33da4f08ceb8',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'ReferralAssignmentID',
             'Referral Assignment ID',
             NULL,
@@ -1778,8 +1778,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '819779e5-41b4-40d1-8855-82f5ce449e46' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ProfessionalProfileID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '819779e5-41b4-40d1-8855-82f5ce449e46' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'ProfessionalProfileID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1813,7 +1813,7 @@ GO
          (
             '819779e5-41b4-40d1-8855-82f5ce449e46',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'ProfessionalProfileID',
             'Professional Profile ID',
             NULL,
@@ -1841,8 +1841,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '82d17590-ef85-4425-a922-1faccb060a74' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'SubmittedByType')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '82d17590-ef85-4425-a922-1faccb060a74' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'SubmittedByType')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1876,7 +1876,7 @@ GO
          (
             '82d17590-ef85-4425-a922-1faccb060a74',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'SubmittedByType',
             'Submitted By Type',
             NULL,
@@ -1904,8 +1904,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '66aeca71-8d4a-4c59-a5c5-277235dd8b75' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'Rating')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '66aeca71-8d4a-4c59-a5c5-277235dd8b75' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'Rating')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -1939,7 +1939,7 @@ GO
          (
             '66aeca71-8d4a-4c59-a5c5-277235dd8b75',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'Rating',
             'Rating',
             NULL,
@@ -1967,8 +1967,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'cc98a578-c55a-4935-9ff2-425af0927a86' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'OutcomeStatus')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'cc98a578-c55a-4935-9ff2-425af0927a86' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'OutcomeStatus')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2002,7 +2002,7 @@ GO
          (
             'cc98a578-c55a-4935-9ff2-425af0927a86',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'OutcomeStatus',
             'Outcome Status',
             NULL,
@@ -2030,8 +2030,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '8036d63e-bcd9-4724-a31a-8e6621f8c438' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'Comments')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '8036d63e-bcd9-4724-a31a-8e6621f8c438' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'Comments')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2065,7 +2065,7 @@ GO
          (
             '8036d63e-bcd9-4724-a31a-8e6621f8c438',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'Comments',
             'Comments',
             NULL,
@@ -2093,8 +2093,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ea68d08d-af91-40bc-bbab-d95ebf79129d' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'SubmittedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ea68d08d-af91-40bc-bbab-d95ebf79129d' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = 'SubmittedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2128,7 +2128,7 @@ GO
          (
             'ea68d08d-af91-40bc-bbab-d95ebf79129d',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             'SubmittedAt',
             'Submitted At',
             NULL,
@@ -2156,8 +2156,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7ba330e5-47f6-4d29-b698-81964079b519' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7ba330e5-47f6-4d29-b698-81964079b519' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2191,7 +2191,7 @@ GO
          (
             '7ba330e5-47f6-4d29-b698-81964079b519',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -2219,8 +2219,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '90d350f0-6d59-419a-8bd9-fb10fbb0e330' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '90d350f0-6d59-419a-8bd9-fb10fbb0e330' OR (EntityID = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2254,7 +2254,7 @@ GO
          (
             '90d350f0-6d59-419a-8bd9-fb10fbb0e330',
             '21B34F7D-822B-4BA5-985C-52215D3DDB9D', -- Entity: MJ_BizApps_Referrals: Referral Feedbacks
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -2282,8 +2282,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'e39bffd6-55a9-4286-a6c6-c7071c7f429f' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'e39bffd6-55a9-4286-a6c6-c7071c7f429f' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2317,7 +2317,7 @@ GO
          (
             'e39bffd6-55a9-4286-a6c6-c7071c7f429f',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'ID',
             'ID',
             NULL,
@@ -2345,8 +2345,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'b9b06233-c7f3-41c4-b854-cfb119299295' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'PersonID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'b9b06233-c7f3-41c4-b854-cfb119299295' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'PersonID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2380,7 +2380,7 @@ GO
          (
             'b9b06233-c7f3-41c4-b854-cfb119299295',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'PersonID',
             'Person ID',
             NULL,
@@ -2408,8 +2408,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'b6bbef6a-76cc-4eb8-9479-3140fcaee8d7' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'OrganizationID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'b6bbef6a-76cc-4eb8-9479-3140fcaee8d7' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'OrganizationID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2443,7 +2443,7 @@ GO
          (
             'b6bbef6a-76cc-4eb8-9479-3140fcaee8d7',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'OrganizationID',
             'Organization ID',
             NULL,
@@ -2471,8 +2471,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ad70bac7-fab7-4c16-8187-44cf7d04b18a' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'UserID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ad70bac7-fab7-4c16-8187-44cf7d04b18a' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'UserID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2506,7 +2506,7 @@ GO
          (
             'ad70bac7-fab7-4c16-8187-44cf7d04b18a',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'UserID',
             'User ID',
             NULL,
@@ -2534,8 +2534,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'c89fc820-344b-461d-81e7-f4c7f9731a62' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'DisplayName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'c89fc820-344b-461d-81e7-f4c7f9731a62' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'DisplayName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2569,7 +2569,7 @@ GO
          (
             'c89fc820-344b-461d-81e7-f4c7f9731a62',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'DisplayName',
             'Display Name',
             NULL,
@@ -2597,8 +2597,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1cc0e9da-ddae-4baa-a1d1-a49e4818046b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'FirmName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1cc0e9da-ddae-4baa-a1d1-a49e4818046b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'FirmName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2632,7 +2632,7 @@ GO
          (
             '1cc0e9da-ddae-4baa-a1d1-a49e4818046b',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'FirmName',
             'Firm Name',
             NULL,
@@ -2660,8 +2660,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1e8782fa-7425-4874-aa2b-6a4042b3f946' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Email')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1e8782fa-7425-4874-aa2b-6a4042b3f946' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Email')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2695,7 +2695,7 @@ GO
          (
             '1e8782fa-7425-4874-aa2b-6a4042b3f946',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Email',
             'Email',
             NULL,
@@ -2723,8 +2723,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ecd37b36-34a0-42a7-9b3d-a7ccd0ebb22c' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Phone')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ecd37b36-34a0-42a7-9b3d-a7ccd0ebb22c' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Phone')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2758,7 +2758,7 @@ GO
          (
             'ecd37b36-34a0-42a7-9b3d-a7ccd0ebb22c',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Phone',
             'Phone',
             NULL,
@@ -2786,8 +2786,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '2d5623e6-5975-41e8-8b29-69384f906dae' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'LicenseNumber')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '2d5623e6-5975-41e8-8b29-69384f906dae' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'LicenseNumber')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2821,7 +2821,7 @@ GO
          (
             '2d5623e6-5975-41e8-8b29-69384f906dae',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'LicenseNumber',
             'License Number',
             NULL,
@@ -2849,8 +2849,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '49656b23-a371-4f3d-9dd4-4824b97aaed3' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'VerificationStatus')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '49656b23-a371-4f3d-9dd4-4824b97aaed3' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'VerificationStatus')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2884,7 +2884,7 @@ GO
          (
             '49656b23-a371-4f3d-9dd4-4824b97aaed3',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'VerificationStatus',
             'Verification Status',
             NULL,
@@ -2912,8 +2912,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'e3f0c72b-1636-4946-95c9-daa745bab823' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AvailabilityStatus')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'e3f0c72b-1636-4946-95c9-daa745bab823' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AvailabilityStatus')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -2947,7 +2947,7 @@ GO
          (
             'e3f0c72b-1636-4946-95c9-daa745bab823',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'AvailabilityStatus',
             'Availability Status',
             NULL,
@@ -2975,8 +2975,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '98988df8-b79e-4303-8b97-3cb117f3c581' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Bio')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '98988df8-b79e-4303-8b97-3cb117f3c581' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Bio')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3010,7 +3010,7 @@ GO
          (
             '98988df8-b79e-4303-8b97-3cb117f3c581',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Bio',
             'Bio',
             NULL,
@@ -3038,8 +3038,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a4e4f1d2-a10d-49e7-8314-c8ecad0695b0' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'YearsExperience')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a4e4f1d2-a10d-49e7-8314-c8ecad0695b0' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'YearsExperience')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3073,7 +3073,7 @@ GO
          (
             'a4e4f1d2-a10d-49e7-8314-c8ecad0695b0',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'YearsExperience',
             'Years Experience',
             NULL,
@@ -3101,8 +3101,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'fb7c7352-9135-4efe-b06a-a5475eb4f630' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Languages')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'fb7c7352-9135-4efe-b06a-a5475eb4f630' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Languages')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3136,7 +3136,7 @@ GO
          (
             'fb7c7352-9135-4efe-b06a-a5475eb4f630',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Languages',
             'Languages',
             NULL,
@@ -3164,8 +3164,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'c6b20179-3b2b-44b4-b228-62aec641f9ce' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'HourlyRateMin')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'c6b20179-3b2b-44b4-b228-62aec641f9ce' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'HourlyRateMin')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3199,7 +3199,7 @@ GO
          (
             'c6b20179-3b2b-44b4-b228-62aec641f9ce',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'HourlyRateMin',
             'Hourly Rate Min',
             NULL,
@@ -3227,8 +3227,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ce77720c-f475-4d45-8f53-db48b8adea62' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'HourlyRateMax')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ce77720c-f475-4d45-8f53-db48b8adea62' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'HourlyRateMax')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3262,7 +3262,7 @@ GO
          (
             'ce77720c-f475-4d45-8f53-db48b8adea62',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'HourlyRateMax',
             'Hourly Rate Max',
             NULL,
@@ -3290,8 +3290,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ebf2e67f-55f7-4752-a6a9-1063da1b2f23' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AcceptsProBono')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ebf2e67f-55f7-4752-a6a9-1063da1b2f23' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AcceptsProBono')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3325,7 +3325,7 @@ GO
          (
             'ebf2e67f-55f7-4752-a6a9-1063da1b2f23',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'AcceptsProBono',
             'Accepts Pro Bono',
             NULL,
@@ -3353,8 +3353,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'f4bff7aa-50a0-42a3-9c58-d629a2e5f23b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AcceptsContingency')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'f4bff7aa-50a0-42a3-9c58-d629a2e5f23b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AcceptsContingency')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3388,7 +3388,7 @@ GO
          (
             'f4bff7aa-50a0-42a3-9c58-d629a2e5f23b',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'AcceptsContingency',
             'Accepts Contingency',
             NULL,
@@ -3416,8 +3416,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '0b5f63f4-e367-44be-87e6-5d2536aeb959' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'ActiveReferralCount')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '0b5f63f4-e367-44be-87e6-5d2536aeb959' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'ActiveReferralCount')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3451,7 +3451,7 @@ GO
          (
             '0b5f63f4-e367-44be-87e6-5d2536aeb959',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'ActiveReferralCount',
             'Active Referral Count',
             NULL,
@@ -3479,8 +3479,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '740d617d-07b7-4112-bc2b-21eaf6823094' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'MaxConcurrentReferrals')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '740d617d-07b7-4112-bc2b-21eaf6823094' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'MaxConcurrentReferrals')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3514,7 +3514,7 @@ GO
          (
             '740d617d-07b7-4112-bc2b-21eaf6823094',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'MaxConcurrentReferrals',
             'Max Concurrent Referrals',
             NULL,
@@ -3542,8 +3542,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '120f68f8-f445-4771-a1ce-9226cb6cf000' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AverageResponseHours')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '120f68f8-f445-4771-a1ce-9226cb6cf000' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AverageResponseHours')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3577,7 +3577,7 @@ GO
          (
             '120f68f8-f445-4771-a1ce-9226cb6cf000',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'AverageResponseHours',
             'Average Response Hours',
             NULL,
@@ -3605,8 +3605,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '0d3740e5-6748-4b2d-977c-9289d94fb1cf' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AverageRating')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '0d3740e5-6748-4b2d-977c-9289d94fb1cf' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'AverageRating')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3640,7 +3640,7 @@ GO
          (
             '0d3740e5-6748-4b2d-977c-9289d94fb1cf',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'AverageRating',
             'Average Rating',
             NULL,
@@ -3668,8 +3668,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'f97a0ba7-ddb7-43e8-aad5-3467528b7b32' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'TotalAcceptedCount')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'f97a0ba7-ddb7-43e8-aad5-3467528b7b32' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'TotalAcceptedCount')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3703,7 +3703,7 @@ GO
          (
             'f97a0ba7-ddb7-43e8-aad5-3467528b7b32',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'TotalAcceptedCount',
             'Total Accepted Count',
             NULL,
@@ -3731,8 +3731,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '5a1f8bff-bc67-415e-84a1-663938e7b28b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'TotalCompletedCount')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '5a1f8bff-bc67-415e-84a1-663938e7b28b' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'TotalCompletedCount')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3766,7 +3766,7 @@ GO
          (
             '5a1f8bff-bc67-415e-84a1-663938e7b28b',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'TotalCompletedCount',
             'Total Completed Count',
             NULL,
@@ -3794,8 +3794,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7d3f9ed5-3845-436d-99ca-a97e6475bb52' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'IsActive')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7d3f9ed5-3845-436d-99ca-a97e6475bb52' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'IsActive')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3829,7 +3829,7 @@ GO
          (
             '7d3f9ed5-3845-436d-99ca-a97e6475bb52',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'IsActive',
             'Is Active',
             NULL,
@@ -3857,8 +3857,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'c2f7dfd3-5b2b-4c9d-ae99-efd484b59f1a' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'c2f7dfd3-5b2b-4c9d-ae99-efd484b59f1a' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3892,7 +3892,7 @@ GO
          (
             'c2f7dfd3-5b2b-4c9d-ae99-efd484b59f1a',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -3920,8 +3920,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '5787c56d-da16-4275-9b85-9ea7a7823e52' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '5787c56d-da16-4275-9b85-9ea7a7823e52' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -3955,7 +3955,7 @@ GO
          (
             '5787c56d-da16-4275-9b85-9ea7a7823e52',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -3983,8 +3983,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '5c914225-ac1d-418c-a01e-ec97ebda279b' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '5c914225-ac1d-418c-a01e-ec97ebda279b' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4018,7 +4018,7 @@ GO
          (
             '5c914225-ac1d-418c-a01e-ec97ebda279b',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'ID',
             'ID',
             NULL,
@@ -4046,8 +4046,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '956e95de-7eee-428b-a65e-688de8f3b5a4' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'ProfessionalProfileID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '956e95de-7eee-428b-a65e-688de8f3b5a4' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'ProfessionalProfileID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4081,7 +4081,7 @@ GO
          (
             '956e95de-7eee-428b-a65e-688de8f3b5a4',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'ProfessionalProfileID',
             'Professional Profile ID',
             NULL,
@@ -4109,8 +4109,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '323ccdbd-4f3f-44a0-9539-981e32914407' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'JurisdictionID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '323ccdbd-4f3f-44a0-9539-981e32914407' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'JurisdictionID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4144,7 +4144,7 @@ GO
          (
             '323ccdbd-4f3f-44a0-9539-981e32914407',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'JurisdictionID',
             'Jurisdiction ID',
             NULL,
@@ -4172,8 +4172,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '4a9ab709-e94c-440e-b223-e685da9aa21b' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'LicenseNumber')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '4a9ab709-e94c-440e-b223-e685da9aa21b' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'LicenseNumber')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4207,7 +4207,7 @@ GO
          (
             '4a9ab709-e94c-440e-b223-e685da9aa21b',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'LicenseNumber',
             'License Number',
             NULL,
@@ -4235,8 +4235,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '0c7d392b-8384-44fb-ab9a-9da8118a47db' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'AdmissionYear')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '0c7d392b-8384-44fb-ab9a-9da8118a47db' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'AdmissionYear')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4270,7 +4270,7 @@ GO
          (
             '0c7d392b-8384-44fb-ab9a-9da8118a47db',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'AdmissionYear',
             'Admission Year',
             NULL,
@@ -4298,8 +4298,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '0f8a546a-44cd-451c-a8ea-b079fadade8a' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'StandingStatus')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '0f8a546a-44cd-451c-a8ea-b079fadade8a' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'StandingStatus')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4333,7 +4333,7 @@ GO
          (
             '0f8a546a-44cd-451c-a8ea-b079fadade8a',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'StandingStatus',
             'Standing Status',
             NULL,
@@ -4361,8 +4361,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '958ff0a0-2ac1-4b23-bd6b-5cf09bc13049' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'IsPrimary')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '958ff0a0-2ac1-4b23-bd6b-5cf09bc13049' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'IsPrimary')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4396,7 +4396,7 @@ GO
          (
             '958ff0a0-2ac1-4b23-bd6b-5cf09bc13049',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'IsPrimary',
             'Is Primary',
             NULL,
@@ -4424,8 +4424,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '8d8e36f4-d49e-49d7-9c5d-c92295aa2a65' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '8d8e36f4-d49e-49d7-9c5d-c92295aa2a65' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4459,7 +4459,7 @@ GO
          (
             '8d8e36f4-d49e-49d7-9c5d-c92295aa2a65',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -4487,8 +4487,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '45c4534d-7629-4673-a9f7-53f54318c417' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '45c4534d-7629-4673-a9f7-53f54318c417' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4522,7 +4522,7 @@ GO
          (
             '45c4534d-7629-4673-a9f7-53f54318c417',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -4550,8 +4550,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'cb340133-b93a-4455-b8e5-2b5f0168d678' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'cb340133-b93a-4455-b8e5-2b5f0168d678' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4585,7 +4585,7 @@ GO
          (
             'cb340133-b93a-4455-b8e5-2b5f0168d678',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'ID',
             'ID',
             NULL,
@@ -4613,8 +4613,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a2d8df94-a21b-4a62-a269-2c59fbeb3b03' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ProfessionalProfileID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a2d8df94-a21b-4a62-a269-2c59fbeb3b03' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ProfessionalProfileID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4648,7 +4648,7 @@ GO
          (
             'a2d8df94-a21b-4a62-a269-2c59fbeb3b03',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'ProfessionalProfileID',
             'Professional Profile ID',
             NULL,
@@ -4676,8 +4676,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'cd5144bc-41c1-4628-835b-4211f22073c7' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'PracticeAreaID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'cd5144bc-41c1-4628-835b-4211f22073c7' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'PracticeAreaID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4711,7 +4711,7 @@ GO
          (
             'cd5144bc-41c1-4628-835b-4211f22073c7',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'PracticeAreaID',
             'Practice Area ID',
             NULL,
@@ -4739,8 +4739,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '14680f63-d6d6-4231-b16d-dae9cf2295bf' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ProficiencyLevel')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '14680f63-d6d6-4231-b16d-dae9cf2295bf' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'ProficiencyLevel')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4774,7 +4774,7 @@ GO
          (
             '14680f63-d6d6-4231-b16d-dae9cf2295bf',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'ProficiencyLevel',
             'Proficiency Level',
             NULL,
@@ -4802,8 +4802,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '80e0ec03-6b28-4ede-9de7-92352acc5f1b' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'YearsInPractice')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '80e0ec03-6b28-4ede-9de7-92352acc5f1b' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'YearsInPractice')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4837,7 +4837,7 @@ GO
          (
             '80e0ec03-6b28-4ede-9de7-92352acc5f1b',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'YearsInPractice',
             'Years In Practice',
             NULL,
@@ -4865,8 +4865,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'e030abd0-2cae-4f59-83b2-aa3782c69d20' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'IsPrimary')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'e030abd0-2cae-4f59-83b2-aa3782c69d20' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'IsPrimary')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4900,7 +4900,7 @@ GO
          (
             'e030abd0-2cae-4f59-83b2-aa3782c69d20',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'IsPrimary',
             'Is Primary',
             NULL,
@@ -4928,8 +4928,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7f8b2e5c-d6fa-45ce-b1a5-deb2deae2927' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7f8b2e5c-d6fa-45ce-b1a5-deb2deae2927' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -4963,7 +4963,7 @@ GO
          (
             '7f8b2e5c-d6fa-45ce-b1a5-deb2deae2927',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -4991,8 +4991,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6731b1c1-ca45-4996-81bc-e04a8d70071e' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6731b1c1-ca45-4996-81bc-e04a8d70071e' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5026,7 +5026,7 @@ GO
          (
             '6731b1c1-ca45-4996-81bc-e04a8d70071e',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -5054,8 +5054,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '46cc9832-cd04-4896-af06-bf84f0a2692e' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '46cc9832-cd04-4896-af06-bf84f0a2692e' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5089,7 +5089,7 @@ GO
          (
             '46cc9832-cd04-4896-af06-bf84f0a2692e',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'ID',
             'ID',
             NULL,
@@ -5117,8 +5117,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '4c1cdf4f-ca86-43ec-8630-3bf69b2fc9b4' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'ParentID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '4c1cdf4f-ca86-43ec-8630-3bf69b2fc9b4' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'ParentID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5152,7 +5152,7 @@ GO
          (
             '4c1cdf4f-ca86-43ec-8630-3bf69b2fc9b4',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'ParentID',
             'Parent ID',
             NULL,
@@ -5180,8 +5180,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '70b09666-980e-4181-bb79-119d945b29cd' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Name')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '70b09666-980e-4181-bb79-119d945b29cd' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Name')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5215,7 +5215,7 @@ GO
          (
             '70b09666-980e-4181-bb79-119d945b29cd',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'Name',
             'Name',
             NULL,
@@ -5243,8 +5243,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7180b2f3-8b6e-412b-bde8-7cd309e98e29' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Code')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7180b2f3-8b6e-412b-bde8-7cd309e98e29' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Code')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5278,7 +5278,7 @@ GO
          (
             '7180b2f3-8b6e-412b-bde8-7cd309e98e29',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'Code',
             'Code',
             NULL,
@@ -5306,8 +5306,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '57d35b91-e024-43ef-a59d-7a0442ad125f' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Category')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '57d35b91-e024-43ef-a59d-7a0442ad125f' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Category')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5341,7 +5341,7 @@ GO
          (
             '57d35b91-e024-43ef-a59d-7a0442ad125f',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'Category',
             'Category',
             NULL,
@@ -5369,8 +5369,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '58490376-0169-4e4e-a636-e5da36b91705' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Description')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '58490376-0169-4e4e-a636-e5da36b91705' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Description')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5404,7 +5404,7 @@ GO
          (
             '58490376-0169-4e4e-a636-e5da36b91705',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'Description',
             'Description',
             NULL,
@@ -5432,8 +5432,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'efd3d2cc-45ea-4830-be9f-12d695f8b63e' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'IconClass')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'efd3d2cc-45ea-4830-be9f-12d695f8b63e' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'IconClass')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5467,7 +5467,7 @@ GO
          (
             'efd3d2cc-45ea-4830-be9f-12d695f8b63e',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'IconClass',
             'Icon Class',
             NULL,
@@ -5495,8 +5495,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '957cfa38-3b85-424d-92e0-4815c76b2ca7' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'DisplayRank')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '957cfa38-3b85-424d-92e0-4815c76b2ca7' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'DisplayRank')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5530,7 +5530,7 @@ GO
          (
             '957cfa38-3b85-424d-92e0-4815c76b2ca7',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'DisplayRank',
             'Display Rank',
             NULL,
@@ -5558,8 +5558,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a2fc0df3-2600-4048-acde-7a7750da3ba9' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'IsActive')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a2fc0df3-2600-4048-acde-7a7750da3ba9' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'IsActive')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5593,7 +5593,7 @@ GO
          (
             'a2fc0df3-2600-4048-acde-7a7750da3ba9',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'IsActive',
             'Is Active',
             NULL,
@@ -5621,8 +5621,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'b85482d7-de17-4c8c-be11-f16a8e043c10' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'b85482d7-de17-4c8c-be11-f16a8e043c10' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5656,7 +5656,7 @@ GO
          (
             'b85482d7-de17-4c8c-be11-f16a8e043c10',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -5684,8 +5684,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'd9e35ccd-8aad-472a-a520-dbf3d325215c' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'd9e35ccd-8aad-472a-a520-dbf3d325215c' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5719,7 +5719,7 @@ GO
          (
             'd9e35ccd-8aad-472a-a520-dbf3d325215c',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -5747,8 +5747,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '432f78f2-151b-40ff-b078-a92c3f51cab6' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '432f78f2-151b-40ff-b078-a92c3f51cab6' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5782,7 +5782,7 @@ GO
          (
             '432f78f2-151b-40ff-b078-a92c3f51cab6',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ID',
             'ID',
             NULL,
@@ -5810,8 +5810,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ff9f1ab3-ea3e-475d-92ef-4c2e6574216d' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ReferralRequestID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ff9f1ab3-ea3e-475d-92ef-4c2e6574216d' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ReferralRequestID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5845,7 +5845,7 @@ GO
          (
             'ff9f1ab3-ea3e-475d-92ef-4c2e6574216d',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ReferralRequestID',
             'Referral Request ID',
             NULL,
@@ -5873,8 +5873,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '9c8fac7e-b002-4ef1-8601-ea1f1420504d' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ProfessionalProfileID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '9c8fac7e-b002-4ef1-8601-ea1f1420504d' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ProfessionalProfileID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5908,7 +5908,7 @@ GO
          (
             '9c8fac7e-b002-4ef1-8601-ea1f1420504d',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ProfessionalProfileID',
             'Professional Profile ID',
             NULL,
@@ -5936,8 +5936,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '326bcca6-feb0-4042-a6cd-69424cbf4cc5' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'CascadeOrder')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '326bcca6-feb0-4042-a6cd-69424cbf4cc5' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'CascadeOrder')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -5971,7 +5971,7 @@ GO
          (
             '326bcca6-feb0-4042-a6cd-69424cbf4cc5',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'CascadeOrder',
             'Cascade Order',
             NULL,
@@ -5999,8 +5999,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '3b2d20b5-3c3b-4f2c-b07c-ed018c139486' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'MatchScore')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '3b2d20b5-3c3b-4f2c-b07c-ed018c139486' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'MatchScore')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6034,7 +6034,7 @@ GO
          (
             '3b2d20b5-3c3b-4f2c-b07c-ed018c139486',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'MatchScore',
             'Match Score',
             NULL,
@@ -6062,8 +6062,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6c4d83e2-5164-443e-8427-0de72d5b3365' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ScoreBreakdownJSON')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6c4d83e2-5164-443e-8427-0de72d5b3365' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ScoreBreakdownJSON')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6097,7 +6097,7 @@ GO
          (
             '6c4d83e2-5164-443e-8427-0de72d5b3365',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ScoreBreakdownJSON',
             'Score Breakdown JSON',
             NULL,
@@ -6125,8 +6125,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'afc53643-7573-45ba-8ad1-428f322998dd' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ConflictStatus')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'afc53643-7573-45ba-8ad1-428f322998dd' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ConflictStatus')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6160,7 +6160,7 @@ GO
          (
             'afc53643-7573-45ba-8ad1-428f322998dd',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ConflictStatus',
             'Conflict Status',
             NULL,
@@ -6188,8 +6188,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '91f1a99c-a394-4eac-b39b-1430bd55a938' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ConflictReason')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '91f1a99c-a394-4eac-b39b-1430bd55a938' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ConflictReason')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6223,7 +6223,7 @@ GO
          (
             '91f1a99c-a394-4eac-b39b-1430bd55a938',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ConflictReason',
             'Conflict Reason',
             NULL,
@@ -6251,8 +6251,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '39fa22ae-02fa-4c9a-8592-95c9d1adf13f' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'Status')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '39fa22ae-02fa-4c9a-8592-95c9d1adf13f' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'Status')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6286,7 +6286,7 @@ GO
          (
             '39fa22ae-02fa-4c9a-8592-95c9d1adf13f',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'Status',
             'Status',
             NULL,
@@ -6314,8 +6314,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7123c246-c445-4e19-9d7c-8253a3425726' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'OfferedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7123c246-c445-4e19-9d7c-8253a3425726' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'OfferedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6349,7 +6349,7 @@ GO
          (
             '7123c246-c445-4e19-9d7c-8253a3425726',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'OfferedAt',
             'Offered At',
             NULL,
@@ -6377,8 +6377,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'd7be615e-fc42-4a6d-902e-004fcef4f254' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'SLADeadlineAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'd7be615e-fc42-4a6d-902e-004fcef4f254' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'SLADeadlineAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6412,7 +6412,7 @@ GO
          (
             'd7be615e-fc42-4a6d-902e-004fcef4f254',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'SLADeadlineAt',
             'SLA Deadline At',
             NULL,
@@ -6440,8 +6440,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7c1473e3-1abd-4322-9447-3422f01640bc' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'RespondedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7c1473e3-1abd-4322-9447-3422f01640bc' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'RespondedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6475,7 +6475,7 @@ GO
          (
             '7c1473e3-1abd-4322-9447-3422f01640bc',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'RespondedAt',
             'Responded At',
             NULL,
@@ -6503,8 +6503,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'e7a1832a-1253-47f5-b479-79b669f283c3' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ResponseNotes')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'e7a1832a-1253-47f5-b479-79b669f283c3' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'ResponseNotes')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6538,7 +6538,7 @@ GO
          (
             'e7a1832a-1253-47f5-b479-79b669f283c3',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'ResponseNotes',
             'Response Notes',
             NULL,
@@ -6566,8 +6566,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '44ecb1d1-f164-456d-af98-702ca7cc1092' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'DeclineReason')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '44ecb1d1-f164-456d-af98-702ca7cc1092' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = 'DeclineReason')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6601,7 +6601,7 @@ GO
          (
             '44ecb1d1-f164-456d-af98-702ca7cc1092',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             'DeclineReason',
             'Decline Reason',
             NULL,
@@ -6629,8 +6629,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '56be7c54-db5f-4978-9a4f-98add65c80ea' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '56be7c54-db5f-4978-9a4f-98add65c80ea' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6664,7 +6664,7 @@ GO
          (
             '56be7c54-db5f-4978-9a4f-98add65c80ea',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -6692,8 +6692,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '967a2d97-b8fe-4f64-a076-d6b7787b46b8' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '967a2d97-b8fe-4f64-a076-d6b7787b46b8' OR (EntityID = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6727,7 +6727,7 @@ GO
          (
             '967a2d97-b8fe-4f64-a076-d6b7787b46b8',
             '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- Entity: MJ_BizApps_Referrals: Referral Assignments
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -6755,8 +6755,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1bcead30-bc52-4bba-87b3-f068881d1f23' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1bcead30-bc52-4bba-87b3-f068881d1f23' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6790,7 +6790,7 @@ GO
          (
             '1bcead30-bc52-4bba-87b3-f068881d1f23',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'ID',
             'ID',
             NULL,
@@ -6818,8 +6818,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '26a540e5-208f-43fc-bd0d-e07e1e87ee13' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'RequestNumber')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '26a540e5-208f-43fc-bd0d-e07e1e87ee13' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'RequestNumber')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6853,7 +6853,7 @@ GO
          (
             '26a540e5-208f-43fc-bd0d-e07e1e87ee13',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'RequestNumber',
             'Request Number',
             NULL,
@@ -6881,8 +6881,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '8cd3dfd6-0fd0-4a46-ae27-e43208043560' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '8cd3dfd6-0fd0-4a46-ae27-e43208043560' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6916,7 +6916,7 @@ GO
          (
             '8cd3dfd6-0fd0-4a46-ae27-e43208043560',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerName',
             'Seeker Name',
             NULL,
@@ -6944,8 +6944,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6f6ec755-9924-4184-94b3-56dd1036fee6' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerEmail')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6f6ec755-9924-4184-94b3-56dd1036fee6' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerEmail')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -6979,7 +6979,7 @@ GO
          (
             '6f6ec755-9924-4184-94b3-56dd1036fee6',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerEmail',
             'Seeker Email',
             NULL,
@@ -7007,8 +7007,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '8cfb7d21-5d46-4159-aa17-e383975fd7bd' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPhone')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '8cfb7d21-5d46-4159-aa17-e383975fd7bd' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPhone')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7042,7 +7042,7 @@ GO
          (
             '8cfb7d21-5d46-4159-aa17-e383975fd7bd',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerPhone',
             'Seeker Phone',
             NULL,
@@ -7070,8 +7070,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '03d557a1-fe80-4e42-8727-42c0f0eb49ae' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerCompany')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '03d557a1-fe80-4e42-8727-42c0f0eb49ae' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerCompany')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7105,7 +7105,7 @@ GO
          (
             '03d557a1-fe80-4e42-8727-42c0f0eb49ae',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerCompany',
             'Seeker Company',
             NULL,
@@ -7133,8 +7133,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'c167db68-e9e4-45d2-a54f-613b5dbb64af' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPersonID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'c167db68-e9e4-45d2-a54f-613b5dbb64af' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPersonID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7168,7 +7168,7 @@ GO
          (
             'c167db68-e9e4-45d2-a54f-613b5dbb64af',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerPersonID',
             'Seeker Person ID',
             NULL,
@@ -7196,8 +7196,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '16b64c7d-24bb-4787-ad16-271889dd6a9a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PracticeAreaID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '16b64c7d-24bb-4787-ad16-271889dd6a9a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PracticeAreaID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7231,7 +7231,7 @@ GO
          (
             '16b64c7d-24bb-4787-ad16-271889dd6a9a',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'PracticeAreaID',
             'Practice Area ID',
             NULL,
@@ -7259,8 +7259,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '5716607d-5b6d-4702-9a99-104bc0c33ef9' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'JurisdictionID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '5716607d-5b6d-4702-9a99-104bc0c33ef9' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'JurisdictionID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7294,7 +7294,7 @@ GO
          (
             '5716607d-5b6d-4702-9a99-104bc0c33ef9',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'JurisdictionID',
             'Jurisdiction ID',
             NULL,
@@ -7322,8 +7322,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '15c9482e-e275-4d4c-be4b-642dbdc2aee0' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ReferralTierID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '15c9482e-e275-4d4c-be4b-642dbdc2aee0' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ReferralTierID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7357,7 +7357,7 @@ GO
          (
             '15c9482e-e275-4d4c-be4b-642dbdc2aee0',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'ReferralTierID',
             'Referral Tier ID',
             NULL,
@@ -7385,8 +7385,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '3f227f7e-8333-42e5-8304-fe10711896bf' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'MatterTitle')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '3f227f7e-8333-42e5-8304-fe10711896bf' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'MatterTitle')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7420,7 +7420,7 @@ GO
          (
             '3f227f7e-8333-42e5-8304-fe10711896bf',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'MatterTitle',
             'Matter Title',
             NULL,
@@ -7448,8 +7448,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '484abd7f-078d-4c25-9551-8309db64a30a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'MatterSummary')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '484abd7f-078d-4c25-9551-8309db64a30a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'MatterSummary')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7483,7 +7483,7 @@ GO
          (
             '484abd7f-078d-4c25-9551-8309db64a30a',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'MatterSummary',
             'Matter Summary',
             NULL,
@@ -7511,8 +7511,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '92a1176f-7429-4deb-9ad7-c20775854c9e' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'UrgencyLevel')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '92a1176f-7429-4deb-9ad7-c20775854c9e' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'UrgencyLevel')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7546,7 +7546,7 @@ GO
          (
             '92a1176f-7429-4deb-9ad7-c20775854c9e',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'UrgencyLevel',
             'Urgency Level',
             NULL,
@@ -7574,8 +7574,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '55758458-3468-444b-9b82-ccb0f20aaf36' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'BudgetRange')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '55758458-3468-444b-9b82-ccb0f20aaf36' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'BudgetRange')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7609,7 +7609,7 @@ GO
          (
             '55758458-3468-444b-9b82-ccb0f20aaf36',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'BudgetRange',
             'Budget Range',
             NULL,
@@ -7637,8 +7637,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '32595151-24e4-4970-a91f-2fb2d88d0369' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PreferredLanguage')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '32595151-24e4-4970-a91f-2fb2d88d0369' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PreferredLanguage')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7672,7 +7672,7 @@ GO
          (
             '32595151-24e4-4970-a91f-2fb2d88d0369',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'PreferredLanguage',
             'Preferred Language',
             NULL,
@@ -7700,8 +7700,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'aba0a1f3-6351-422f-a6ae-0df91d087c6c' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'RequiresProBono')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'aba0a1f3-6351-422f-a6ae-0df91d087c6c' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'RequiresProBono')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7735,7 +7735,7 @@ GO
          (
             'aba0a1f3-6351-422f-a6ae-0df91d087c6c',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'RequiresProBono',
             'Requires Pro Bono',
             NULL,
@@ -7763,8 +7763,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'fcb14234-4787-41db-99de-ee9e71d44a13' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'Status')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'fcb14234-4787-41db-99de-ee9e71d44a13' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'Status')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7798,7 +7798,7 @@ GO
          (
             'fcb14234-4787-41db-99de-ee9e71d44a13',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'Status',
             'Status',
             NULL,
@@ -7826,8 +7826,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ae0f54fc-39f7-442b-ae92-a1f1b8ca9f9a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'AssignedProfessionalID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ae0f54fc-39f7-442b-ae92-a1f1b8ca9f9a' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'AssignedProfessionalID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7861,7 +7861,7 @@ GO
          (
             'ae0f54fc-39f7-442b-ae92-a1f1b8ca9f9a',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'AssignedProfessionalID',
             'Assigned Professional ID',
             NULL,
@@ -7889,8 +7889,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '76f10071-da0c-4668-b0df-5422c4aa920c' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'CurrentCascadeStep')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '76f10071-da0c-4668-b0df-5422c4aa920c' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'CurrentCascadeStep')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7924,7 +7924,7 @@ GO
          (
             '76f10071-da0c-4668-b0df-5422c4aa920c',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'CurrentCascadeStep',
             'Current Cascade Step',
             NULL,
@@ -7952,8 +7952,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '8e0c8435-5647-45b8-95b0-3ae2570a6609' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SubmittedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '8e0c8435-5647-45b8-95b0-3ae2570a6609' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SubmittedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -7987,7 +7987,7 @@ GO
          (
             '8e0c8435-5647-45b8-95b0-3ae2570a6609',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SubmittedAt',
             'Submitted At',
             NULL,
@@ -8015,8 +8015,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '30be1fbc-1593-41f3-8bbd-a14d431ce6fc' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'AcceptedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '30be1fbc-1593-41f3-8bbd-a14d431ce6fc' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'AcceptedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8050,7 +8050,7 @@ GO
          (
             '30be1fbc-1593-41f3-8bbd-a14d431ce6fc',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'AcceptedAt',
             'Accepted At',
             NULL,
@@ -8078,8 +8078,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a2e02596-70c1-4825-8c89-f6797419c83b' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'CompletedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a2e02596-70c1-4825-8c89-f6797419c83b' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'CompletedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8113,7 +8113,7 @@ GO
          (
             'a2e02596-70c1-4825-8c89-f6797419c83b',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'CompletedAt',
             'Completed At',
             NULL,
@@ -8141,8 +8141,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '28d67407-8eb8-4e10-9b80-b157700ad332' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '28d67407-8eb8-4e10-9b80-b157700ad332' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8176,7 +8176,7 @@ GO
          (
             '28d67407-8eb8-4e10-9b80-b157700ad332',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -8204,8 +8204,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '4d24344a-7093-40ed-85d5-0e87892e9f4d' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '4d24344a-7093-40ed-85d5-0e87892e9f4d' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8239,7 +8239,7 @@ GO
          (
             '4d24344a-7093-40ed-85d5-0e87892e9f4d',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -8267,8 +8267,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'dba789ad-c262-45e1-95d6-d405f13e6d22' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'dba789ad-c262-45e1-95d6-d405f13e6d22' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8302,7 +8302,7 @@ GO
          (
             'dba789ad-c262-45e1-95d6-d405f13e6d22',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'ID',
             'ID',
             NULL,
@@ -8330,8 +8330,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ebc62e63-38b2-4b42-8466-4f985d17de48' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'ParentID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ebc62e63-38b2-4b42-8466-4f985d17de48' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'ParentID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8365,7 +8365,7 @@ GO
          (
             'ebc62e63-38b2-4b42-8466-4f985d17de48',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'ParentID',
             'Parent ID',
             NULL,
@@ -8393,8 +8393,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1bcd3d84-3c06-419f-bbe3-c5a0fbb3c27e' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Name')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1bcd3d84-3c06-419f-bbe3-c5a0fbb3c27e' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Name')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8428,7 +8428,7 @@ GO
          (
             '1bcd3d84-3c06-419f-bbe3-c5a0fbb3c27e',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'Name',
             'Name',
             NULL,
@@ -8456,8 +8456,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '31ad93d3-f071-4d45-a405-e87bbf83f6c9' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Code')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '31ad93d3-f071-4d45-a405-e87bbf83f6c9' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Code')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8491,7 +8491,7 @@ GO
          (
             '31ad93d3-f071-4d45-a405-e87bbf83f6c9',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'Code',
             'Code',
             NULL,
@@ -8519,8 +8519,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '9ea3c4ad-4130-4b75-a1fe-0da765337488' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'JurisdictionType')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '9ea3c4ad-4130-4b75-a1fe-0da765337488' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'JurisdictionType')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8554,7 +8554,7 @@ GO
          (
             '9ea3c4ad-4130-4b75-a1fe-0da765337488',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'JurisdictionType',
             'Jurisdiction Type',
             NULL,
@@ -8582,8 +8582,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'd5f5b137-5593-491a-b980-d7c4eb01c52a' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'CountryCode')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'd5f5b137-5593-491a-b980-d7c4eb01c52a' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'CountryCode')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8617,7 +8617,7 @@ GO
          (
             'd5f5b137-5593-491a-b980-d7c4eb01c52a',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'CountryCode',
             'Country Code',
             NULL,
@@ -8645,8 +8645,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '2023c5c8-fb4a-4bf0-8e70-65af11daf59c' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'StateProvinceCode')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '2023c5c8-fb4a-4bf0-8e70-65af11daf59c' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'StateProvinceCode')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8680,7 +8680,7 @@ GO
          (
             '2023c5c8-fb4a-4bf0-8e70-65af11daf59c',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'StateProvinceCode',
             'State Province Code',
             NULL,
@@ -8708,8 +8708,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '00a77b6a-6431-4423-93ba-952b35f7e579' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'IsActive')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '00a77b6a-6431-4423-93ba-952b35f7e579' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'IsActive')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8743,7 +8743,7 @@ GO
          (
             '00a77b6a-6431-4423-93ba-952b35f7e579',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'IsActive',
             'Is Active',
             NULL,
@@ -8771,8 +8771,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '333d66ec-a66c-420f-89d6-23af0edc2737' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '333d66ec-a66c-420f-89d6-23af0edc2737' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8806,7 +8806,7 @@ GO
          (
             '333d66ec-a66c-420f-89d6-23af0edc2737',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -8834,8 +8834,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'af5fa449-28f3-4e5f-96c2-34541756683f' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'af5fa449-28f3-4e5f-96c2-34541756683f' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8869,7 +8869,7 @@ GO
          (
             'af5fa449-28f3-4e5f-96c2-34541756683f',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -8897,8 +8897,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6bbe1e5c-c45d-49d4-82c6-e600d75310d4' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6bbe1e5c-c45d-49d4-82c6-e600d75310d4' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8932,7 +8932,7 @@ GO
          (
             '6bbe1e5c-c45d-49d4-82c6-e600d75310d4',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'ID',
             'ID',
             NULL,
@@ -8960,8 +8960,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'af58c62c-a53c-4310-87f5-07ad122e29c7' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Name')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'af58c62c-a53c-4310-87f5-07ad122e29c7' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Name')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -8995,7 +8995,7 @@ GO
          (
             'af58c62c-a53c-4310-87f5-07ad122e29c7',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'Name',
             'Name',
             NULL,
@@ -9023,8 +9023,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ed75adba-d466-41e4-b7cc-65b3b00afc63' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Code')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ed75adba-d466-41e4-b7cc-65b3b00afc63' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Code')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9058,7 +9058,7 @@ GO
          (
             'ed75adba-d466-41e4-b7cc-65b3b00afc63',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'Code',
             'Code',
             NULL,
@@ -9086,8 +9086,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '21266fbf-9bae-4eab-a5d9-db421b479369' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'SLAResponseHours')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '21266fbf-9bae-4eab-a5d9-db421b479369' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'SLAResponseHours')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9121,7 +9121,7 @@ GO
          (
             '21266fbf-9bae-4eab-a5d9-db421b479369',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'SLAResponseHours',
             'SLA Response Hours',
             NULL,
@@ -9149,8 +9149,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '40bee2de-8cef-47cb-b96b-1b310fdad79d' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'MaxCascadeAttempts')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '40bee2de-8cef-47cb-b96b-1b310fdad79d' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'MaxCascadeAttempts')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9184,7 +9184,7 @@ GO
          (
             '40bee2de-8cef-47cb-b96b-1b310fdad79d',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'MaxCascadeAttempts',
             'Max Cascade Attempts',
             NULL,
@@ -9212,8 +9212,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '40cdd939-99c7-48e5-b597-72acee41aec2' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'PriorityWeight')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '40cdd939-99c7-48e5-b597-72acee41aec2' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'PriorityWeight')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9247,7 +9247,7 @@ GO
          (
             '40cdd939-99c7-48e5-b597-72acee41aec2',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'PriorityWeight',
             'Priority Weight',
             NULL,
@@ -9275,8 +9275,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'e3523709-cade-44c3-a552-abf3f3049028' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'RequireConflictCheck')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'e3523709-cade-44c3-a552-abf3f3049028' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'RequireConflictCheck')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9310,7 +9310,7 @@ GO
          (
             'e3523709-cade-44c3-a552-abf3f3049028',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'RequireConflictCheck',
             'Require Conflict Check',
             NULL,
@@ -9338,8 +9338,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7ab8d45c-2ff4-40fc-a672-d551a3343285' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Description')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7ab8d45c-2ff4-40fc-a672-d551a3343285' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'Description')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9373,7 +9373,7 @@ GO
          (
             '7ab8d45c-2ff4-40fc-a672-d551a3343285',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'Description',
             'Description',
             NULL,
@@ -9401,8 +9401,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '4e230a37-0306-45d8-862b-8280f3686087' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'IsActive')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '4e230a37-0306-45d8-862b-8280f3686087' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = 'IsActive')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9436,7 +9436,7 @@ GO
          (
             '4e230a37-0306-45d8-862b-8280f3686087',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             'IsActive',
             'Is Active',
             NULL,
@@ -9464,8 +9464,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '769ee3fc-a194-411a-9630-8f8955d2fb36' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '769ee3fc-a194-411a-9630-8f8955d2fb36' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9499,7 +9499,7 @@ GO
          (
             '769ee3fc-a194-411a-9630-8f8955d2fb36',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -9527,8 +9527,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '7601ed80-0548-4e86-9115-0dbacb2baa60' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '7601ed80-0548-4e86-9115-0dbacb2baa60' OR (EntityID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9562,7 +9562,7 @@ GO
          (
             '7601ed80-0548-4e86-9115-0dbacb2baa60',
             '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- Entity: MJ_BizApps_Referrals: Referral Tiers
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -9590,8 +9590,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1dca2dc1-e670-4489-bcbb-ddd5402f6eb3' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'ID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1dca2dc1-e670-4489-bcbb-ddd5402f6eb3' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'ID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9625,7 +9625,7 @@ GO
          (
             '1dca2dc1-e670-4489-bcbb-ddd5402f6eb3',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'ID',
             'ID',
             NULL,
@@ -9653,8 +9653,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1d38d77a-72c4-4f63-a30b-7ff98a4fbcc4' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'ReferralRequestID')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1d38d77a-72c4-4f63-a30b-7ff98a4fbcc4' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'ReferralRequestID')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9688,7 +9688,7 @@ GO
          (
             '1d38d77a-72c4-4f63-a30b-7ff98a4fbcc4',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'ReferralRequestID',
             'Referral Request ID',
             NULL,
@@ -9716,8 +9716,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'dbe2e816-1cc7-4735-95e6-d83ae19275e9' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'PartyName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'dbe2e816-1cc7-4735-95e6-d83ae19275e9' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'PartyName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9751,7 +9751,7 @@ GO
          (
             'dbe2e816-1cc7-4735-95e6-d83ae19275e9',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'PartyName',
             'Party Name',
             NULL,
@@ -9779,8 +9779,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'f236d4a8-fdcb-439f-9238-99fa20f9312f' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'PartyRole')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'f236d4a8-fdcb-439f-9238-99fa20f9312f' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'PartyRole')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9814,7 +9814,7 @@ GO
          (
             'f236d4a8-fdcb-439f-9238-99fa20f9312f',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'PartyRole',
             'Party Role',
             NULL,
@@ -9842,8 +9842,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'a1ee4e77-4916-47bc-a633-bec3a23fc088' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'OrganizationName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'a1ee4e77-4916-47bc-a633-bec3a23fc088' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'OrganizationName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9877,7 +9877,7 @@ GO
          (
             'a1ee4e77-4916-47bc-a633-bec3a23fc088',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'OrganizationName',
             'Organization Name',
             NULL,
@@ -9905,8 +9905,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ddfc9f7f-c4b1-4eee-b616-2b6c86aee557' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'NormalizedName')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ddfc9f7f-c4b1-4eee-b616-2b6c86aee557' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'NormalizedName')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -9940,7 +9940,7 @@ GO
          (
             'ddfc9f7f-c4b1-4eee-b616-2b6c86aee557',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'NormalizedName',
             'Normalized Name',
             NULL,
@@ -9968,8 +9968,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '157ce282-946e-4e9d-b73d-a2a204d4de18' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'Notes')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '157ce282-946e-4e9d-b73d-a2a204d4de18' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = 'Notes')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -10003,7 +10003,7 @@ GO
          (
             '157ce282-946e-4e9d-b73d-a2a204d4de18',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             'Notes',
             'Notes',
             NULL,
@@ -10031,8 +10031,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '9dff9b4d-4e2e-4301-a475-88da0514344b' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = '__mj_CreatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '9dff9b4d-4e2e-4301-a475-88da0514344b' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = '__mj_CreatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -10066,7 +10066,7 @@ GO
          (
             '9dff9b4d-4e2e-4301-a475-88da0514344b',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             '__mj_CreatedAt',
             'Created At',
             NULL,
@@ -10094,8 +10094,8 @@ GO
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'ea141bbe-3733-456d-84a0-7eaeec56b6fe' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = '__mj_UpdatedAt')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'ea141bbe-3733-456d-84a0-7eaeec56b6fe' OR (EntityID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND Name = '__mj_UpdatedAt')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -10129,7 +10129,7 @@ GO
          (
             'ea141bbe-3733-456d-84a0-7eaeec56b6fe',
             'B932CD45-C00E-4C73-A21F-FAE50020AF94', -- Entity: MJ_BizApps_Referrals: Conflict Check Parties
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'),
             '__mj_UpdatedAt',
             'Updated At',
             NULL,
@@ -10158,308 +10158,308 @@ GO
       END;
 
 /* SQL text to sync entity unique keys (6 added, 0 updated, 0 removed) */
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('6f3ffd57-a711-449e-ab57-b95a330624a8', '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', 'UQ_ReferralTier_Code', 'Code', NULL);
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('d4906f3e-5399-4825-a57d-d2ca2ba95976', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'UQ_ProfessionalJurisdiction_Pair', 'ProfessionalProfileID,JurisdictionID', NULL);
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('49dd94ff-f070-486b-a48e-04c7d6fac047', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'UQ_Jurisdiction_Code', 'Code', NULL);
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('d2879b59-36ea-4629-a89c-2412dca1aa22', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'UQ_ReferralRequest_RequestNumber', 'RequestNumber', NULL);
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('936dfff1-26a3-444e-ba77-edf127c4acf8', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'UQ_PracticeArea_Code', 'Code', NULL);
-INSERT INTO [${flyway:defaultSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('4c574596-d300-449e-b5d8-7028d977d757', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'UQ_ProfessionalPracticeArea_Pair', 'ProfessionalProfileID,PracticeAreaID', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('6f3ffd57-a711-449e-ab57-b95a330624a8', '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', 'UQ_ReferralTier_Code', 'Code', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('d4906f3e-5399-4825-a57d-d2ca2ba95976', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'UQ_ProfessionalJurisdiction_Pair', 'ProfessionalProfileID,JurisdictionID', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('49dd94ff-f070-486b-a48e-04c7d6fac047', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'UQ_Jurisdiction_Code', 'Code', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('d2879b59-36ea-4629-a89c-2412dca1aa22', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'UQ_ReferralRequest_RequestNumber', 'RequestNumber', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('936dfff1-26a3-444e-ba77-edf127c4acf8', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'UQ_PracticeArea_Code', 'Code', NULL);
+INSERT INTO [${mjSchema}].[EntityUniqueKey] ([ID], [EntityID], [Name], [FieldNames], [FilterDefinition]) VALUES ('4c574596-d300-449e-b5d8-7028d977d757', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'UQ_ProfessionalPracticeArea_Pair', 'ProfessionalProfileID,PracticeAreaID', NULL);
 
 /* SQL text to sync 6 entity field value row(s) for entity field ID 9EA3C4AD-4130-4B75-A1FE-0DA765337488 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('64c0aaa5-822e-4546-a3ed-c11d7f10a53d', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 1, 'Country', 'Country', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('3ac3aedd-03a7-4411-9b4c-b59815dd7047', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 2, 'Federal', 'Federal', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('a2239139-5420-4ae2-8b2e-6020b0c20439', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 3, 'International', 'International', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('4884293a-7ada-4cc6-b261-a91a63f07c5f', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 4, 'Municipal', 'Municipal', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('7a78e775-d0b0-4e78-8f84-22b42d23579b', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 5, 'Province', 'Province', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('2d3e0952-10c8-4997-af54-3a8b264d87c0', '9EA3C4AD-4130-4B75-A1FE-0DA765337488', 6, 'State', 'State', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 9EA3C4AD-4130-4B75-A1FE-0DA765337488 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='9EA3C4AD-4130-4B75-A1FE-0DA765337488';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='9EA3C4AD-4130-4B75-A1FE-0DA765337488';
 
 /* SQL text to sync 4 entity field value row(s) for entity field ID 49656B23-A371-4F3D-9DD4-4824B97AAED3 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('aa6ddf92-bed8-43c6-8e05-511cc3de6fb7', '49656B23-A371-4F3D-9DD4-4824B97AAED3', 1, 'Expired', 'Expired', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('3c5b3875-b081-4ed3-a0dd-b7cb10aa9a3a', '49656B23-A371-4F3D-9DD4-4824B97AAED3', 2, 'Pending', 'Pending', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('a9077fee-c573-48ea-a4dc-7ce1092df4c4', '49656B23-A371-4F3D-9DD4-4824B97AAED3', 3, 'Suspended', 'Suspended', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('69461269-eb20-4d99-84bf-1e134d0067c4', '49656B23-A371-4F3D-9DD4-4824B97AAED3', 4, 'Verified', 'Verified', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 49656B23-A371-4F3D-9DD4-4824B97AAED3 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='49656B23-A371-4F3D-9DD4-4824B97AAED3';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='49656B23-A371-4F3D-9DD4-4824B97AAED3';
 
 /* SQL text to sync 4 entity field value row(s) for entity field ID E3F0C72B-1636-4946-95C9-DAA745BAB823 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('9d326d31-28ad-40d7-b190-46588e229477', 'E3F0C72B-1636-4946-95C9-DAA745BAB823', 1, 'Available', 'Available', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('fd991b56-bf18-4023-bf69-55772013ccf9', 'E3F0C72B-1636-4946-95C9-DAA745BAB823', 2, 'Limited', 'Limited', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('a19c9dbb-b494-4d38-b33b-a8fab4204eba', 'E3F0C72B-1636-4946-95C9-DAA745BAB823', 3, 'OnLeave', 'OnLeave', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('ac6ba8d5-9ddb-44bc-8374-6090a6345bdb', 'E3F0C72B-1636-4946-95C9-DAA745BAB823', 4, 'Unavailable', 'Unavailable', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID E3F0C72B-1636-4946-95C9-DAA745BAB823 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='E3F0C72B-1636-4946-95C9-DAA745BAB823';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='E3F0C72B-1636-4946-95C9-DAA745BAB823';
 
 /* SQL text to sync 3 entity field value row(s) for entity field ID 14680F63-D6D6-4231-B16D-DAE9CF2295BF */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('13970ca4-3c05-4dcb-bfa9-0faa19308243', '14680F63-D6D6-4231-B16D-DAE9CF2295BF', 1, 'Emerging', 'Emerging', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('45acbc19-f6f8-4e2a-b15d-90d10e9e8418', '14680F63-D6D6-4231-B16D-DAE9CF2295BF', 2, 'Primary', 'Primary', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('170adf64-6de1-4b36-8429-1be8f3010e20', '14680F63-D6D6-4231-B16D-DAE9CF2295BF', 3, 'Standard', 'Standard', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 14680F63-D6D6-4231-B16D-DAE9CF2295BF */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='14680F63-D6D6-4231-B16D-DAE9CF2295BF';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='14680F63-D6D6-4231-B16D-DAE9CF2295BF';
 
 /* SQL text to sync 4 entity field value row(s) for entity field ID 0F8A546A-44CD-451C-A8EA-B079FADADE8A */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('7c1a5f52-8b05-4abd-b1f3-fa1d7ea2ce92', '0F8A546A-44CD-451C-A8EA-B079FADADE8A', 1, 'GoodStanding', 'GoodStanding', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('6b5c99ef-5942-4bf0-b753-a111188aeb6c', '0F8A546A-44CD-451C-A8EA-B079FADADE8A', 2, 'Inactive', 'Inactive', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('bb3509d0-c748-4ca8-947d-116d44dfbbfc', '0F8A546A-44CD-451C-A8EA-B079FADADE8A', 3, 'ProHacVice', 'ProHacVice', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('6b1f7dcd-5361-4822-8d5a-bef0da60cf22', '0F8A546A-44CD-451C-A8EA-B079FADADE8A', 4, 'Suspended', 'Suspended', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 0F8A546A-44CD-451C-A8EA-B079FADADE8A */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='0F8A546A-44CD-451C-A8EA-B079FADADE8A';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='0F8A546A-44CD-451C-A8EA-B079FADADE8A';
 
 /* SQL text to sync 4 entity field value row(s) for entity field ID 92A1176F-7429-4DEB-9AD7-C20775854C9E */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('05e1ffc8-da36-43d0-ada1-1c75a30ca5fc', '92A1176F-7429-4DEB-9AD7-C20775854C9E', 1, 'High', 'High', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('b36bbf1e-f627-4445-8800-7b0cd3325a80', '92A1176F-7429-4DEB-9AD7-C20775854C9E', 2, 'Low', 'Low', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('7f046189-4a2d-4348-a166-357aec5a47a3', '92A1176F-7429-4DEB-9AD7-C20775854C9E', 3, 'Standard', 'Standard', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('1de43b13-5c99-43b6-b033-1cbabc3faf4f', '92A1176F-7429-4DEB-9AD7-C20775854C9E', 4, 'Urgent', 'Urgent', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 92A1176F-7429-4DEB-9AD7-C20775854C9E */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='92A1176F-7429-4DEB-9AD7-C20775854C9E';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='92A1176F-7429-4DEB-9AD7-C20775854C9E';
 
 /* SQL text to sync 9 entity field value row(s) for entity field ID FCB14234-4787-41DB-99DE-EE9E71D44A13 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('e6c01007-ba41-48a8-a4fa-40e61e7cf3e0', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 1, 'Accepted', 'Accepted', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('9a31c83f-7815-4429-9fbe-4e37cbbbaf2f', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 2, 'Cancelled', 'Cancelled', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('93ec6944-d383-4061-a305-bbedaafaeb2c', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 3, 'Completed', 'Completed', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('d0b57024-9143-4ee9-940a-6a52758b5f7d', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 4, 'Draft', 'Draft', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('ac288e99-e97b-4bde-afed-e6627422b7d8', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 5, 'Exhausted', 'Exhausted', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('1f944208-88aa-4cdd-bf67-64049a96f344', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 6, 'InProgress', 'InProgress', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('c96ee66e-1d89-4343-b94c-fc80e02a7845', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 7, 'Matching', 'Matching', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('df15d438-b1ec-484c-b8bd-5de747a10804', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 8, 'Routed', 'Routed', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('f3512f67-02ac-4b08-9616-1a0b0f246937', 'FCB14234-4787-41DB-99DE-EE9E71D44A13', 9, 'Submitted', 'Submitted', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID FCB14234-4787-41DB-99DE-EE9E71D44A13 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='FCB14234-4787-41DB-99DE-EE9E71D44A13';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='FCB14234-4787-41DB-99DE-EE9E71D44A13';
 
 /* SQL text to sync 5 entity field value row(s) for entity field ID F236D4A8-FDCB-439F-9238-99FA20F9312F */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('3624e17b-a222-4a5b-a985-4c9ec2b0c8d5', 'F236D4A8-FDCB-439F-9238-99FA20F9312F', 1, 'Adverse', 'Adverse', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('fc7b63cc-5509-475c-b02e-e377bf1c791d', 'F236D4A8-FDCB-439F-9238-99FA20F9312F', 2, 'Client', 'Client', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('716ffd9c-ad9a-4336-ba72-4b72fd82961d', 'F236D4A8-FDCB-439F-9238-99FA20F9312F', 3, 'CoParty', 'CoParty', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('fe2458a8-46ce-4f85-8c37-e067507a2360', 'F236D4A8-FDCB-439F-9238-99FA20F9312F', 4, 'RelatedEntity', 'RelatedEntity', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('e766519b-9106-4bf9-9d71-dd53fbad44b5', 'F236D4A8-FDCB-439F-9238-99FA20F9312F', 5, 'Witness', 'Witness', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID F236D4A8-FDCB-439F-9238-99FA20F9312F */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='F236D4A8-FDCB-439F-9238-99FA20F9312F';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='F236D4A8-FDCB-439F-9238-99FA20F9312F';
 
 /* SQL text to sync 4 entity field value row(s) for entity field ID AFC53643-7573-45BA-8AD1-428F322998DD */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('32bbfef0-c5bc-4688-8e60-bba32e758602', 'AFC53643-7573-45BA-8AD1-428F322998DD', 1, 'Cleared', 'Cleared', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('88adaf77-f5ed-42c5-97d1-be361a6d1d4d', 'AFC53643-7573-45BA-8AD1-428F322998DD', 2, 'ConflictFound', 'ConflictFound', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('74f07b7b-6db6-4fe4-ab7d-334506e033b1', 'AFC53643-7573-45BA-8AD1-428F322998DD', 3, 'Pending', 'Pending', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('0c987d0f-fcc4-4006-ad1e-ab0f6e123e78', 'AFC53643-7573-45BA-8AD1-428F322998DD', 4, 'Waived', 'Waived', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID AFC53643-7573-45BA-8AD1-428F322998DD */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='AFC53643-7573-45BA-8AD1-428F322998DD';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='AFC53643-7573-45BA-8AD1-428F322998DD';
 
 /* SQL text to sync 7 entity field value row(s) for entity field ID 39FA22AE-02FA-4C9A-8592-95C9D1ADF13F */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('51ff88f7-5f36-47fb-9e85-4dbced2c67e0', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 1, 'Accepted', 'Accepted', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('96352d48-f2e2-4d73-9fde-d47395fd4990', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 2, 'ConflictRejected', 'ConflictRejected', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('6ea8fafa-2ca6-4495-8d61-a126752d92ae', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 3, 'Declined', 'Declined', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('b99da870-afd8-4d11-adbf-3e45e5f71c97', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 4, 'Expired', 'Expired', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('542fe463-55f4-4289-a7dc-557cb4b3016e', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 5, 'Offered', 'Offered', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('162c4a77-5744-4583-8702-2ad902601b9c', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 6, 'Queued', 'Queued', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('f701eb72-0d6e-4810-98dd-c74316f5dc8a', '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F', 7, 'Withdrawn', 'Withdrawn', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 39FA22AE-02FA-4C9A-8592-95C9D1ADF13F */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='39FA22AE-02FA-4C9A-8592-95C9D1ADF13F';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='39FA22AE-02FA-4C9A-8592-95C9D1ADF13F';
 
 /* SQL text to sync 3 entity field value row(s) for entity field ID 82D17590-EF85-4425-A922-1FACCB060A74 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('91affebf-5c74-47f9-bb0a-5ac070509469', '82D17590-EF85-4425-A922-1FACCB060A74', 1, 'Operator', 'Operator', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('725f5746-6faf-46eb-beca-61b0d542b3a3', '82D17590-EF85-4425-A922-1FACCB060A74', 2, 'Professional', 'Professional', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('7f7c76a9-b9f9-4637-a642-c6ee6cc0e62c', '82D17590-EF85-4425-A922-1FACCB060A74', 3, 'Seeker', 'Seeker', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID 82D17590-EF85-4425-A922-1FACCB060A74 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='82D17590-EF85-4425-A922-1FACCB060A74';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='82D17590-EF85-4425-A922-1FACCB060A74';
 
 /* SQL text to sync 5 entity field value row(s) for entity field ID CC98A578-C55A-4935-9FF2-425AF0927A86 */
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('25dac4e0-6289-44b3-a998-946f17242c50', 'CC98A578-C55A-4935-9FF2-425AF0927A86', 1, 'ConsultedOnly', 'ConsultedOnly', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('708b9b10-ba80-49c1-a51d-53bec9d7c871', 'CC98A578-C55A-4935-9FF2-425AF0927A86', 2, 'Engaged', 'Engaged', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('3af2cd76-9bec-41cb-9853-dc7c1726a45e', 'CC98A578-C55A-4935-9FF2-425AF0927A86', 3, 'NoResponse', 'NoResponse', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('ee110a6a-05b7-448a-b092-d6e4144ccb5f', 'CC98A578-C55A-4935-9FF2-425AF0927A86', 4, 'NotAFit', 'NotAFit', 'Check', GETUTCDATE(), GETUTCDATE());
-INSERT INTO [${flyway:defaultSchema}].[EntityFieldValue]
+INSERT INTO [${mjSchema}].[EntityFieldValue]
                                        ([ID], [EntityFieldID], [Sequence], [Value], [Code], [Source], [__mj_CreatedAt], [__mj_UpdatedAt])
                                     VALUES
                                        ('22a4c1ab-d9dd-45e4-acab-5960c9e4c976', 'CC98A578-C55A-4935-9FF2-425AF0927A86', 5, 'Resolved', 'Resolved', 'Check', GETUTCDATE(), GETUTCDATE());
 
 /* SQL text to update ValueListType for entity field ID CC98A578-C55A-4935-9FF2-425AF0927A86 */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID='CC98A578-C55A-4935-9FF2-425AF0927A86';
+UPDATE [${mjSchema}].[EntityField] SET ValueListType='List' WHERE ID='CC98A578-C55A-4935-9FF2-425AF0927A86';
 
 /* Deterministic search-flag hygiene — seed name fields */
 
-         UPDATE [${flyway:defaultSchema}].[EntityField]
+         UPDATE [${mjSchema}].[EntityField]
          SET [IncludeInUserSearchAPI] = 1,
              [UserSearchPredicateAPI] = 'BeginsWith'
          WHERE [ID] IN (
@@ -10469,8 +10469,8 @@ UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID
                          PARTITION BY f.[EntityID]
                          ORDER BY f.[Sequence], f.[Name]
                       ) AS rn
-               FROM [${flyway:defaultSchema}].[EntityField] f
-               INNER JOIN [${flyway:defaultSchema}].[Entity] e ON e.[ID] = f.[EntityID]
+               FROM [${mjSchema}].[EntityField] f
+               INNER JOIN [${mjSchema}].[Entity] e ON e.[ID] = f.[EntityID]
                WHERE LOWER(f.[Name]) IN ('name','title','firstname','lastname','middlename','displayname','fullname','label')
                  AND f.[AutoUpdateIncludeInUserSearchAPI] = 1
                  AND f.[IncludeInUserSearchAPI] = 0
@@ -10482,9 +10482,9 @@ UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID
                  AND e.[AllowUserSearchAPI] = 1
                  AND ISNULL(e.[FullTextSearchEnabled], 0) = 0
                  AND NOT ((e.[Name] = 'Logs' OR e.[Name] LIKE '% Logs') OR (e.[Name] = 'Log' OR e.[Name] LIKE '% Log') OR (e.[Name] = 'Runs' OR e.[Name] LIKE '% Runs') OR (e.[Name] = 'Run' OR e.[Name] LIKE '% Run') OR (e.[Name] = 'Run History' OR e.[Name] LIKE '% Run History') OR (e.[Name] = 'Run Steps' OR e.[Name] LIKE '% Run Steps') OR (e.[Name] = 'Run Messages' OR e.[Name] LIKE '% Run Messages') OR (e.[Name] = 'Execution Logs' OR e.[Name] LIKE '% Execution Logs') OR (e.[Name] = 'Details' OR e.[Name] LIKE '% Details') OR (e.[Name] = 'Detail' OR e.[Name] LIKE '% Detail') OR (e.[Name] = 'Lines' OR e.[Name] LIKE '% Lines') OR (e.[Name] = 'Line' OR e.[Name] LIKE '% Line') OR (e.[Name] = 'Items' OR e.[Name] LIKE '% Items') OR (e.[Name] = 'Item' OR e.[Name] LIKE '% Item') OR (e.[Name] = 'Steps' OR e.[Name] LIKE '% Steps') OR (e.[Name] = 'Step' OR e.[Name] LIKE '% Step') OR (e.[Name] = 'Params' OR e.[Name] LIKE '% Params') OR (e.[Name] = 'Param' OR e.[Name] LIKE '% Param') OR (e.[Name] = 'Mappings' OR e.[Name] LIKE '% Mappings') OR (e.[Name] = 'Mapping' OR e.[Name] LIKE '% Mapping') OR (e.[Name] = 'Audit' OR e.[Name] LIKE 'Audit %' OR e.[Name] LIKE '% Audit' OR e.[Name] LIKE '% Audit %') OR (e.[Name] = 'Record Change' OR e.[Name] LIKE 'Record Change %' OR e.[Name] LIKE '% Record Change' OR e.[Name] LIKE '% Record Change %'))
-                 AND e.[SchemaName] NOT IN ('${flyway:defaultSchema}','${flyway:defaultSchema}','__mj_BizAppsCommon','__mj_BizAppsPlanning','__mj_BizAppsSoftwareFactory','__mj_BizAppsTasks','__mj_BizAppsTasksGitHub','sys')
+                 AND e.[SchemaName] NOT IN ('${mjSchema}','${mjSchema}','__mj_BizAppsCommon','__mj_BizAppsPlanning','__mj_BizAppsSoftwareFactory','__mj_BizAppsTasks','__mj_BizAppsTasksGitHub','sys')
                  AND NOT EXISTS (
-               SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] f2
+               SELECT 1 FROM [${mjSchema}].[EntityField] f2
                WHERE f2.[EntityID] = e.[ID]
                  AND f2.[IncludeInUserSearchAPI] = 1
             )
@@ -10494,18 +10494,18 @@ UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID
 
 /* Deterministic search-flag hygiene — clear AllowUserSearchAPI */
 
-         UPDATE [${flyway:defaultSchema}].[Entity]
+         UPDATE [${mjSchema}].[Entity]
          SET [AllowUserSearchAPI] = 0
          WHERE [ID] IN (
             SELECT e.[ID]
-            FROM [${flyway:defaultSchema}].[Entity] e
+            FROM [${mjSchema}].[Entity] e
             WHERE e.[AllowUserSearchAPI] = 1
               AND e.[AutoUpdateAllowUserSearchAPI] = 1
               AND e.[VirtualEntity] = 0
               AND ISNULL(e.[FullTextSearchEnabled], 0) = 0
-              AND e.[SchemaName] NOT IN ('${flyway:defaultSchema}','${flyway:defaultSchema}','__mj_BizAppsCommon','__mj_BizAppsPlanning','__mj_BizAppsSoftwareFactory','__mj_BizAppsTasks','__mj_BizAppsTasksGitHub','sys')
+              AND e.[SchemaName] NOT IN ('${mjSchema}','${mjSchema}','__mj_BizAppsCommon','__mj_BizAppsPlanning','__mj_BizAppsSoftwareFactory','__mj_BizAppsTasks','__mj_BizAppsTasksGitHub','sys')
               AND NOT EXISTS (
-               SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] f2
+               SELECT 1 FROM [${mjSchema}].[EntityField] f2
                WHERE f2.[EntityID] = e.[ID]
                  AND f2.[IncludeInUserSearchAPI] = 1
             )
@@ -10514,207 +10514,207 @@ UPDATE [${flyway:defaultSchema}].[EntityField] SET ValueListType='List' WHERE ID
 
 /* Create Entity Relationship: MJ_BizApps_Referrals: Professional Profiles -> MJ_BizApps_Referrals: Referral Feedbacks (One To Many via ProfessionalProfileID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = 'd644c145-66e5-481f-b74b-10416da9cdde' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = 'd644c145-66e5-481f-b74b-10416da9cdde' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('d644c145-66e5-481f-b74b-10416da9cdde', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', '21B34F7D-822B-4BA5-985C-52215D3DDB9D', 'ProfessionalProfileID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Professional Profiles -> MJ_BizApps_Referrals: Professional Jurisdictions (One To Many via ProfessionalProfileID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '6f861eea-c792-4e0e-92f0-15e8ed93f9f8' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '6f861eea-c792-4e0e-92f0-15e8ed93f9f8' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('6f861eea-c792-4e0e-92f0-15e8ed93f9f8', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'ProfessionalProfileID', 'One To Many', 1, 1, 2, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Professional Profiles -> MJ_BizApps_Referrals: Professional Practice Areas (One To Many via ProfessionalProfileID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = 'a84bea20-75c9-4c46-9b95-eada4858fb6d' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = 'a84bea20-75c9-4c46-9b95-eada4858fb6d' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('a84bea20-75c9-4c46-9b95-eada4858fb6d', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'ProfessionalProfileID', 'One To Many', 1, 1, 3, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Professional Profiles -> MJ_BizApps_Referrals: Referral Assignments (One To Many via ProfessionalProfileID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '3c420e4e-ed6d-450e-bdf8-e9058a6bd51b' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '3c420e4e-ed6d-450e-bdf8-e9058a6bd51b' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityJoinField] = 'ProfessionalProfileID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('3c420e4e-ed6d-450e-bdf8-e9058a6bd51b', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', '7EB379C8-6C97-4640-B0AA-94F0874F4182', 'ProfessionalProfileID', 'One To Many', 1, 1, 4, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Professional Profiles -> MJ_BizApps_Referrals: Referral Requests (One To Many via AssignedProfessionalID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '073e809b-9f5e-4ccd-9482-17c669377f6d' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'AssignedProfessionalID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '073e809b-9f5e-4ccd-9482-17c669377f6d' OR ([EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'AssignedProfessionalID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('073e809b-9f5e-4ccd-9482-17c669377f6d', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'AssignedProfessionalID', 'One To Many', 1, 1, 5, GETUTCDATE(), GETUTCDATE())
    END;
 
 
 /* Create Entity Relationship: MJ: Users -> MJ_BizApps_Referrals: Professional Profiles (One To Many via UserID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '3414c04b-ffe1-45de-b5b0-c289ac36e6b0' OR ([EntityID] = 'E1238F34-2837-EF11-86D4-6045BDEE16E6' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'UserID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '3414c04b-ffe1-45de-b5b0-c289ac36e6b0' OR ([EntityID] = 'E1238F34-2837-EF11-86D4-6045BDEE16E6' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'UserID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('3414c04b-ffe1-45de-b5b0-c289ac36e6b0', 'E1238F34-2837-EF11-86D4-6045BDEE16E6', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'UserID', 'One To Many', 1, 1, 137, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Common: Organizations -> MJ_BizApps_Referrals: Professional Profiles (One To Many via OrganizationID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '3a230792-52ca-4e4d-9568-4243f1188c47' OR ([EntityID] = 'C70448F9-9792-41D7-A82C-784B66429D54' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'OrganizationID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '3a230792-52ca-4e4d-9568-4243f1188c47' OR ([EntityID] = 'C70448F9-9792-41D7-A82C-784B66429D54' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'OrganizationID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('3a230792-52ca-4e4d-9568-4243f1188c47', 'C70448F9-9792-41D7-A82C-784B66429D54', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'OrganizationID', 'One To Many', 1, 1, 8, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Practice Areas -> MJ_BizApps_Referrals: Professional Practice Areas (One To Many via PracticeAreaID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '574d4bdf-3e94-4f8f-9925-11119c2dc4b8' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [RelatedEntityJoinField] = 'PracticeAreaID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '574d4bdf-3e94-4f8f-9925-11119c2dc4b8' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [RelatedEntityJoinField] = 'PracticeAreaID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('574d4bdf-3e94-4f8f-9925-11119c2dc4b8', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'PracticeAreaID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Practice Areas -> MJ_BizApps_Referrals: Practice Areas (One To Many via ParentID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '9de13e77-cf20-4a9c-a1f5-80eced6ce652' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityJoinField] = 'ParentID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '9de13e77-cf20-4a9c-a1f5-80eced6ce652' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityJoinField] = 'ParentID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('9de13e77-cf20-4a9c-a1f5-80eced6ce652', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'ParentID', 'One To Many', 1, 1, 2, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Practice Areas -> MJ_BizApps_Referrals: Referral Requests (One To Many via PracticeAreaID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '4bf22e56-970b-4610-9846-01f54032202c' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'PracticeAreaID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '4bf22e56-970b-4610-9846-01f54032202c' OR ([EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'PracticeAreaID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('4bf22e56-970b-4610-9846-01f54032202c', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'PracticeAreaID', 'One To Many', 1, 1, 3, GETUTCDATE(), GETUTCDATE())
    END;
 
 
 /* Create Entity Relationship: MJ_BizApps_Referrals: Referral Assignments -> MJ_BizApps_Referrals: Referral Feedbacks (One To Many via ReferralAssignmentID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '6d0a768b-aba2-4193-8cc6-0ca8fa247c7e' OR ([EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ReferralAssignmentID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '6d0a768b-aba2-4193-8cc6-0ca8fa247c7e' OR ([EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ReferralAssignmentID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('6d0a768b-aba2-4193-8cc6-0ca8fa247c7e', '7EB379C8-6C97-4640-B0AA-94F0874F4182', '21B34F7D-822B-4BA5-985C-52215D3DDB9D', 'ReferralAssignmentID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Referral Requests -> MJ_BizApps_Referrals: Referral Feedbacks (One To Many via ReferralRequestID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = 'e59f08ac-344d-4691-977a-0c1fd429b693' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ReferralRequestID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = 'e59f08ac-344d-4691-977a-0c1fd429b693' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [RelatedEntityJoinField] = 'ReferralRequestID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('e59f08ac-344d-4691-977a-0c1fd429b693', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', '21B34F7D-822B-4BA5-985C-52215D3DDB9D', 'ReferralRequestID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Referral Requests -> MJ_BizApps_Referrals: Referral Assignments (One To Many via ReferralRequestID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '129be26e-5c86-4813-a8c9-563dda739c51' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityJoinField] = 'ReferralRequestID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '129be26e-5c86-4813-a8c9-563dda739c51' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [RelatedEntityJoinField] = 'ReferralRequestID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('129be26e-5c86-4813-a8c9-563dda739c51', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', '7EB379C8-6C97-4640-B0AA-94F0874F4182', 'ReferralRequestID', 'One To Many', 1, 1, 2, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Referral Requests -> MJ_BizApps_Referrals: Conflict Check Parties (One To Many via ReferralRequestID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '23736aec-aae0-46e3-9824-43a6f93d794b' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [RelatedEntityJoinField] = 'ReferralRequestID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '23736aec-aae0-46e3-9824-43a6f93d794b' OR ([EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [RelatedEntityJoinField] = 'ReferralRequestID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('23736aec-aae0-46e3-9824-43a6f93d794b', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'B932CD45-C00E-4C73-A21F-FAE50020AF94', 'ReferralRequestID', 'One To Many', 1, 1, 3, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Jurisdictions -> MJ_BizApps_Referrals: Professional Jurisdictions (One To Many via JurisdictionID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '2a057dbd-68f4-4f40-8703-c8afcfdc7f70' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [RelatedEntityJoinField] = 'JurisdictionID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '2a057dbd-68f4-4f40-8703-c8afcfdc7f70' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [RelatedEntityJoinField] = 'JurisdictionID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('2a057dbd-68f4-4f40-8703-c8afcfdc7f70', 'B6923104-236C-4100-BA23-C4AC354B47A8', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'JurisdictionID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
 
 
 /* Create Entity Relationship: MJ_BizApps_Referrals: Jurisdictions -> MJ_BizApps_Referrals: Referral Requests (One To Many via JurisdictionID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = 'e6561201-a55e-427b-8245-5ad967e840f1' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'JurisdictionID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = 'e6561201-a55e-427b-8245-5ad967e840f1' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'JurisdictionID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('e6561201-a55e-427b-8245-5ad967e840f1', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'JurisdictionID', 'One To Many', 1, 1, 2, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Jurisdictions -> MJ_BizApps_Referrals: Jurisdictions (One To Many via ParentID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '2f93a93c-62c1-4de2-8de0-fe83129af27e' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityJoinField] = 'ParentID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '2f93a93c-62c1-4de2-8de0-fe83129af27e' OR ([EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [RelatedEntityJoinField] = 'ParentID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('2f93a93c-62c1-4de2-8de0-fe83129af27e', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'ParentID', 'One To Many', 1, 1, 3, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Referrals: Referral Tiers -> MJ_BizApps_Referrals: Referral Requests (One To Many via ReferralTierID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '5ab05933-dafb-4b98-9b90-bff8e2f68acf' OR ([EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'ReferralTierID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '5ab05933-dafb-4b98-9b90-bff8e2f68acf' OR ([EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'ReferralTierID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('5ab05933-dafb-4b98-9b90-bff8e2f68acf', '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'ReferralTierID', 'One To Many', 1, 1, 1, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Common: People -> MJ_BizApps_Referrals: Professional Profiles (One To Many via PersonID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '57c68767-22b9-4413-a949-5ea2ab3f7d54' OR ([EntityID] = '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'PersonID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '57c68767-22b9-4413-a949-5ea2ab3f7d54' OR ([EntityID] = '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F' AND [RelatedEntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [RelatedEntityJoinField] = 'PersonID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('57c68767-22b9-4413-a949-5ea2ab3f7d54', '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'PersonID', 'One To Many', 1, 1, 28, GETUTCDATE(), GETUTCDATE())
    END;
                     
 /* Create Entity Relationship: MJ_BizApps_Common: People -> MJ_BizApps_Referrals: Referral Requests (One To Many via SeekerPersonID) */
    IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntityRelationship] WHERE [ID] = '8942f762-6ece-45c0-ab07-0614e1d6dfdb' OR ([EntityID] = '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'SeekerPersonID')
+      SELECT 1 FROM [${mjSchema}].[EntityRelationship] WHERE [ID] = '8942f762-6ece-45c0-ab07-0614e1d6dfdb' OR ([EntityID] = '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F' AND [RelatedEntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [RelatedEntityJoinField] = 'SeekerPersonID')
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntityRelationship] ([ID], [EntityID], [RelatedEntityID], [RelatedEntityJoinField], [Type], [BundleInAPI], [DisplayInForm], [Sequence], [__mj_CreatedAt], [__mj_UpdatedAt])
                     VALUES ('8942f762-6ece-45c0-ab07-0614e1d6dfdb', '7A94ADA9-7880-4FAE-97D8-DB0E934C3F5F', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'SeekerPersonID', 'One To Many', 1, 1, 29, GETUTCDATE(), GETUTCDATE())
    END;
 
 /* SQL text to update entity field related entity name field map for entity field ID EBC62E63-38B2-4B42-8466-4F985D17DE48 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='EBC62E63-38B2-4B42-8466-4F985D17DE48', @RelatedEntityNameFieldMap='Parent';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='EBC62E63-38B2-4B42-8466-4F985D17DE48', @RelatedEntityNameFieldMap='Parent';
 
 /* SQL text to update entity field related entity name field map for entity field ID 4C1CDF4F-CA86-43EC-8630-3BF69B2FC9B4 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='4C1CDF4F-CA86-43EC-8630-3BF69B2FC9B4', @RelatedEntityNameFieldMap='Parent';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='4C1CDF4F-CA86-43EC-8630-3BF69B2FC9B4', @RelatedEntityNameFieldMap='Parent';
 
 /* SQL text to update entity field related entity name field map for entity field ID 323CCDBD-4F3F-44A0-9539-981E32914407 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='323CCDBD-4F3F-44A0-9539-981E32914407', @RelatedEntityNameFieldMap='Jurisdiction';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='323CCDBD-4F3F-44A0-9539-981E32914407', @RelatedEntityNameFieldMap='Jurisdiction';
 
 /* SQL text to update entity field related entity name field map for entity field ID CD5144BC-41C1-4628-835B-4211F22073C7 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='CD5144BC-41C1-4628-835B-4211F22073C7', @RelatedEntityNameFieldMap='PracticeArea';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='CD5144BC-41C1-4628-835B-4211F22073C7', @RelatedEntityNameFieldMap='PracticeArea';
 
 /* SQL text to update entity field related entity name field map for entity field ID B9B06233-C7F3-41C4-B854-CFB119299295 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='B9B06233-C7F3-41C4-B854-CFB119299295', @RelatedEntityNameFieldMap='Person';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='B9B06233-C7F3-41C4-B854-CFB119299295', @RelatedEntityNameFieldMap='Person';
 
 /* SQL text to update entity field related entity name field map for entity field ID B6BBEF6A-76CC-4EB8-9479-3140FCAEE8D7 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='B6BBEF6A-76CC-4EB8-9479-3140FCAEE8D7', @RelatedEntityNameFieldMap='Organization';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='B6BBEF6A-76CC-4EB8-9479-3140FCAEE8D7', @RelatedEntityNameFieldMap='Organization';
 
 /* SQL text to update entity field related entity name field map for entity field ID AD70BAC7-FAB7-4C16-8187-44CF7D04B18A */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='AD70BAC7-FAB7-4C16-8187-44CF7D04B18A', @RelatedEntityNameFieldMap='User';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='AD70BAC7-FAB7-4C16-8187-44CF7D04B18A', @RelatedEntityNameFieldMap='User';
 
 /* Index for Foreign Keys for ConflictCheckParty */
 -----------------------------------------------------------------
@@ -12262,7 +12262,7 @@ LEFT OUTER JOIN
   ON
     [p].[OrganizationID] = mjBizAppsCommonOrganization_OrganizationID.[ID]
 LEFT OUTER JOIN
-    [${flyway:defaultSchema}].[User] AS MJUser_UserID
+    [${mjSchema}].[User] AS MJUser_UserID
   ON
     [p].[UserID] = MJUser_UserID.[ID]
 GO
@@ -13320,16 +13320,16 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralFeedback] TO [cdp_Deve
 GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralFeedback] TO [cdp_Developer], [cdp_Integration];
 
 /* SQL text to update entity field related entity name field map for entity field ID C167DB68-E9E4-45D2-A54F-613B5DBB64AF */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='C167DB68-E9E4-45D2-A54F-613B5DBB64AF', @RelatedEntityNameFieldMap='SeekerPerson';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='C167DB68-E9E4-45D2-A54F-613B5DBB64AF', @RelatedEntityNameFieldMap='SeekerPerson';
 
 /* SQL text to update entity field related entity name field map for entity field ID 16B64C7D-24BB-4787-AD16-271889DD6A9A */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='16B64C7D-24BB-4787-AD16-271889DD6A9A', @RelatedEntityNameFieldMap='PracticeArea';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='16B64C7D-24BB-4787-AD16-271889DD6A9A', @RelatedEntityNameFieldMap='PracticeArea';
 
 /* SQL text to update entity field related entity name field map for entity field ID 5716607D-5B6D-4702-9A99-104BC0C33EF9 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='5716607D-5B6D-4702-9A99-104BC0C33EF9', @RelatedEntityNameFieldMap='Jurisdiction';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='5716607D-5B6D-4702-9A99-104BC0C33EF9', @RelatedEntityNameFieldMap='Jurisdiction';
 
 /* SQL text to update entity field related entity name field map for entity field ID 15C9482E-E275-4D4C-BE4B-642DBDC2AEE0 */
-EXEC [${flyway:defaultSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='15C9482E-E275-4D4C-BE4B-642DBDC2AEE0', @RelatedEntityNameFieldMap='ReferralTier';
+EXEC [${mjSchema}].[spUpdateEntityFieldRelatedEntityNameFieldMap] @EntityFieldID='15C9482E-E275-4D4C-BE4B-642DBDC2AEE0', @RelatedEntityNameFieldMap='ReferralTier';
 
 /* Index for Foreign Keys for ReferralRequest */
 -----------------------------------------------------------------
@@ -14080,8 +14080,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
 
 /* SQL text to insert 11 new entity field(s) */
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '635586cf-0dce-4096-a84a-bd498dedaed7' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Person')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '635586cf-0dce-4096-a84a-bd498dedaed7' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Person')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14115,7 +14115,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '635586cf-0dce-4096-a84a-bd498dedaed7',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Person',
             'Person',
             NULL,
@@ -14143,8 +14143,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '781c4455-f8e4-4976-b645-6583697b6911' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Organization')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '781c4455-f8e4-4976-b645-6583697b6911' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'Organization')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14178,7 +14178,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '781c4455-f8e4-4976-b645-6583697b6911',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'Organization',
             'Organization',
             NULL,
@@ -14206,8 +14206,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '100b681b-3725-46ce-89f7-b5cb081583f3' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'User')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '100b681b-3725-46ce-89f7-b5cb081583f3' OR (EntityID = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND Name = 'User')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14241,7 +14241,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '100b681b-3725-46ce-89f7-b5cb081583f3',
             '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- Entity: MJ_BizApps_Referrals: Professional Profiles
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
             'User',
             'User',
             NULL,
@@ -14269,8 +14269,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'fdca5635-868e-4cce-9ed4-4d7ce838b864' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'Jurisdiction')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'fdca5635-868e-4cce-9ed4-4d7ce838b864' OR (EntityID = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND Name = 'Jurisdiction')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14304,7 +14304,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             'fdca5635-868e-4cce-9ed4-4d7ce838b864',
             '9210D51B-1131-4C40-80DF-62DC5799AFFB', -- Entity: MJ_BizApps_Referrals: Professional Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB'),
             'Jurisdiction',
             'Jurisdiction',
             NULL,
@@ -14332,8 +14332,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '300feb4a-7954-40ce-9ace-a3e322ba9a76' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'PracticeArea')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '300feb4a-7954-40ce-9ace-a3e322ba9a76' OR (EntityID = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND Name = 'PracticeArea')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14367,7 +14367,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '300feb4a-7954-40ce-9ace-a3e322ba9a76',
             'FBE2E751-72F9-4136-9B77-755C1D192185', -- Entity: MJ_BizApps_Referrals: Professional Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185'),
             'PracticeArea',
             'Practice Area',
             NULL,
@@ -14395,8 +14395,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'cf52247d-b3c5-4cc1-a68e-633838807b80' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Parent')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'cf52247d-b3c5-4cc1-a68e-633838807b80' OR (EntityID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND Name = 'Parent')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14430,7 +14430,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             'cf52247d-b3c5-4cc1-a68e-633838807b80',
             'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', -- Entity: MJ_BizApps_Referrals: Practice Areas
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'),
             'Parent',
             'Parent',
             NULL,
@@ -14458,8 +14458,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '5377781a-5f12-4960-ab5d-02bb7413ff86' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPerson')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '5377781a-5f12-4960-ab5d-02bb7413ff86' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'SeekerPerson')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14493,7 +14493,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '5377781a-5f12-4960-ab5d-02bb7413ff86',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'SeekerPerson',
             'Seeker Person',
             NULL,
@@ -14521,8 +14521,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '19069fbd-15a6-424c-b7f6-4a1169d9f0a2' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PracticeArea')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '19069fbd-15a6-424c-b7f6-4a1169d9f0a2' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'PracticeArea')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14556,7 +14556,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '19069fbd-15a6-424c-b7f6-4a1169d9f0a2',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'PracticeArea',
             'Practice Area',
             NULL,
@@ -14584,8 +14584,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '1b30218f-5efc-487b-93ae-55787c3bbd53' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'Jurisdiction')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '1b30218f-5efc-487b-93ae-55787c3bbd53' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'Jurisdiction')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14619,7 +14619,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '1b30218f-5efc-487b-93ae-55787c3bbd53',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'Jurisdiction',
             'Jurisdiction',
             NULL,
@@ -14647,8 +14647,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '51cf6444-be79-4194-9662-557c5e1844c4' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ReferralTier')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '51cf6444-be79-4194-9662-557c5e1844c4' OR (EntityID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND Name = 'ReferralTier')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14682,7 +14682,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             '51cf6444-be79-4194-9662-557c5e1844c4',
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- Entity: MJ_BizApps_Referrals: Referral Requests
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
             'ReferralTier',
             'Referral Tier',
             NULL,
@@ -14710,8 +14710,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'c36097f7-23fe-4482-8431-6798d30a20d4' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Parent')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'c36097f7-23fe-4482-8431-6798d30a20d4' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = 'Parent')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -14745,7 +14745,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
          (
             'c36097f7-23fe-4482-8431-6798d30a20d4',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             'Parent',
             'Parent',
             NULL,
@@ -14775,100 +14775,100 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IsNameField = 1
                WHERE ID = 'DBE2E816-1CC7-4735-95E6-D83AE19275E9'
                AND AutoUpdateIsNameField = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = 'DBE2E816-1CC7-4735-95E6-D83AE19275E9'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = 'A1EE4E77-4916-47BC-A633-BEC3A23FC088'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'BeginsWith'
                WHERE ID = 'DBE2E816-1CC7-4735-95E6-D83AE19275E9'
                AND AutoUpdateUserSearchPredicate = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'BeginsWith'
                WHERE ID = 'A1EE4E77-4916-47BC-A633-BEC3A23FC088'
                AND AutoUpdateUserSearchPredicate = 1;
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET AllowUserSearchAPI = 1
             WHERE ID = 'B932CD45-C00E-4C73-A21F-FAE50020AF94'
             AND AutoUpdateAllowUserSearchAPI = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IsNameField = 1
                WHERE ID = '4A9AB709-E94C-440E-B223-E685DA9AA21B'
                AND AutoUpdateIsNameField = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '0F8A546A-44CD-451C-A8EA-B079FADADE8A'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '958FF0A0-2AC1-4B23-BD6B-5CF09BC13049'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'FDCA5635-868E-4CCE-9ED4-4D7CE838B864'
                AND AutoUpdateDefaultInView = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '957CFA38-3B85-424D-92E0-4815C76B2CA7'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'A2FC0DF3-2600-4048-ACDE-7A7750DA3BA9'
                AND AutoUpdateDefaultInView = 1;
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET AllowUserSearchAPI = 0
             WHERE ID = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF'
             AND AutoUpdateAllowUserSearchAPI = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'D5F5B137-5593-491A-B980-D7C4EB01C52A'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '00A77B6A-6431-4423-93BA-952B35F7E579'
                AND AutoUpdateDefaultInView = 1;
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET AllowUserSearchAPI = 0
             WHERE ID = 'B6923104-236C-4100-BA23-C4AC354B47A8'
             AND AutoUpdateAllowUserSearchAPI = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'E030ABD0-2CAE-4F59-83B2-AA3782C69D20'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '300FEB4A-7954-40CE-9ACE-A3E322BA9A76'
                AND AutoUpdateDefaultInView = 1;
@@ -14876,7 +14876,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteReferralTier] TO [cdp_Develope
 /* Set categories for 9 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -14884,7 +14884,7 @@ WHERE
    ID = 'CB340133-B93A-4455-B8E5-2B5F0168D678';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.ProfessionalProfileID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Association',
    GeneratedFormSection = 'Category',
@@ -14893,7 +14893,7 @@ WHERE
    ID = 'A2D8DF94-A21B-4A62-A269-2C59FBEB3B03';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.PracticeAreaID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Association',
    GeneratedFormSection = 'Category',
@@ -14902,7 +14902,7 @@ WHERE
    ID = 'CD5144BC-41C1-4628-835B-4211F22073C7';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.ProficiencyLevel 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Details',
    GeneratedFormSection = 'Category'
@@ -14910,7 +14910,7 @@ WHERE
    ID = '14680F63-D6D6-4231-B16D-DAE9CF2295BF';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.YearsInPractice 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Details',
    GeneratedFormSection = 'Category'
@@ -14918,7 +14918,7 @@ WHERE
    ID = '80E0EC03-6B28-4EDE-9DE7-92352ACC5F1B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.IsPrimary 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Details',
    GeneratedFormSection = 'Category'
@@ -14926,7 +14926,7 @@ WHERE
    ID = 'E030ABD0-2CAE-4F59-83B2-AA3782C69D20';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.PracticeArea 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Details',
    GeneratedFormSection = 'Category'
@@ -14934,7 +14934,7 @@ WHERE
    ID = '300FEB4A-7954-40CE-9ACE-A3E322BA9A76';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -14942,7 +14942,7 @@ WHERE
    ID = '7F8B2E5C-D6FA-45CE-B1A5-DEB2DEAE2927';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Practice Areas.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -14952,7 +14952,7 @@ WHERE
 /* Set categories for 9 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -14960,7 +14960,7 @@ WHERE
    ID = '1DCA2DC1-E670-4489-BCBB-DDD5402F6EB3';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.ReferralRequestID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Referral Context',
    GeneratedFormSection = 'Category',
@@ -14969,7 +14969,7 @@ WHERE
    ID = '1D38D77A-72C4-4F63-A30B-7FF98A4FBCC4';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.PartyName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Party Details',
    GeneratedFormSection = 'Category'
@@ -14977,7 +14977,7 @@ WHERE
    ID = 'DBE2E816-1CC7-4735-95E6-D83AE19275E9';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.PartyRole 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Party Details',
    GeneratedFormSection = 'Category'
@@ -14985,7 +14985,7 @@ WHERE
    ID = 'F236D4A8-FDCB-439F-9238-99FA20F9312F';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.OrganizationName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Party Details',
    GeneratedFormSection = 'Category'
@@ -14993,7 +14993,7 @@ WHERE
    ID = 'A1EE4E77-4916-47BC-A633-BEC3A23FC088';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.NormalizedName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Party Details',
    GeneratedFormSection = 'Category'
@@ -15001,7 +15001,7 @@ WHERE
    ID = 'DDFC9F7F-C4B1-4EEE-B616-2B6C86AEE557';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.Notes 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Referral Context',
    GeneratedFormSection = 'Category'
@@ -15009,7 +15009,7 @@ WHERE
    ID = '157CE282-946E-4E9D-B73D-A2A204D4DE18';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15017,7 +15017,7 @@ WHERE
    ID = '9DFF9B4D-4E2E-4301-A475-88DA0514344B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Conflict Check Parties.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15026,22 +15026,22 @@ WHERE
 
 /* Set entity icon to fa fa-users */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-users', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94';
 
 /* Set entity icon to fa fa-link */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-link', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = 'FBE2E751-72F9-4136-9B77-755C1D192185';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('e10df87b-e90f-57ea-897c-0d2343f4ac45', 'B932CD45-C00E-4C73-A21F-FAE50020AF94', 'FieldCategoryInfo', '{
   "Party Details": {
     "description": "Information regarding the party, role, and organization screened for conflicts",
@@ -15060,10 +15060,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('fc031f17-ee1b-5298-b468-98a5320f8f61', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'FieldCategoryInfo', '{
   "Practice Details": {
     "description": "Proficiency, experience, and metadata regarding the practice area association",
@@ -15082,10 +15082,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('54dfa092-9504-513d-b6e0-a7149af166ac', 'FBE2E751-72F9-4136-9B77-755C1D192185', 'FieldCategoryIcons', '{
   "Practice Details": "fa fa-certificate",
   "Professional Association": "fa fa-user-tie",
@@ -15095,10 +15095,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('ea45e930-f8af-5edc-87b6-211d9651fd58', 'B932CD45-C00E-4C73-A21F-FAE50020AF94', 'FieldCategoryIcons', '{
   "Party Details": "fa fa-user-shield",
   "Referral Context": "fa fa-file-alt",
@@ -15108,20 +15108,20 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=true for NEW entity (category: supporting, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 1, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = 'B932CD45-C00E-4C73-A21F-FAE50020AF94';
 
 /* Set DefaultForNewUser=false for NEW entity (category: junction, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 0, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = 'FBE2E751-72F9-4136-9B77-755C1D192185';
 
 /* Set categories for 11 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15129,7 +15129,7 @@ WHERE
    ID = 'DBA789AD-C262-45E1-95D6-D405F13E6D22';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.ParentID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Hierarchy',
    GeneratedFormSection = 'Category'
@@ -15137,7 +15137,7 @@ WHERE
    ID = 'EBC62E63-38B2-4B42-8466-4F985D17DE48';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.Parent 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Hierarchy',
    GeneratedFormSection = 'Category'
@@ -15145,7 +15145,7 @@ WHERE
    ID = 'C36097F7-23FE-4482-8431-6798D30A20D4';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.Name 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Details',
    GeneratedFormSection = 'Category'
@@ -15153,7 +15153,7 @@ WHERE
    ID = '1BCD3D84-3C06-419F-BBE3-C5A0FBB3C27E';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.Code 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Details',
    GeneratedFormSection = 'Category',
@@ -15163,7 +15163,7 @@ WHERE
    ID = '31AD93D3-F071-4D45-A405-E87BBF83F6C9';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.JurisdictionType 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Details',
    GeneratedFormSection = 'Category'
@@ -15171,7 +15171,7 @@ WHERE
    ID = '9EA3C4AD-4130-4B75-A1FE-0DA765337488';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.CountryCode 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Geographic Codes',
    GeneratedFormSection = 'Category',
@@ -15180,7 +15180,7 @@ WHERE
    ID = 'D5F5B137-5593-491A-B980-D7C4EB01C52A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.StateProvinceCode 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Geographic Codes',
    GeneratedFormSection = 'Category',
@@ -15190,7 +15190,7 @@ WHERE
    ID = '2023C5C8-FB4A-4BF0-8E70-65AF11DAF59C';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.IsActive 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Jurisdiction Details',
    GeneratedFormSection = 'Category'
@@ -15198,7 +15198,7 @@ WHERE
    ID = '00A77B6A-6431-4423-93BA-952B35F7E579';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15206,7 +15206,7 @@ WHERE
    ID = '333D66EC-A66C-420F-89D6-23AF0EDC2737';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Jurisdictions.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15215,22 +15215,22 @@ WHERE
 
 /* Set SupportsGeoCoding = true for MJ_BizApps_Referrals: Jurisdictions */
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET [SupportsGeoCoding] = 1
             WHERE [ID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [AutoUpdateSupportsGeoCoding] = 1;
 
 /* Set entity icon to fa fa-globe */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-globe', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = 'B6923104-236C-4100-BA23-C4AC354B47A8';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('0a00fa2c-fcc9-54d3-9982-abc5e396529d', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'FieldCategoryInfo', '{
   "Geographic Codes": {
     "description": "Geographic identifiers including country and state codes",
@@ -15253,10 +15253,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('c9c43937-314b-5dae-a445-157e89e286e4', 'B6923104-236C-4100-BA23-C4AC354B47A8', 'FieldCategoryIcons', '{
   "Geographic Codes": "fa fa-map-marker-alt",
   "Jurisdiction Details": "fa fa-landmark",
@@ -15267,14 +15267,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=false for NEW entity (category: reference, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 0, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8';
 
 /* Set categories for 10 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15282,7 +15282,7 @@ WHERE
    ID = '5C914225-AC1D-418C-A01E-EC97EBDA279B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.ProfessionalProfileID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Relationships',
    GeneratedFormSection = 'Category',
@@ -15291,7 +15291,7 @@ WHERE
    ID = '956E95DE-7EEE-428B-A65E-688DE8F3B5A4';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.JurisdictionID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Relationships',
    GeneratedFormSection = 'Category'
@@ -15299,7 +15299,7 @@ WHERE
    ID = '323CCDBD-4F3F-44A0-9539-981E32914407';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.LicenseNumber 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'License Details',
    GeneratedFormSection = 'Category'
@@ -15307,7 +15307,7 @@ WHERE
    ID = '4A9AB709-E94C-440E-B223-E685DA9AA21B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.AdmissionYear 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'License Details',
    GeneratedFormSection = 'Category'
@@ -15315,7 +15315,7 @@ WHERE
    ID = '0C7D392B-8384-44FB-AB9A-9DA8118A47DB';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.StandingStatus 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'License Details',
    GeneratedFormSection = 'Category'
@@ -15323,7 +15323,7 @@ WHERE
    ID = '0F8A546A-44CD-451C-A8EA-B079FADADE8A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.IsPrimary 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'License Details',
    GeneratedFormSection = 'Category'
@@ -15331,7 +15331,7 @@ WHERE
    ID = '958FF0A0-2AC1-4B23-BD6B-5CF09BC13049';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.Jurisdiction 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'License Details',
    GeneratedFormSection = 'Category'
@@ -15339,7 +15339,7 @@ WHERE
    ID = 'FDCA5635-868E-4CCE-9ED4-4D7CE838B864';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15347,7 +15347,7 @@ WHERE
    ID = '8D8E36F4-D49E-49D7-9C5D-C92295AA2A65';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Jurisdictions.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15356,16 +15356,16 @@ WHERE
 
 /* Set entity icon to fa fa-balance-scale */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-balance-scale', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('6d10840b-cce9-524d-ab9c-1ddac0230102', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'FieldCategoryInfo', '{
   "License Details": {
     "description": "License numbers, admission years, and standing statuses",
@@ -15384,10 +15384,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('e23bba66-7ae3-5b3a-a1ed-68173c014f5f', '9210D51B-1131-4C40-80DF-62DC5799AFFB', 'FieldCategoryIcons', '{
   "License Details": "fa fa-id-card",
   "Relationships": "fa fa-link",
@@ -15397,14 +15397,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=false for NEW entity (category: junction, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 0, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = '9210D51B-1131-4C40-80DF-62DC5799AFFB';
 
 /* Set categories for 12 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15412,7 +15412,7 @@ WHERE
    ID = '46CC9832-CD04-4896-AF06-BF84F0A2692E';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.ParentID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15420,7 +15420,7 @@ WHERE
    ID = '4C1CDF4F-CA86-43EC-8630-3BF69B2FC9B4';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.Name 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15428,7 +15428,7 @@ WHERE
    ID = '70B09666-980E-4181-BB79-119D945B29CD';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.Code 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15436,7 +15436,7 @@ WHERE
    ID = '7180B2F3-8B6E-412B-BDE8-7CD309E98E29';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.Category 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15444,7 +15444,7 @@ WHERE
    ID = '57D35B91-E024-43EF-A59D-7A0442AD125F';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.Description 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15452,7 +15452,7 @@ WHERE
    ID = '58490376-0169-4E4E-A636-E5DA36B91705';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.IconClass 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Display and Configuration',
    GeneratedFormSection = 'Category',
@@ -15461,7 +15461,7 @@ WHERE
    ID = 'EFD3D2CC-45EA-4830-BE9F-12D695F8B63E';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.DisplayRank 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Display and Configuration',
    GeneratedFormSection = 'Category'
@@ -15469,7 +15469,7 @@ WHERE
    ID = '957CFA38-3B85-424D-92E0-4815C76B2CA7';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.IsActive 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Display and Configuration',
    GeneratedFormSection = 'Category',
@@ -15478,7 +15478,7 @@ WHERE
    ID = 'A2FC0DF3-2600-4048-ACDE-7A7750DA3BA9';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15486,7 +15486,7 @@ WHERE
    ID = 'B85482D7-DE17-4C8C-BE11-F16A8E043C10';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15494,7 +15494,7 @@ WHERE
    ID = 'D9E35CCD-8AAD-472A-A520-DBF3D325215C';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Practice Areas.Parent 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Practice Area Details',
    GeneratedFormSection = 'Category'
@@ -15503,16 +15503,16 @@ WHERE
 
 /* Set entity icon to fa fa-sitemap */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-sitemap', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('973cb0eb-a9e9-58bb-a04e-ad490d56db4b', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'FieldCategoryInfo', '{
   "Display and Configuration": {
     "description": "UI display settings, ordering, and active status",
@@ -15531,10 +15531,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('857eda4d-d46f-5239-9055-363809a1bdf1', 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF', 'FieldCategoryIcons', '{
   "Display and Configuration": "fa fa-sliders-h",
   "Practice Area Details": "fa fa-folder",
@@ -15544,181 +15544,181 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=false for NEW entity (category: reference, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 0, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = 'C6A1D082-6230-40DC-BA5C-7CEE7EA820AF';
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IsNameField = 1
                WHERE ID = '26A540E5-208F-43FC-BD0D-E07E1E87EE13'
                AND AutoUpdateIsNameField = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '92A1176F-7429-4DEB-9AD7-C20775854C9E'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'FCB14234-4787-41DB-99DE-EE9E71D44A13'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '8E0C8435-5647-45B8-95B0-3AE2570A6609'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '19069FBD-15A6-424C-B7F6-4A1169D9F0A2'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '1B30218F-5EFC-487B-93AE-55787C3BBD53'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = '26A540E5-208F-43FC-BD0D-E07E1E87EE13'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = '8CD3DFD6-0FD0-4A46-AE27-E43208043560'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = '6F6EC755-9924-4184-94B3-56DD1036FEE6'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'Exact'
                WHERE ID = '26A540E5-208F-43FC-BD0D-E07E1E87EE13'
                AND AutoUpdateUserSearchPredicate = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'BeginsWith'
                WHERE ID = '8CD3DFD6-0FD0-4A46-AE27-E43208043560'
                AND AutoUpdateUserSearchPredicate = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'Exact'
                WHERE ID = '6F6EC755-9924-4184-94B3-56DD1036FEE6'
                AND AutoUpdateUserSearchPredicate = 1;
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET AllowUserSearchAPI = 1
             WHERE ID = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'
             AND AutoUpdateAllowUserSearchAPI = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IsNameField = 1
                WHERE ID = 'C89FC820-344B-461D-81E7-F4C7F9731A62'
                AND AutoUpdateIsNameField = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '1CC0E9DA-DDAE-4BAA-A1D1-A49E4818046B'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '1E8782FA-7425-4874-AA2B-6A4042B3F946'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'ECD37B36-34A0-42A7-9B3D-A7CCD0EBB22C'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '49656B23-A371-4F3D-9DD4-4824B97AAED3'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'E3F0C72B-1636-4946-95C9-DAA745BAB823'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '0D3740E5-6748-4B2D-977C-9289D94FB1CF'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = '1E8782FA-7425-4874-AA2B-6A4042B3F946'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET IncludeInUserSearchAPI = 1
                WHERE ID = 'ECD37B36-34A0-42A7-9B3D-A7CCD0EBB22C'
                AND AutoUpdateIncludeInUserSearchAPI = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'Exact'
                WHERE ID = '1E8782FA-7425-4874-AA2B-6A4042B3F946'
                AND AutoUpdateUserSearchPredicate = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET UserSearchPredicateAPI = 'Exact'
                WHERE ID = 'ECD37B36-34A0-42A7-9B3D-A7CCD0EBB22C'
                AND AutoUpdateUserSearchPredicate = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'AFC53643-7573-45BA-8AD1-428F322998DD'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '7123C246-C445-4E19-9D7C-8253A3425726'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'D7BE615E-FC42-4A6D-902E-004FCEF4F254'
                AND AutoUpdateDefaultInView = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '4E230A37-0306-45D8-862B-8280F3686087'
                AND AutoUpdateDefaultInView = 1;
 
-            UPDATE [${flyway:defaultSchema}].[Entity]
+            UPDATE [${mjSchema}].[Entity]
             SET AllowUserSearchAPI = 0
             WHERE ID = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'
             AND AutoUpdateAllowUserSearchAPI = 1;
 
 /* Set field properties for entity */
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = '66AECA71-8D4A-4C59-A5C5-277235DD8B75'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'CC98A578-C55A-4935-9FF2-425AF0927A86'
                AND AutoUpdateDefaultInView = 1;
 
-               UPDATE [${flyway:defaultSchema}].[EntityField]
+               UPDATE [${mjSchema}].[EntityField]
                SET DefaultInView = 1
                WHERE ID = 'EA68D08D-AF91-40BC-BBAB-D95EBF79129D'
                AND AutoUpdateDefaultInView = 1;
@@ -15726,7 +15726,7 @@ IF NOT EXISTS (
 /* Set categories for 28 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15734,7 +15734,7 @@ WHERE
    ID = '1BCEAD30-BC52-4BBA-87B3-F068881D1F23';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.RequestNumber 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Request Details',
    GeneratedFormSection = 'Category'
@@ -15742,7 +15742,7 @@ WHERE
    ID = '26A540E5-208F-43FC-BD0D-E07E1E87EE13';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category'
@@ -15750,7 +15750,7 @@ WHERE
    ID = '8CD3DFD6-0FD0-4A46-AE27-E43208043560';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerEmail 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category',
@@ -15759,7 +15759,7 @@ WHERE
    ID = '6F6EC755-9924-4184-94B3-56DD1036FEE6';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerPhone 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category',
@@ -15768,7 +15768,7 @@ WHERE
    ID = '8CFB7D21-5D46-4159-AA17-E383975FD7BD';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerCompany 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category'
@@ -15776,7 +15776,7 @@ WHERE
    ID = '03D557A1-FE80-4E42-8727-42C0F0EB49AE';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerPersonID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category',
@@ -15785,7 +15785,7 @@ WHERE
    ID = 'C167DB68-E9E4-45D2-A54F-613B5DBB64AF';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.PracticeAreaID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category',
@@ -15794,7 +15794,7 @@ WHERE
    ID = '16B64C7D-24BB-4787-AD16-271889DD6A9A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.JurisdictionID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category',
@@ -15803,7 +15803,7 @@ WHERE
    ID = '5716607D-5B6D-4702-9A99-104BC0C33EF9';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.ReferralTierID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category',
@@ -15812,7 +15812,7 @@ WHERE
    ID = '15C9482E-E275-4D4C-BE4B-642DBDC2AEE0';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.MatterTitle 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category'
@@ -15820,7 +15820,7 @@ WHERE
    ID = '3F227F7E-8333-42E5-8304-FE10711896BF';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.MatterSummary 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category'
@@ -15828,7 +15828,7 @@ WHERE
    ID = '484ABD7F-078D-4C25-9551-8309DB64A30A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.UrgencyLevel 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Request Details',
    GeneratedFormSection = 'Category'
@@ -15836,7 +15836,7 @@ WHERE
    ID = '92A1176F-7429-4DEB-9AD7-C20775854C9E';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.BudgetRange 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Request Details',
    GeneratedFormSection = 'Category'
@@ -15844,7 +15844,7 @@ WHERE
    ID = '55758458-3468-444B-9B82-CCB0F20AAF36';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.PreferredLanguage 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category'
@@ -15852,7 +15852,7 @@ WHERE
    ID = '32595151-24E4-4970-A91F-2FB2D88D0369';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.RequiresProBono 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Request Details',
    GeneratedFormSection = 'Category'
@@ -15860,7 +15860,7 @@ WHERE
    ID = 'ABA0A1F3-6351-422F-A6AE-0DF91D087C6C';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.Status 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Workflow and Status',
    GeneratedFormSection = 'Category'
@@ -15868,7 +15868,7 @@ WHERE
    ID = 'FCB14234-4787-41DB-99DE-EE9E71D44A13';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.AssignedProfessionalID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Workflow and Status',
    GeneratedFormSection = 'Category',
@@ -15877,7 +15877,7 @@ WHERE
    ID = 'AE0F54FC-39F7-442B-AE92-A1F1B8CA9F9A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.CurrentCascadeStep 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Workflow and Status',
    GeneratedFormSection = 'Category'
@@ -15885,7 +15885,7 @@ WHERE
    ID = '76F10071-DA0C-4668-B0DF-5422C4AA920C';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SubmittedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline',
    GeneratedFormSection = 'Category'
@@ -15893,7 +15893,7 @@ WHERE
    ID = '8E0C8435-5647-45B8-95B0-3AE2570A6609';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.AcceptedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline',
    GeneratedFormSection = 'Category'
@@ -15901,7 +15901,7 @@ WHERE
    ID = '30BE1FBC-1593-41F3-8BBD-A14D431CE6FC';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.CompletedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline',
    GeneratedFormSection = 'Category'
@@ -15909,7 +15909,7 @@ WHERE
    ID = 'A2E02596-70C1-4825-8C89-F6797419C83B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15917,7 +15917,7 @@ WHERE
    ID = '28D67407-8EB8-4E10-9B80-B157700AD332';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -15925,7 +15925,7 @@ WHERE
    ID = '4D24344A-7093-40ED-85D5-0E87892E9F4D';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.SeekerPerson 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Seeker Information',
    GeneratedFormSection = 'Category'
@@ -15933,7 +15933,7 @@ WHERE
    ID = '5377781A-5F12-4960-AB5D-02BB7413FF86';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.PracticeArea 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category'
@@ -15941,7 +15941,7 @@ WHERE
    ID = '19069FBD-15A6-424C-B7F6-4A1169D9F0A2';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.Jurisdiction 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category'
@@ -15949,7 +15949,7 @@ WHERE
    ID = '1B30218F-5EFC-487B-93AE-55787C3BBD53';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Requests.ReferralTier 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Matter Information',
    GeneratedFormSection = 'Category'
@@ -15958,16 +15958,16 @@ WHERE
 
 /* Set entity icon to fa fa-file-alt */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-file-alt', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('6af45144-cca2-58c5-82f6-c4c2fdb4cef5', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'FieldCategoryInfo', '{
   "Matter Information": {
     "description": "Legal matter title, summary, practice area, and jurisdiction details",
@@ -15998,10 +15998,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('4720bc36-8126-5d84-b30f-fc51e25bd847', 'C1CEBBE7-15E6-4134-B303-96F38D585F65', 'FieldCategoryIcons', '{
   "Matter Information": "fa fa-briefcase",
   "Request Details": "fa fa-file-invoice",
@@ -16014,14 +16014,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=true for NEW entity (category: primary, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 1, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = 'C1CEBBE7-15E6-4134-B303-96F38D585F65';
 
 /* Set categories for 11 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16029,7 +16029,7 @@ WHERE
    ID = '6FD12F3E-4799-4F3F-852C-6E89F3D90748';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.ReferralRequestID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Referral Information',
    GeneratedFormSection = 'Category',
@@ -16038,7 +16038,7 @@ WHERE
    ID = '2BF3D781-1EA2-4F69-8EA6-18CD41E6E180';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.ReferralAssignmentID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Referral Information',
    GeneratedFormSection = 'Category',
@@ -16047,7 +16047,7 @@ WHERE
    ID = 'A0238F00-628E-499F-9D23-33DA4F08CEB8';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.ProfessionalProfileID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Referral Information',
    GeneratedFormSection = 'Category',
@@ -16056,7 +16056,7 @@ WHERE
    ID = '819779E5-41B4-40D1-8855-82F5CE449E46';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.SubmittedByType 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Feedback and Rating',
    GeneratedFormSection = 'Category'
@@ -16064,7 +16064,7 @@ WHERE
    ID = '82D17590-EF85-4425-A922-1FACCB060A74';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.Rating 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Feedback and Rating',
    GeneratedFormSection = 'Category'
@@ -16072,7 +16072,7 @@ WHERE
    ID = '66AECA71-8D4A-4C59-A5C5-277235DD8B75';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.OutcomeStatus 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Feedback and Rating',
    GeneratedFormSection = 'Category'
@@ -16080,7 +16080,7 @@ WHERE
    ID = 'CC98A578-C55A-4935-9FF2-425AF0927A86';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.Comments 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Feedback and Rating',
    GeneratedFormSection = 'Category'
@@ -16088,7 +16088,7 @@ WHERE
    ID = '8036D63E-BCD9-4724-A31A-8E6621F8C438';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.SubmittedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Feedback and Rating',
    GeneratedFormSection = 'Category'
@@ -16096,7 +16096,7 @@ WHERE
    ID = 'EA68D08D-AF91-40BC-BBAB-D95EBF79129D';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16104,7 +16104,7 @@ WHERE
    ID = '7BA330E5-47F6-4D29-B698-81964079B519';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Feedbacks.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16113,16 +16113,16 @@ WHERE
 
 /* Set entity icon to fa fa-comment-dots */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-comment-dots', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('5ae42da3-3bbc-5a0c-9ccd-a898daff254a', '21B34F7D-822B-4BA5-985C-52215D3DDB9D', 'FieldCategoryInfo', '{
   "Feedback and Rating": {
     "description": "Feedback telemetry, ratings, outcome statuses, and comments",
@@ -16141,10 +16141,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('e33ea62c-8d1e-5c10-87ec-8f27f48415dd', '21B34F7D-822B-4BA5-985C-52215D3DDB9D', 'FieldCategoryIcons', '{
   "Feedback and Rating": "fa fa-star",
   "Referral Information": "fa fa-link",
@@ -16154,14 +16154,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=true for NEW entity (category: supporting, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 1, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = '21B34F7D-822B-4BA5-985C-52215D3DDB9D';
 
 /* Set categories for 11 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16169,7 +16169,7 @@ WHERE
    ID = '6BBE1E5C-C45D-49D4-82C6-E600D75310D4';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.Name 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Tier Details',
    GeneratedFormSection = 'Category'
@@ -16177,7 +16177,7 @@ WHERE
    ID = 'AF58C62C-A53C-4310-87F5-07AD122E29C7';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.Code 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Tier Details',
    GeneratedFormSection = 'Category'
@@ -16185,7 +16185,7 @@ WHERE
    ID = 'ED75ADBA-D466-41E4-B7CC-65B3B00AFC63';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.SLAResponseHours 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'SLA & Performance',
    GeneratedFormSection = 'Category'
@@ -16193,7 +16193,7 @@ WHERE
    ID = '21266FBF-9BAE-4EAB-A5D9-DB421B479369';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.MaxCascadeAttempts 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'SLA & Performance',
    GeneratedFormSection = 'Category'
@@ -16201,7 +16201,7 @@ WHERE
    ID = '40BEE2DE-8CEF-47CB-B96B-1B310FDAD79D';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.PriorityWeight 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'SLA & Performance',
    GeneratedFormSection = 'Category'
@@ -16209,7 +16209,7 @@ WHERE
    ID = '40CDD939-99C7-48E5-B597-72ACEE41AEC2';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.RequireConflictCheck 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Tier Details',
    GeneratedFormSection = 'Category'
@@ -16217,7 +16217,7 @@ WHERE
    ID = 'E3523709-CADE-44C3-A552-ABF3F3049028';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.Description 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Tier Details',
    GeneratedFormSection = 'Category'
@@ -16225,7 +16225,7 @@ WHERE
    ID = '7AB8D45C-2FF4-40FC-A672-D551A3343285';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.IsActive 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Tier Details',
    GeneratedFormSection = 'Category',
@@ -16234,7 +16234,7 @@ WHERE
    ID = '4E230A37-0306-45D8-862B-8280F3686087';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16242,7 +16242,7 @@ WHERE
    ID = '769EE3FC-A194-411A-9630-8F8955D2FB36';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Tiers.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16251,16 +16251,16 @@ WHERE
 
 /* Set entity icon to fa fa-layer-group */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-layer-group', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('27ad6b09-3c47-5ce2-b453-fee7ef337995', '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', 'FieldCategoryInfo', '{
   "SLA & Performance": {
     "description": "Service-level agreement response windows, cascade depth, and priority weights.",
@@ -16279,10 +16279,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('d792f34b-08fe-5aab-84c5-59b9f46e4b29', '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', 'FieldCategoryIcons', '{
   "SLA & Performance": "fa fa-tachometer-alt",
   "System Metadata": "fa fa-cog",
@@ -16292,14 +16292,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=false for NEW entity (category: reference, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 0, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6';
 
 /* Set categories for 30 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16307,7 +16307,7 @@ WHERE
    ID = 'E39BFFD6-55A9-4286-A6C6-C7071C7F429F';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.PersonID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16316,7 +16316,7 @@ WHERE
    ID = 'B9B06233-C7F3-41C4-B854-CFB119299295';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.OrganizationID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16325,7 +16325,7 @@ WHERE
    ID = 'B6BBEF6A-76CC-4EB8-9479-3140FCAEE8D7';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.UserID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16334,7 +16334,7 @@ WHERE
    ID = 'AD70BAC7-FAB7-4C16-8187-44CF7D04B18A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.DisplayName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16342,7 +16342,7 @@ WHERE
    ID = 'C89FC820-344B-461D-81E7-F4C7F9731A62';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.FirmName 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16350,7 +16350,7 @@ WHERE
    ID = '1CC0E9DA-DDAE-4BAA-A1D1-A49E4818046B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Email 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Contact Information',
    GeneratedFormSection = 'Category',
@@ -16359,7 +16359,7 @@ WHERE
    ID = '1E8782FA-7425-4874-AA2B-6A4042B3F946';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Phone 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Contact Information',
    GeneratedFormSection = 'Category',
@@ -16368,7 +16368,7 @@ WHERE
    ID = 'ECD37B36-34A0-42A7-9B3D-A7CCD0EBB22C';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.LicenseNumber 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category',
@@ -16377,7 +16377,7 @@ WHERE
    ID = '2D5623E6-5975-41E8-8B29-69384F906DAE';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.VerificationStatus 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16385,7 +16385,7 @@ WHERE
    ID = '49656B23-A371-4F3D-9DD4-4824B97AAED3';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.AvailabilityStatus 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16393,7 +16393,7 @@ WHERE
    ID = 'E3F0C72B-1636-4946-95C9-DAA745BAB823';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Bio 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16401,7 +16401,7 @@ WHERE
    ID = '98988DF8-B79E-4303-8B97-3CB117F3C581';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.YearsExperience 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category',
@@ -16410,7 +16410,7 @@ WHERE
    ID = 'A4E4F1D2-A10D-49E7-8314-C8ECAD0695B0';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Languages 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category'
@@ -16418,7 +16418,7 @@ WHERE
    ID = 'FB7C7352-9135-4EFE-B06A-A5475EB4F630';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.HourlyRateMin 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Pricing and Terms',
    GeneratedFormSection = 'Category',
@@ -16427,7 +16427,7 @@ WHERE
    ID = 'C6B20179-3B2B-44B4-B228-62AEC641F9CE';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.HourlyRateMax 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Pricing and Terms',
    GeneratedFormSection = 'Category',
@@ -16436,7 +16436,7 @@ WHERE
    ID = 'CE77720C-F475-4D45-8F53-DB48B8ADEA62';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.AcceptsProBono 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Pricing and Terms',
    GeneratedFormSection = 'Category'
@@ -16444,7 +16444,7 @@ WHERE
    ID = 'EBF2E67F-55F7-4752-A6A9-1063DA1B2F23';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.AcceptsContingency 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Pricing and Terms',
    GeneratedFormSection = 'Category'
@@ -16452,7 +16452,7 @@ WHERE
    ID = 'F4BFF7AA-50A0-42A3-9C58-D629A2E5F23B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.ActiveReferralCount 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16460,7 +16460,7 @@ WHERE
    ID = '0B5F63F4-E367-44BE-87E6-5D2536AEB959';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.MaxConcurrentReferrals 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16468,7 +16468,7 @@ WHERE
    ID = '740D617D-07B7-4112-BC2B-21EAF6823094';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.AverageResponseHours 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16476,7 +16476,7 @@ WHERE
    ID = '120F68F8-F445-4771-A1CE-9226CB6CF000';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.AverageRating 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16484,7 +16484,7 @@ WHERE
    ID = '0D3740E5-6748-4B2D-977C-9289D94FB1CF';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.TotalAcceptedCount 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16492,7 +16492,7 @@ WHERE
    ID = 'F97A0BA7-DDB7-43E8-AAD5-3467528B7B32';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.TotalCompletedCount 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Performance and Capacity',
    GeneratedFormSection = 'Category'
@@ -16500,7 +16500,7 @@ WHERE
    ID = '5A1F8BFF-BC67-415E-84A1-663938E7B28B';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.IsActive 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Professional Details',
    GeneratedFormSection = 'Category',
@@ -16509,7 +16509,7 @@ WHERE
    ID = '7D3F9ED5-3845-436D-99CA-A97E6475BB52';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16517,7 +16517,7 @@ WHERE
    ID = 'C2F7DFD3-5B2B-4C9D-AE99-EFD484B59F1A';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16525,7 +16525,7 @@ WHERE
    ID = '5787C56D-DA16-4275-9B85-9EA7A7823E52';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Person 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16534,7 +16534,7 @@ WHERE
    ID = '635586CF-0DCE-4096-A84A-BD498DEDAED7';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.Organization 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16543,7 +16543,7 @@ WHERE
    ID = '781C4455-F8E4-4976-B645-6583697B6911';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Professional Profiles.User 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Associations',
    GeneratedFormSection = 'Category',
@@ -16553,16 +16553,16 @@ WHERE
 
 /* Set entity icon to fa fa-id-card */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-id-card', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('d576f39b-0e23-53bf-a8aa-cdf752272a18', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'FieldCategoryInfo', '{
   "Associations": {
     "description": "Linked entities including person, organization, and user records",
@@ -16593,10 +16593,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('08d51262-c891-55d3-807a-0b3c65903e4a', '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', 'FieldCategoryIcons', '{
   "Associations": "fa fa-link",
   "Contact Information": "fa fa-address-book",
@@ -16609,14 +16609,14 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=true for NEW entity (category: primary, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 1, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1';
 
 /* Set categories for 16 fields */
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16624,7 +16624,7 @@ WHERE
    ID = '432F78F2-151B-40FF-B078-A92C3F51CAB6';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ReferralRequestID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Assignment and Match Details',
    GeneratedFormSection = 'Category',
@@ -16633,7 +16633,7 @@ WHERE
    ID = 'FF9F1AB3-EA3E-475D-92EF-4C2E6574216D';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ProfessionalProfileID 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Assignment and Match Details',
    GeneratedFormSection = 'Category',
@@ -16642,7 +16642,7 @@ WHERE
    ID = '9C8FAC7E-B002-4EF1-8601-EA1F1420504D';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.CascadeOrder 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Assignment and Match Details',
    GeneratedFormSection = 'Category'
@@ -16650,7 +16650,7 @@ WHERE
    ID = '326BCCA6-FEB0-4042-A6CD-69424CBF4CC5';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.MatchScore 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Assignment and Match Details',
    GeneratedFormSection = 'Category'
@@ -16658,7 +16658,7 @@ WHERE
    ID = '3B2D20B5-3C3B-4F2C-B07C-ED018C139486';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ScoreBreakdownJSON 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Assignment and Match Details',
    GeneratedFormSection = 'Category',
@@ -16668,7 +16668,7 @@ WHERE
    ID = '6C4D83E2-5164-443E-8427-0DE72D5B3365';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ConflictStatus 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Status and Conflict Management',
    GeneratedFormSection = 'Category'
@@ -16676,7 +16676,7 @@ WHERE
    ID = 'AFC53643-7573-45BA-8AD1-428F322998DD';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ConflictReason 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Status and Conflict Management',
    GeneratedFormSection = 'Category'
@@ -16684,7 +16684,7 @@ WHERE
    ID = '91F1A99C-A394-4EAC-B39B-1430BD55A938';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.Status 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Status and Conflict Management',
    GeneratedFormSection = 'Category'
@@ -16692,7 +16692,7 @@ WHERE
    ID = '39FA22AE-02FA-4C9A-8592-95C9D1ADF13F';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.OfferedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline and Response',
    GeneratedFormSection = 'Category'
@@ -16700,7 +16700,7 @@ WHERE
    ID = '7123C246-C445-4E19-9D7C-8253A3425726';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.SLADeadlineAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline and Response',
    GeneratedFormSection = 'Category',
@@ -16709,7 +16709,7 @@ WHERE
    ID = 'D7BE615E-FC42-4A6D-902E-004FCEF4F254';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.RespondedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline and Response',
    GeneratedFormSection = 'Category'
@@ -16717,7 +16717,7 @@ WHERE
    ID = '7C1473E3-1ABD-4322-9447-3422F01640BC';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.ResponseNotes 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline and Response',
    GeneratedFormSection = 'Category'
@@ -16725,7 +16725,7 @@ WHERE
    ID = 'E7A1832A-1253-47F5-B479-79B669F283C3';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.DeclineReason 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'Timeline and Response',
    GeneratedFormSection = 'Category'
@@ -16733,7 +16733,7 @@ WHERE
    ID = '44ECB1D1-F164-456D-AF98-702CA7CC1092';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.__mj_CreatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16741,7 +16741,7 @@ WHERE
    ID = '56BE7C54-DB5F-4978-9A4F-98ADD65C80EA';
 
 -- UPDATE Entity Field Category Info MJ_BizApps_Referrals: Referral Assignments.__mj_UpdatedAt 
-UPDATE [${flyway:defaultSchema}].[EntityField]
+UPDATE [${mjSchema}].[EntityField]
 SET 
    Category = 'System Metadata',
    GeneratedFormSection = 'Category'
@@ -16750,16 +16750,16 @@ WHERE
 
 /* Set entity icon to fa fa-tasks */
 
-               UPDATE [${flyway:defaultSchema}].[Entity]
+               UPDATE [${mjSchema}].[Entity]
                SET [Icon] = 'fa fa-tasks', [__mj_UpdatedAt] = GETUTCDATE()
                WHERE [ID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182';
 
 /* Insert FieldCategoryInfo setting for entity */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [Name] = 'FieldCategoryInfo'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [Name] = 'FieldCategoryInfo'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('05c1aa0f-1f06-5652-87bf-b54e5aa9a077', '7EB379C8-6C97-4640-B0AA-94F0874F4182', 'FieldCategoryInfo', '{
   "Assignment and Match Details": {
     "description": "Information linking referral requests to professionals along with match metrics",
@@ -16782,10 +16782,10 @@ IF NOT EXISTS (
 
 /* Insert FieldCategoryIcons setting (legacy) */
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[EntitySetting] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [Name] = 'FieldCategoryIcons'
+      SELECT 1 FROM [${mjSchema}].[EntitySetting] WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND [Name] = 'FieldCategoryIcons'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
+      INSERT INTO [${mjSchema}].[EntitySetting] ([ID], [EntityID], [Name], [Value], [__mj_CreatedAt], [__mj_UpdatedAt])
                VALUES ('f81609fa-0bee-514d-967f-ffb48699a951', '7EB379C8-6C97-4640-B0AA-94F0874F4182', 'FieldCategoryIcons', '{
   "Assignment and Match Details": "fa fa-link",
   "Status and Conflict Management": "fa fa-exclamation-triangle",
@@ -16796,7 +16796,7 @@ IF NOT EXISTS (
 
 /* Set DefaultForNewUser=true for NEW entity (category: supporting, confidence: high) */
 
-         UPDATE [${flyway:defaultSchema}].[ApplicationEntity]
+         UPDATE [${mjSchema}].[ApplicationEntity]
          SET [DefaultForNewUser] = 1, [__mj_UpdatedAt] = GETUTCDATE()
          WHERE [EntityID] = '7EB379C8-6C97-4640-B0AA-94F0874F4182';
 
@@ -16852,7 +16852,7 @@ LEFT OUTER JOIN
   ON
     [j].[ParentID] = mjBizAppsReferralsJurisdiction_ParentID.[ID]
 LEFT OUTER JOIN
-    [${flyway:defaultSchema}].[RecordGeoCode] AS __mj_rgc
+    [${mjSchema}].[RecordGeoCode] AS __mj_rgc
   ON
     __mj_rgc.[EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'
     AND __mj_rgc.[RecordID] = CAST([j].[ID] AS NVARCHAR(450))
@@ -17106,8 +17106,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteJurisdiction] TO [cdp_Develope
 
 /* SQL text to insert 2 new entity field(s) */
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = '6e59cc0c-28a7-41ce-84a0-f422bf3617d9' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_Latitude')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = '6e59cc0c-28a7-41ce-84a0-f422bf3617d9' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_Latitude')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -17141,7 +17141,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteJurisdiction] TO [cdp_Develope
          (
             '6e59cc0c-28a7-41ce-84a0-f422bf3617d9',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             '__mj_Latitude',
             'Mj Latitude',
             NULL,
@@ -17169,8 +17169,8 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteJurisdiction] TO [cdp_Develope
          )
       END;
 
-      IF NOT EXISTS (SELECT 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE ID = 'f76c72da-5f10-4abc-9109-98fd4be2b441' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_Longitude')) BEGIN
-         INSERT INTO [${flyway:defaultSchema}].[EntityField]
+      IF NOT EXISTS (SELECT 1 FROM [${mjSchema}].[EntityField] WHERE ID = 'f76c72da-5f10-4abc-9109-98fd4be2b441' OR (EntityID = 'B6923104-236C-4100-BA23-C4AC354B47A8' AND Name = '__mj_Longitude')) BEGIN
+         INSERT INTO [${mjSchema}].[EntityField]
          (
             [ID],
             [EntityID],
@@ -17204,7 +17204,7 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteJurisdiction] TO [cdp_Develope
          (
             'f76c72da-5f10-4abc-9109-98fd4be2b441',
             'B6923104-236C-4100-BA23-C4AC354B47A8', -- Entity: MJ_BizApps_Referrals: Jurisdictions
-            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${flyway:defaultSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
+            (SELECT COALESCE(MAX([Sequence]), 0) + 1 FROM [${mjSchema}].[EntityField] WHERE [EntityID] = 'B6923104-236C-4100-BA23-C4AC354B47A8'),
             '__mj_Longitude',
             'Mj Longitude',
             NULL,
@@ -17233,19 +17233,19 @@ GRANT EXECUTE ON [__mj_BizAppsReferrals].[spDeleteJurisdiction] TO [cdp_Develope
       END;
 
 /* Set ExtendedType=GeoLatitude on virtual geo fields */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET [ExtendedType] = 'GeoLatitude' WHERE [Name] = '__mj_Latitude' AND [ExtendedType] IS NULL AND [EntityID] IN ('B6923104-236C-4100-BA23-C4AC354B47A8');
+UPDATE [${mjSchema}].[EntityField] SET [ExtendedType] = 'GeoLatitude' WHERE [Name] = '__mj_Latitude' AND [ExtendedType] IS NULL AND [EntityID] IN ('B6923104-236C-4100-BA23-C4AC354B47A8');
 
 /* Set ExtendedType=GeoLongitude on virtual geo fields */
-UPDATE [${flyway:defaultSchema}].[EntityField] SET [ExtendedType] = 'GeoLongitude' WHERE [Name] = '__mj_Longitude' AND [ExtendedType] IS NULL AND [EntityID] IN ('B6923104-236C-4100-BA23-C4AC354B47A8');
+UPDATE [${mjSchema}].[EntityField] SET [ExtendedType] = 'GeoLongitude' WHERE [Name] = '__mj_Longitude' AND [ExtendedType] IS NULL AND [EntityID] IN ('B6923104-236C-4100-BA23-C4AC354B47A8');
 
 /* Generated Validation Functions for MJ_BizApps_Referrals: Professional Practice Areas */
 -- CHECK constraint for MJ_BizApps_Referrals: Professional Practice Areas: Field: YearsInPractice was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '80E0EC03-6B28-4EDE-9DE7-92352ACC5F1B'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '80E0EC03-6B28-4EDE-9DE7-92352ACC5F1B'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('e6083c3c-9e6e-4c80-bdcc-c9a6dfc43b0c', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([YearsInPractice]>=(0))', 'public ValidateYearsInPracticeNonNegative(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('e6083c3c-9e6e-4c80-bdcc-c9a6dfc43b0c', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([YearsInPractice]>=(0))', 'public ValidateYearsInPracticeNonNegative(result: ValidationResult) {
 	if (this.YearsInPractice != null && this.YearsInPractice < 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"YearsInPractice",
@@ -17260,11 +17260,11 @@ VALUES ('e6083c3c-9e6e-4c80-bdcc-c9a6dfc43b0c', (SELECT [ID] FROM [${flyway:defa
 /* Generated Validation Functions for MJ_BizApps_Referrals: Professional Profiles */
 -- CHECK constraint for MJ_BizApps_Referrals: Professional Profiles: Field: ActiveReferralCount was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '0B5F63F4-E367-44BE-87E6-5D2536AEB959'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '0B5F63F4-E367-44BE-87E6-5D2536AEB959'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('ac7349ce-6322-4159-af34-4045ff01c4d6', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([ActiveReferralCount]>=(0))', 'public ValidateActiveReferralCountNonNegative(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('ac7349ce-6322-4159-af34-4045ff01c4d6', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([ActiveReferralCount]>=(0))', 'public ValidateActiveReferralCountNonNegative(result: ValidationResult) {
 	if (this.ActiveReferralCount != null && this.ActiveReferralCount < 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"ActiveReferralCount",
@@ -17278,11 +17278,11 @@ VALUES ('ac7349ce-6322-4159-af34-4045ff01c4d6', (SELECT [ID] FROM [${flyway:defa
 
 -- CHECK constraint for MJ_BizApps_Referrals: Professional Profiles: Field: MaxConcurrentReferrals was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '740D617D-07B7-4112-BC2B-21EAF6823094'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '740D617D-07B7-4112-BC2B-21EAF6823094'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('5ec5d117-597c-46c3-bd65-320813a82986', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([MaxConcurrentReferrals]>(0))', 'public ValidateMaxConcurrentReferralsGreaterThanZero(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('5ec5d117-597c-46c3-bd65-320813a82986', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([MaxConcurrentReferrals]>(0))', 'public ValidateMaxConcurrentReferralsGreaterThanZero(result: ValidationResult) {
 	if (this.MaxConcurrentReferrals <= 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"MaxConcurrentReferrals",
@@ -17296,11 +17296,11 @@ VALUES ('5ec5d117-597c-46c3-bd65-320813a82986', (SELECT [ID] FROM [${flyway:defa
 
 -- CHECK constraint for MJ_BizApps_Referrals: Professional Profiles: Field: YearsExperience was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = 'A4E4F1D2-A10D-49E7-8314-C8ECAD0695B0'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = 'A4E4F1D2-A10D-49E7-8314-C8ECAD0695B0'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('c4029c2b-cde1-4dd9-83b9-e31e9396b9df', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([YearsExperience]>=(0))', 'public ValidateYearsExperienceNonNegative(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('c4029c2b-cde1-4dd9-83b9-e31e9396b9df', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([YearsExperience]>=(0))', 'public ValidateYearsExperienceNonNegative(result: ValidationResult) {
 	if (this.YearsExperience != null && this.YearsExperience < 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"YearsExperience",
@@ -17314,11 +17314,11 @@ VALUES ('c4029c2b-cde1-4dd9-83b9-e31e9396b9df', (SELECT [ID] FROM [${flyway:defa
 
 -- CHECK constraint for MJ_BizApps_Referrals: Professional Profiles @ Table Level was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'E0238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'ValidateHourlyRateMaxGreaterThanOrEqualToMin'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'E0238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND [Name] = 'ValidateHourlyRateMaxGreaterThanOrEqualToMin'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('876ffcc4-ae42-4c91-a205-a02765d35b55', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([HourlyRateMin] IS NULL OR [HourlyRateMax] IS NULL OR [HourlyRateMax]>=[HourlyRateMin])', 'public ValidateHourlyRateMaxGreaterThanOrEqualToMin(result: ValidationResult): void {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('876ffcc4-ae42-4c91-a205-a02765d35b55', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([HourlyRateMin] IS NULL OR [HourlyRateMax] IS NULL OR [HourlyRateMax]>=[HourlyRateMin])', 'public ValidateHourlyRateMaxGreaterThanOrEqualToMin(result: ValidationResult): void {
 	if (this.HourlyRateMin != null && this.HourlyRateMax != null && this.HourlyRateMax < this.HourlyRateMin) {
 		result.Errors.push(new ValidationErrorInfo(
 			"HourlyRateMax",
@@ -17333,11 +17333,11 @@ VALUES ('876ffcc4-ae42-4c91-a205-a02765d35b55', (SELECT [ID] FROM [${flyway:defa
 /* Generated Validation Functions for MJ_BizApps_Referrals: Referral Assignments */
 -- CHECK constraint for MJ_BizApps_Referrals: Referral Assignments: Field: CascadeOrder was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '326BCCA6-FEB0-4042-A6CD-69424CBF4CC5'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '326BCCA6-FEB0-4042-A6CD-69424CBF4CC5'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('8106bc4a-b815-4628-9e02-6dcd43561561', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([CascadeOrder]>=(1))', 'public ValidateCascadeOrderMinimum(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('8106bc4a-b815-4628-9e02-6dcd43561561', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([CascadeOrder]>=(1))', 'public ValidateCascadeOrderMinimum(result: ValidationResult) {
 	if (this.CascadeOrder != null && this.CascadeOrder < 1) {
 		result.Errors.push(new ValidationErrorInfo(
 			"CascadeOrder",
@@ -17352,11 +17352,11 @@ VALUES ('8106bc4a-b815-4628-9e02-6dcd43561561', (SELECT [ID] FROM [${flyway:defa
 /* Generated Validation Functions for MJ_BizApps_Referrals: Referral Feedbacks */
 -- CHECK constraint for MJ_BizApps_Referrals: Referral Feedbacks: Field: Rating was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '66AECA71-8D4A-4C59-A5C5-277235DD8B75'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '66AECA71-8D4A-4C59-A5C5-277235DD8B75'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('8dc9cd94-f174-46e8-a6a1-1a0f95d9b4be', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([Rating]>=(1) AND [Rating]<=(5))', 'public ValidateRatingRange(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('8dc9cd94-f174-46e8-a6a1-1a0f95d9b4be', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([Rating]>=(1) AND [Rating]<=(5))', 'public ValidateRatingRange(result: ValidationResult) {
 	if (this.Rating != null && (this.Rating < 1 || this.Rating > 5)) {
 		result.Errors.push(new ValidationErrorInfo(
 			"Rating",
@@ -17371,11 +17371,11 @@ VALUES ('8dc9cd94-f174-46e8-a6a1-1a0f95d9b4be', (SELECT [ID] FROM [${flyway:defa
 /* Generated Validation Functions for MJ_BizApps_Referrals: Referral Tiers */
 -- CHECK constraint for MJ_BizApps_Referrals: Referral Tiers: Field: MaxCascadeAttempts was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '40BEE2DE-8CEF-47CB-B96B-1B310FDAD79D'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '40BEE2DE-8CEF-47CB-B96B-1B310FDAD79D'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('e6d14925-2591-4652-b8c8-39cc1d5bf8c6', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([MaxCascadeAttempts]>(0))', 'public ValidateMaxCascadeAttemptsGreaterThanZero(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('e6d14925-2591-4652-b8c8-39cc1d5bf8c6', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([MaxCascadeAttempts]>(0))', 'public ValidateMaxCascadeAttemptsGreaterThanZero(result: ValidationResult) {
 	if (this.MaxCascadeAttempts <= 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"MaxCascadeAttempts",
@@ -17389,11 +17389,11 @@ VALUES ('e6d14925-2591-4652-b8c8-39cc1d5bf8c6', (SELECT [ID] FROM [${flyway:defa
 
 -- CHECK constraint for MJ_BizApps_Referrals: Referral Tiers: Field: SLAResponseHours was newly set or modified since the last generation of the validation function, the code was regenerated and updating the GeneratedCode table with the new generated validation function
 IF NOT EXISTS (
-      SELECT 1 FROM [${flyway:defaultSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '21266FBF-9BAE-4EAB-A5D9-DB421B479369'
+      SELECT 1 FROM [${mjSchema}].[GeneratedCode] WHERE [CategoryID] = (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators') AND [LinkedEntityID] = 'DF238F34-2837-EF11-86D4-6045BDEE16E6' AND [LinkedRecordPrimaryKey] = '21266FBF-9BAE-4EAB-A5D9-DB421B479369'
    )
    BEGIN
-      INSERT INTO [${flyway:defaultSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
-VALUES ('75724174-9d94-450f-a700-eabeb7356a99', (SELECT [ID] FROM [${flyway:defaultSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([SLAResponseHours]>(0))', 'public ValidateSLAResponseHoursGreaterThanZero(result: ValidationResult) {
+      INSERT INTO [${mjSchema}].[GeneratedCode] ([ID], [CategoryID], [GeneratedByModelID], [GeneratedAt], [Language], [Status], [Source], [Code], [Description], [Name], [LinkedEntityID], [LinkedRecordPrimaryKey])
+VALUES ('75724174-9d94-450f-a700-eabeb7356a99', (SELECT [ID] FROM [${mjSchema}].[vwGeneratedCodeCategories] WHERE [Name]='CodeGen: Validators'), '4B500A24-0259-4EFF-9E34-24E9F5EC9DAB', GETUTCDATE(), 'TypeScript', 'Approved', '([SLAResponseHours]>(0))', 'public ValidateSLAResponseHoursGreaterThanZero(result: ValidationResult) {
 	if (this.SLAResponseHours != null && this.SLAResponseHours <= 0) {
 		result.Errors.push(new ValidationErrorInfo(
 			"SLAResponseHours",
