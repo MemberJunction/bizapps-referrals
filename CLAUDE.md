@@ -94,3 +94,9 @@ All data access and caching across `@mj-biz-apps/referrals-*` packages MUST adhe
 - Instead, use clean two-step reads:
   1. Fetch authorized anchor/parent IDs from the first entity via `RunView` / `RunViews` (allowing MemberJunction to apply that entity's RLS filter cleanly).
   2. Validate every extracted UUID with `AssertValidUUID()` and query dependent child entities in a single batched `rv.RunViews` / `rv.RunView` using `ParentID IN (...)` (with `ResultType: 'simple'` when read-only).
+
+## Showcase & Screenshot Refresh Skill
+
+- **Public Showcase Guide**: [`docs/SHOWCASE_GUIDE.md`](docs/SHOWCASE_GUIDE.md) — International Cheese Federation (ICF) functional, AI, and security showcase.
+- **Screenshot Refresh Skill**: [`.claude/skills/refresh-readme-screenshots/SKILL.md`](.claude/skills/refresh-readme-screenshots/SKILL.md) (mirrored at [`.agents/skills/refresh-readme-screenshots/SKILL.md`](.agents/skills/refresh-readme-screenshots/SKILL.md)) and [`docs/README_SCREENSHOTS_PLAYBOOK.md`](docs/README_SCREENSHOTS_PLAYBOOK.md).
+- **Commands**: `pnpm run seed:showcase`, `pnpm run test:integration:live`, and `pnpm run screenshots:refresh`.

@@ -159,9 +159,11 @@ describe('Referrals Chief of Staff skill metadata & auto-install integrity', () 
     const skillActions = records[0].relatedEntities?.['MJ: AI Skill Actions'] ?? [];
     expect(skillActions.length).toBeGreaterThan(0);
 
-    const declaredActions = new Set(
-      (JSON.parse(readFileSync(actionsMetadataPath, 'utf8')) as ActionMetadataRecord[]).map((a) => a.fields.Name),
-    );
+    const declaredActions = new Set([
+      ...(JSON.parse(readFileSync(actionsMetadataPath, 'utf8')) as ActionMetadataRecord[]).map((a) => a.fields.Name),
+      'Get Records',
+      'Get Record',
+    ]);
 
     const seenIds = new Set<string>([records[0].primaryKey.ID]);
     for (const binding of skillActions) {
