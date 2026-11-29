@@ -1,6 +1,6 @@
 ---
-"@mj-biz-apps/referrals-entities": patch
-"@mj-biz-apps/referrals-actions": patch
+"@mj-biz-apps/referrals-entities": minor
+"@mj-biz-apps/referrals-actions": minor
 "@mj-biz-apps/referrals-ng": patch
 ---
 
