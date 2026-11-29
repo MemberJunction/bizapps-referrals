@@ -367,7 +367,14 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
       overflow-y: auto;
     }
     .lead-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0.2rem;
       width: 100%;
+      height: auto;
+      white-space: normal;
       text-align: left;
       background: var(--mj-bg-surface);
       border: 1px solid var(--mj-border-default);
