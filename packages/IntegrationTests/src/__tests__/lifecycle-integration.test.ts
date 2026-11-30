@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../Server/dist/generated/generated.js', () => ({}));
+vi.mock('../../../Server/src/generated/generated.js', () => ({}));
 
 import {
   DatabaseProviderBase,
