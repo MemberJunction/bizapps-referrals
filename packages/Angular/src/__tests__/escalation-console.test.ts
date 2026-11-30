@@ -135,9 +135,50 @@ describe('ReferralsEscalationConsoleComponent (Wave 3 Slice 4, AC-37/AC-38)', ()
     fixture.detectChanges();
 
     const host: HTMLElement = fixture.nativeElement;
-    expect(host.textContent).toContain('Open Level 1');
+    expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(3);
+    expect(statTiles[0].textContent).toContain('Open Level 1');
+    expect(statTiles[0].textContent).toContain('1');
+    expect(statTiles[1].textContent).toContain('SLA Breaches (7 Days)');
+    expect(statTiles[1].textContent).toContain('0');
+    expect(statTiles[2].textContent).toContain('Exhausted Requests');
+    expect(statTiles[2].textContent).toContain('0');
+
+    const cards = Array.from(host.querySelectorAll('mj-card.escalation-card'));
+    expect(cards).toHaveLength(1);
+    const badges = Array.from(cards[0].querySelectorAll('mj-badge'));
+    expect(badges.some((b) => b.textContent?.includes('CascadeExhausted'))).toBe(true);
     expect(host.textContent).toContain('REF-1');
     expect(host.querySelector('[aria-label*="Open linked task"]')).not.toBeNull();
+    fixture.destroy();
+  });
+
+  it('renders zero-count stat tiles and empty queue hint when no escalations exist', async () => {
+    runViewsMock.mockResolvedValue([
+      { Success: true, Results: [] },
+      { Success: true, Results: [] },
+      { Success: true, Results: [] },
+    ]);
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsEscalationConsoleComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsEscalationConsoleComponent);
+    const cmp = fixture.componentInstance;
+    fixture.detectChanges();
+    await cmp.Refresh();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(2);
+    expect(statTiles[0].textContent).toContain('SLA Breaches (7 Days)');
+    expect(statTiles[0].textContent).toContain('0');
+    expect(statTiles[1].textContent).toContain('Exhausted Requests');
+    expect(statTiles[1].textContent).toContain('0');
+    expect(host.querySelector('.empty-hint')?.textContent).toContain('queue is clear');
     fixture.destroy();
   });
 

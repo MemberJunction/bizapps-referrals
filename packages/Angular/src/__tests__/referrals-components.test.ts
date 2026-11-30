@@ -147,7 +147,7 @@ vi.mock('@memberjunction/ng-base-forms', async (importOriginal) => {
   };
 });
 
-import { CascadeRoutingService, MatchingEngine } from '@mj-biz-apps/referrals-core';
+import { MatchingEngine } from '@mj-biz-apps/referrals-core';
 import { NavigationService } from '@memberjunction/ng-shared';
 import {
   ReferralsOpsTelemetryComponent,
@@ -412,9 +412,10 @@ describe('@mj-biz-apps/referrals-ng DOM rendering & interaction tests (ART-TEST-
       }),
     );
 
+    const openNavSpy = vi.fn();
     TestBed.configureTestingModule({
       imports: [ReferralsOpsTelemetryComponent],
-      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: openNavSpy } }],
     });
 
     const fixture = TestBed.createComponent(ReferralsOpsTelemetryComponent);
@@ -422,10 +423,49 @@ describe('@mj-biz-apps/referrals-ng DOM rendering & interaction tests (ART-TEST-
     fixture.detectChanges();
 
     const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(9);
+    expect(statTiles[0].textContent).toContain('Total Requests');
+    expect(statTiles[0].textContent).toContain('2');
+    expect(statTiles[4].textContent).toContain('50%');
+
+    const escalationsTile = statTiles[8] as HTMLElement;
+    expect(escalationsTile.getAttribute('role')).toBe('button');
+    escalationsTile.click();
+    expect(openNavSpy).toHaveBeenCalledWith('Escalations');
+
+    expect(host.querySelectorAll('mj-card.table-card')).toHaveLength(2);
+    expect(host.querySelectorAll('mj-badge').length).toBeGreaterThanOrEqual(3);
     expect(host.textContent).toContain('Corporate M&A');
     expect(host.textContent).toContain('Delaware');
     expect(host.textContent).toContain('Deficit');
     expect(host.textContent).toContain('50%');
+    fixture.destroy();
+  });
+
+  it('renders ReferralsOpsTelemetryComponent KPI tiles via mj-stat-tile when dataset is empty', async () => {
+    runViewsMock.mockImplementation(async (views: Array<{ EntityName: string }>) =>
+      views.map(() => ({ Success: true, Results: [] })),
+    );
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsOpsTelemetryComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: vi.fn() } }],
+    });
+
+    const fixture = TestBed.createComponent(ReferralsOpsTelemetryComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(9);
+    expect(statTiles[0].textContent).toContain('0');
+    expect(statTiles[4].textContent).toContain('0%');
+    expect(statTiles[5].textContent).toContain('0.0');
+    expect(host.textContent).toContain('No supply-demand activity recorded yet.');
+    expect(host.textContent).toContain('No referral requests found.');
     fixture.destroy();
   });
 });

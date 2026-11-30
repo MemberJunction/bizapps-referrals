@@ -193,6 +193,47 @@ describe('Angular batched RunViews and ReferralsEngineBase reuse', () => {
     fixture.destroy();
   });
 
+  it('ReferralsReportGalleryComponent renders stat tiles, mj-card gallery panels, mj-badge chips, and preserves click handlers', async () => {
+    wireMockRunViews();
+    const openEntitySpy = vi.fn();
+    TestBed.configureTestingModule({
+      imports: [ReferralsReportGalleryComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: openEntitySpy } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsReportGalleryComponent);
+    const cmp = fixture.componentInstance;
+
+    await cmp.ngOnInit();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
+    expect(host.querySelectorAll('mj-stat-tile.kpi-tile')).toHaveLength(5);
+    const cards = Array.from(host.querySelectorAll('mj-card.chart-panel'));
+    expect(cards).toHaveLength(6);
+    expect(host.querySelectorAll('mj-badge').length).toBeGreaterThanOrEqual(2);
+
+    // Click handler on Partner Payout & Engagement Ledger profile button is preserved
+    const profileBtn = host.querySelector('.link-btn') as HTMLButtonElement | null;
+    expect(profileBtn).not.toBeNull();
+    expect(profileBtn?.textContent).toContain('Jane Counsel');
+    profileBtn?.click();
+    expect(openEntitySpy).toHaveBeenCalledWith(
+      'MJ_BizApps_Referrals: Professional Profiles',
+      expect.anything(),
+    );
+
+    // Period filter button click handler updates state & cards cleanly
+    const thirtyDayBtn = Array.from(host.querySelectorAll('.filter-btn')).find((b) =>
+      b.textContent?.includes('Last 30 Days'),
+    ) as HTMLButtonElement | undefined;
+    expect(thirtyDayBtn).toBeDefined();
+    thirtyDayBtn?.click();
+    fixture.detectChanges();
+    expect(cmp.SelectedPeriod).toBe('30d');
+    fixture.destroy();
+  });
+
   it('ReferralsCredentialDirectoryComponent batches all 4 transactional views into 1 RunViews call and resolves PracticeArea/Jurisdiction names via ReferralsEngineBase', async () => {
     wireMockRunViews();
     TestBed.configureTestingModule({

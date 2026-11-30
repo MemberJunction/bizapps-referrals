@@ -95,7 +95,7 @@ import { ReferralsProInboxComponent } from '../lib/components/pro-inbox.componen
 import { ReferralsSeekerIntakeComponent } from '../lib/components/seeker-intake.component.js';
 import { NavigationService } from '@memberjunction/ng-shared';
 import { CapacityReadinessService, CascadeRoutingService, MatchingEngine } from '@mj-biz-apps/referrals-core';
-import { ReferralsEngineBase } from '@mj-biz-apps/referrals-entities';
+import { ReferralsEngineBase, type ReferralAssignmentEntity } from '@mj-biz-apps/referrals-entities';
 
 describe('Wave 3 Slice 4 Pro Inbox (AC-40) & Seeker Intake (AC-41) enhancements', () => {
   beforeAll(() => {
@@ -267,6 +267,92 @@ describe('Wave 3 Slice 4 Pro Inbox (AC-40) & Seeker Intake (AC-41) enhancements'
 
       await cmp.MarkInProgress();
       expect(markSpy).toHaveBeenCalledWith(assignmentId, mockCurrentUser);
+      fixture.destroy();
+    });
+
+    it('renders inbox rows via mj-row, maps status badges to variants/tones, and handles large-count boundary', async () => {
+      const statuses: Array<ReferralAssignmentEntity['Status']> = [
+        'Offered',
+        'Accepted',
+        'InProgress',
+        'Declined',
+        'Expired',
+        'ConflictRejected',
+      ];
+      const largeAssignments: ReferralAssignmentEntity[] = Array.from({ length: 120 }, (_, i) => ({
+        ID: `70000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+        ReferralRequestID: requestId,
+        ProfessionalProfileID: profileId,
+        CascadeOrder: i + 1,
+        Status: statuses[i % statuses.length],
+        MatchScore: 90 - (i % 20),
+        ConflictStatus: 'Cleared',
+        SLADeadlineAt: new Date(Date.now() + (i + 1) * 60_000),
+      })) as ReferralAssignmentEntity[];
+
+      runViewMock.mockImplementation(async (params: { EntityName: string }) => {
+        if (params.EntityName === 'MJ_BizApps_Referrals: Professional Profiles') {
+          return {
+            Success: true,
+            Results: [
+              {
+                ID: profileId,
+                UserID: mockCurrentUser.ID,
+                AvailabilityStatus: 'Available',
+                ReadinessScore: 88,
+                ActiveReferralCount: 1,
+                MaxConcurrentReferrals: 5,
+                Save: vi.fn().mockResolvedValue(true),
+              },
+            ],
+          };
+        }
+        return { Success: true, Results: largeAssignments };
+      });
+      runViewsMock.mockResolvedValue([
+        { Success: true, Results: [{ ID: requestId, RequestNumber: 'REF-50', MatterTitle: 'Trademark Filing' }] },
+        { Success: true, Results: [{ ID: 'cp-1', PartyName: 'Adverse Dairy Co.', PartyRole: 'Adverse' }] },
+      ]);
+
+      TestBed.configureTestingModule({
+        imports: [ReferralsProInboxComponent],
+        providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: vi.fn() } }],
+      });
+      const fixture = TestBed.createComponent(ReferralsProInboxComponent);
+      const cmp = fixture.componentInstance;
+      await cmp.ngOnInit();
+      fixture.detectChanges();
+
+      const host: HTMLElement = fixture.nativeElement;
+      expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
+      const leadRows = Array.from(host.querySelectorAll('mj-row.lead-item'));
+      expect(leadRows).toHaveLength(120);
+
+      // Verify status badge tone & variant mappings
+      expect(cmp.GetAssignmentBadgeTone('Accepted')).toBe('success');
+      expect(cmp.GetAssignmentBadgeVariant('Accepted')).toBe('subtle');
+      expect(cmp.GetAssignmentBadgeTone('InProgress')).toBe('info');
+      expect(cmp.GetAssignmentBadgeVariant('InProgress')).toBe('solid');
+      expect(cmp.GetAssignmentBadgeTone('Declined')).toBe('warning');
+      expect(cmp.GetAssignmentBadgeVariant('Declined')).toBe('outline');
+      expect(cmp.GetAssignmentBadgeTone('Expired')).toBe('error');
+      expect(cmp.GetAssignmentBadgeVariant('Expired')).toBe('outline');
+      expect(cmp.GetAssignmentBadgeTone('ConflictRejected')).toBe('error');
+      expect(cmp.GetAssignmentBadgeVariant('ConflictRejected')).toBe('subtle');
+
+      const firstBadge = leadRows[0].querySelector('mj-badge');
+      const thirdBadge = leadRows[2].querySelector('mj-badge');
+      const fourthBadge = leadRows[3].querySelector('mj-badge');
+      expect(firstBadge?.classList.contains('mj-badge-subtle')).toBe(true);
+      expect(thirdBadge?.classList.contains('mj-badge-solid')).toBe(true);
+      expect(fourthBadge?.classList.contains('mj-badge-outline')).toBe(true);
+
+      // Selecting the last row via click updates SelectedAssignment
+      (leadRows[119] as HTMLElement).click();
+      await Promise.resolve();
+      fixture.detectChanges();
+      expect(cmp.SelectedAssignment?.CascadeOrder).toBe(120);
+      expect(host.querySelectorAll('mj-row.party-row')).toHaveLength(1);
       fixture.destroy();
     });
   });

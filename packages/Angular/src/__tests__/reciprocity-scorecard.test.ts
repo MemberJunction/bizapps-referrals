@@ -171,9 +171,44 @@ describe('ReferralsReciprocityScorecardComponent (Wave 3 Slice 4, AC-37/AC-39)',
     expect(cmp.Rows.map((r) => r.ProfessionalProfileID)).toEqual(['p-high', 'p-low']);
     expect(cmp.Rows[0].AcceptanceRate).toBe(80);
     const host: HTMLElement = fixture.nativeElement;
-    expect(host.textContent).toContain('High Giver');
+    expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(4);
+    expect(statTiles[0].textContent).toContain('Professionals Tracked');
+    expect(statTiles[0].textContent).toContain('2');
+
+    expect(host.querySelector('mj-card.table-card')).not.toBeNull();
+    const rows = Array.from(host.querySelectorAll('mj-row.scorecard-row'));
+    expect(rows).toHaveLength(2);
+    expect(rows[0].textContent).toContain('High Giver');
+    expect(rows[1].textContent).toContain('Low Giver');
+    expect(rows[0].querySelectorAll('mj-metric').length).toBeGreaterThanOrEqual(8);
+    expect(rows[0].textContent).toContain('3.50');
+    expect(rows[1].textContent).toContain('1.20');
     expect(host.textContent).toContain('80%');
-    expect(host.querySelectorAll('.readiness-badge')).toHaveLength(2);
+    expect(host.querySelectorAll('mj-row.scorecard-row mj-badge')).toHaveLength(2);
+    fixture.destroy();
+  });
+
+  it('renders zero-value stat tiles and an empty mj-row when no reciprocity snapshots exist', async () => {
+    mockViews([], []);
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsReciprocityScorecardComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsReciprocityScorecardComponent);
+    const cmp = fixture.componentInstance;
+    await cmp.ngOnInit();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles).toHaveLength(4);
+    expect(statTiles[0].textContent).toContain('0');
+    expect(statTiles[1].textContent).toContain('0%');
+    const emptyRow = host.querySelector('mj-card.table-card mj-row');
+    expect(emptyRow?.textContent).toContain('No reciprocity snapshots');
     fixture.destroy();
   });
 
