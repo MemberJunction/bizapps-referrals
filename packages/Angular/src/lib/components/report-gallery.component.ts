@@ -18,6 +18,19 @@ import {
   MJPageLayoutComponent,
 } from '@memberjunction/ng-ui-components';
 import {
+  MJBadgeComponent,
+  MJCardBodyDirective,
+  MJCardComponent,
+  MJCardHeaderDirective,
+  MJIconComponent,
+  MJRowComponent,
+  MJRowContentDirective,
+  MJStatTileComponent,
+  MJStatTileFooterDirective,
+  MJSurfaceBodyDirective,
+  MJSurfaceComponent,
+} from '@memberjunction/ui-primitives-core/angular';
+import {
   DomainVocabulary,
   VOCABULARY_PRESETS,
   VocabularyService,
@@ -94,19 +107,33 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
     MJPageLayoutComponent,
     MJPageHeaderComponent,
     MJPageBodyComponent,
+    MJSurfaceComponent,
+    MJSurfaceBodyDirective,
+    MJCardComponent,
+    MJCardHeaderDirective,
+    MJCardBodyDirective,
+    MJStatTileComponent,
+    MJStatTileFooterDirective,
+    MJBadgeComponent,
+    MJRowComponent,
+    MJRowContentDirective,
+    MJIconComponent,
   ],
   selector: 'mj-referrals-report-gallery',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     .report-gallery {
       padding: var(--mj-space-6, 1.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: var(--mj-space-6, 1.5rem);
       background: var(--mj-bg-page);
       color: var(--mj-text-primary);
       font-family: var(--mj-font-family, inherit);
       min-height: 100%;
+      width: 100%;
+    }
+    .report-gallery-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mj-space-6, 1.5rem);
     }
     .toolbar-group {
       display: flex;
@@ -167,28 +194,6 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: var(--mj-space-4, 1rem);
     }
-    .kpi-card {
-      background: var(--mj-bg-surface-card);
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-lg, 8px);
-      box-shadow: var(--mj-shadow-sm);
-      padding: var(--mj-space-4, 1.1rem);
-      display: flex;
-      flex-direction: column;
-      gap: var(--mj-space-1, 0.25rem);
-    }
-    .kpi-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--mj-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .kpi-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--mj-text-primary);
-    }
     .kpi-sub {
       font-size: 0.74rem;
       color: var(--mj-status-success-text, var(--mj-status-success));
@@ -199,14 +204,7 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       gap: var(--mj-space-5, 1.25rem);
     }
     .chart-panel {
-      background: var(--mj-bg-surface-card);
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-lg, 8px);
-      box-shadow: var(--mj-shadow-sm);
-      padding: var(--mj-space-5, 1.25rem);
-      display: flex;
-      flex-direction: column;
-      gap: var(--mj-space-4, 1rem);
+      --mj-card-bg: var(--mj-bg-surface-card);
     }
     .panel-heading {
       margin: 0;
@@ -217,21 +215,35 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       justify-content: space-between;
       align-items: center;
       gap: var(--mj-space-2, 0.5rem);
+      width: 100%;
+    }
+    .panel-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--mj-space-2, 0.5rem);
     }
     .panel-sub {
       font-size: 0.75rem;
       color: var(--mj-text-muted);
       font-weight: 500;
     }
+    .bar-mj-row {
+      --mj-row-min-height: auto;
+      --mj-row-padding-block: var(--mj-space-1, 0.25rem);
+      --mj-row-padding-inline: 0;
+      margin-bottom: var(--mj-space-1, 0.25rem);
+    }
     .bar-row {
       display: flex;
       flex-direction: column;
       gap: var(--mj-space-1, 0.25rem);
-      margin-bottom: var(--mj-space-2-5, 0.65rem);
+      width: 100%;
     }
     .bar-label-group {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: var(--mj-space-2, 0.5rem);
       font-size: 0.8rem;
       color: var(--mj-text-secondary);
     }
@@ -275,25 +287,6 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
     tbody tr:hover {
       background: var(--mj-bg-surface-hover);
     }
-    .status-badge {
-      display: inline-block;
-      padding: var(--mj-space-0-5, 0.2rem) var(--mj-space-2, 0.5rem);
-      border-radius: var(--mj-radius-full, 999px);
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .status-badge.deficit {
-      background: var(--mj-status-error-bg, color-mix(in srgb, var(--mj-status-error) 12%, transparent));
-      color: var(--mj-status-error-text, var(--mj-status-error));
-    }
-    .status-badge.balanced {
-      background: var(--mj-status-success-bg, color-mix(in srgb, var(--mj-status-success) 12%, transparent));
-      color: var(--mj-status-success-text, var(--mj-status-success));
-    }
-    .status-badge.surplus {
-      background: var(--mj-status-info-bg, color-mix(in srgb, var(--mj-status-info) 12%, transparent));
-      color: var(--mj-status-info-text, var(--mj-status-info));
-    }
     .link-btn {
       background: none;
       border: none;
@@ -309,16 +302,6 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
     .link-btn:hover {
       color: var(--mj-text-link-hover, var(--mj-brand-primary-hover));
       text-decoration: underline;
-    }
-    .category-chip {
-      display: inline-block;
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--mj-radius-sm, 4px);
-      font-size: 0.7rem;
-      font-weight: 600;
-      background: var(--mj-bg-surface-sunken);
-      color: var(--mj-text-secondary);
-      border: 1px solid var(--mj-border-subtle);
     }
   `],
   template: `
@@ -345,208 +328,231 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
         </div>
       </mj-page-header>
       <mj-page-body>
-        <div class="report-gallery">
-          <section class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">Total {{ Vocab.MatterLabel }} Intakes</span>
-              <span class="kpi-value">{{ TotalRequests }}</span>
-              <span class="kpi-sub">{{ CompletedRequests }} completed engagements</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Offer Acceptance Rate</span>
-              <span class="kpi-value">{{ AcceptanceRate }}%</span>
-              <span class="kpi-sub">Target: &ge; 80%</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Median Response SLA</span>
-              <span class="kpi-value">{{ MedianResponseHours }}h</span>
-              <span class="kpi-sub">Conflict clearance: {{ ConflictClearanceRate }}%</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Avg Semantic Match</span>
-              <span class="kpi-value">{{ AverageMatchScore }}%</span>
-              <span class="kpi-sub">{{ TotalAssignments }} routing evaluations</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Average Satisfaction</span>
-              <span class="kpi-value">{{ AverageRating }} / 5.0</span>
-              <span class="kpi-sub">Based on {{ FeedbackCount }} reviews</span>
-            </div>
-          </section>
+        <mj-surface class="report-gallery" Level="bare" [Frameless]="true" Padding="none">
+          <div mjSurfaceBody class="report-gallery-body">
+            <section class="kpi-grid">
+              <mj-stat-tile [Label]="'Total ' + Vocab.MatterLabel + ' Intakes'" [Value]="TotalRequests" Size="sm">
+                <span mjStatTileFooter class="kpi-sub">{{ CompletedRequests }} completed engagements</span>
+              </mj-stat-tile>
+              <mj-stat-tile Label="Offer Acceptance Rate" [Value]="AcceptanceRate + '%'" Size="sm">
+                <span mjStatTileFooter class="kpi-sub">Target: &ge; 80%</span>
+              </mj-stat-tile>
+              <mj-stat-tile Label="Median Response SLA" [Value]="MedianResponseHours + 'h'" Size="sm">
+                <span mjStatTileFooter class="kpi-sub">Conflict clearance: {{ ConflictClearanceRate }}%</span>
+              </mj-stat-tile>
+              <mj-stat-tile Label="Avg Semantic Match" [Value]="AverageMatchScore + '%'" Size="sm">
+                <span mjStatTileFooter class="kpi-sub">{{ TotalAssignments }} routing evaluations</span>
+              </mj-stat-tile>
+              <mj-stat-tile Label="Average Satisfaction" [Value]="AverageRating + ' / 5.0'" Size="sm">
+                <span mjStatTileFooter class="kpi-sub">Based on {{ FeedbackCount }} reviews</span>
+              </mj-stat-tile>
+            </section>
 
-          <section class="charts-grid">
-            <!-- SLA Response Distribution -->
-            <div class="chart-panel">
-              <h3 class="panel-heading">
-                <span>Response SLA Compliance</span>
-                <span class="panel-sub">Target SLA: 24h</span>
-              </h3>
-              <div>
-                @for (bucket of SlaDistribution; track bucket.Label) {
-                  <div class="bar-row">
-                    <div class="bar-label-group">
-                      <span>{{ bucket.Label }}</span>
-                      <span>{{ bucket.Count }} ({{ bucket.Percentage }}%)</span>
-                    </div>
-                    <div class="bar-track">
-                      <div class="bar-fill" [style.width.%]="bucket.Percentage"></div>
-                    </div>
-                  </div>
-                }
-              </div>
-            </div>
-
-            <!-- Cascade Conversion Funnel -->
-            <div class="chart-panel">
-              <h3 class="panel-heading">
-                <span>Cascade Conversion Funnel</span>
-                <span class="panel-sub">Intake &rarr; Retention</span>
-              </h3>
-              <div>
-                @for (stage of CascadeFunnel; track stage.StageName) {
-                  <div class="bar-row">
-                    <div class="bar-label-group">
-                      <span>{{ stage.StageName }}</span>
-                      <span>{{ stage.Count }} ({{ stage.Rate }}%)</span>
-                    </div>
-                    <div class="bar-track">
-                      <div class="bar-fill bar-fill--success" [style.width.%]="stage.Rate"></div>
-                    </div>
-                  </div>
-                }
-              </div>
-            </div>
-
-            <!-- Practice Area Demand -->
-            <div class="chart-panel">
-              <h3 class="panel-heading">
-                <span>{{ Vocab.PracticeAreaLabel }} Demand</span>
-                <span class="panel-sub">{{ PracticeAreaBars.length }} Active Specialties</span>
-              </h3>
-              <div>
-                @for (pa of PracticeAreaBars; track pa.Name) {
-                  <div class="bar-row">
-                    <div class="bar-label-group">
-                      <span>
-                        {{ pa.Name }}
-                        <span class="category-chip">{{ pa.Category }}</span>
-                      </span>
-                      <span>{{ pa.RequestCount }} req / {{ pa.ProCount }} {{ Vocab.ProfessionalPluralLabel }}</span>
-                    </div>
-                    <div class="bar-track">
-                      <div class="bar-fill bar-fill--accent" [style.width.%]="pa.SharePct"></div>
-                    </div>
-                  </div>
-                }
-              </div>
-            </div>
-
-            <!-- Semantic Match Quality -->
-            <div class="chart-panel">
-              <h3 class="panel-heading">
-                <span>Semantic Match Quality</span>
-                <span class="panel-sub">Avg Score: {{ AverageMatchScore }}%</span>
-              </h3>
-              <div>
-                @for (mq of MatchQualityBuckets; track mq.Label) {
-                  <div class="bar-row">
-                    <div class="bar-label-group">
-                      <span>{{ mq.Label }}</span>
-                      <span>{{ mq.Count }} ({{ mq.Percentage }}%)</span>
-                    </div>
-                    <div class="bar-track">
-                      <div class="bar-fill" [style.width.%]="mq.Percentage" [style.background]="mq.Color"></div>
-                    </div>
-                  </div>
-                }
-              </div>
-            </div>
-          </section>
-
-          <!-- Partner Payout & Performance Ledger -->
-          <section class="chart-panel">
-            <h3 class="panel-heading">
-              <span>Partner Payout &amp; Engagement Ledger</span>
-              <span class="panel-sub">{{ PartnerPayoutRows.length }} Verified {{ Vocab.ProfessionalPluralLabel }}</span>
-            </h3>
-            <div class="table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th>{{ Vocab.ProfessionalLabel }}</th>
-                    <th>Organization / Firm</th>
-                    <th>Accepted</th>
-                    <th>Completed</th>
-                    <th>Avg SLA</th>
-                    <th>Rating</th>
-                    <th>Rate Range</th>
-                    <th>Est. Engagement Volume</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (partner of PartnerPayoutRows; track partner.ProfileID) {
-                    <tr>
-                      <td>
-                        <button type="button" mjButton Variant="flat" Size="sm" class="link-btn" (click)="OpenProfile(partner.ProfileID)">
-                          {{ partner.DisplayName }}
-                        </button>
-                      </td>
-                      <td>{{ partner.FirmName }}</td>
-                      <td>{{ partner.AcceptedCount }}</td>
-                      <td>{{ partner.CompletedCount }}</td>
-                      <td>{{ partner.AverageResponseHours != null ? (partner.AverageResponseHours + 'h') : '—' }}</td>
-                      <td>{{ partner.AverageRating != null ? (partner.AverageRating + ' / 5.0') : '—' }}</td>
-                      <td>
-                        @if (partner.HourlyRateMin != null && partner.HourlyRateMax != null) {
-                          \${{ partner.HourlyRateMin }}–\${{ partner.HourlyRateMax }}/hr
-                        } @else {
-                          —
-                        }
-                      </td>
-                      <td class="cell-emphasis-strong">\${{ partner.EstimatedVolume | number:'1.0-0' }}</td>
-                    </tr>
+            <section class="charts-grid">
+              <!-- SLA Response Distribution -->
+              <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+                <h3 mjCardHeader class="panel-heading">
+                  <span class="panel-title-group">
+                    <mj-icon Name="activity" Size="sm" Tone="info" [Decorative]="true" />
+                    <span>Response SLA Compliance</span>
+                  </span>
+                  <span class="panel-sub">Target SLA: 24h</span>
+                </h3>
+                <div mjCardBody>
+                  @for (bucket of SlaDistribution; track bucket.Label) {
+                    <mj-row Density="xs" class="bar-mj-row">
+                      <div mjRowContent class="bar-row">
+                        <div class="bar-label-group">
+                          <span>{{ bucket.Label }}</span>
+                          <span>{{ bucket.Count }} ({{ bucket.Percentage }}%)</span>
+                        </div>
+                        <div class="bar-track">
+                          <div class="bar-fill" [style.width.%]="bucket.Percentage"></div>
+                        </div>
+                      </div>
+                    </mj-row>
                   }
-                </tbody>
-              </table>
-            </div>
-          </section>
+                </div>
+              </mj-card>
 
-          <!-- Supply-Demand Equilibrium Matrix -->
-          <section class="chart-panel">
-            <h3 class="panel-heading">
-              <span>Supply &amp; Demand Equilibrium Matrix</span>
-              <span class="panel-sub">{{ SupplyDemandRows.length }} Segments Monitored</span>
-            </h3>
-            <div class="table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th>{{ Vocab.PracticeAreaLabel }}</th>
-                    <th>{{ Vocab.JurisdictionLabel }}</th>
-                    <th>Intake Requests</th>
-                    <th>Available {{ Vocab.ProfessionalPluralLabel }}</th>
-                    <th>Supply Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (row of SupplyDemandRows; track row.PracticeArea + ':' + row.Jurisdiction) {
-                    <tr>
-                      <td class="cell-emphasis">{{ row.PracticeArea }}</td>
-                      <td>{{ row.Jurisdiction }}</td>
-                      <td>{{ row.RequestsCount }}</td>
-                      <td>{{ row.AvailablePros }}</td>
-                      <td>
-                        <span class="status-badge" [ngClass]="row.Status.toLowerCase()">
-                          {{ row.Status }}
-                        </span>
-                      </td>
-                    </tr>
+              <!-- Cascade Conversion Funnel -->
+              <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+                <h3 mjCardHeader class="panel-heading">
+                  <span class="panel-title-group">
+                    <mj-icon Name="chart-line" Size="sm" Tone="success" [Decorative]="true" />
+                    <span>Cascade Conversion Funnel</span>
+                  </span>
+                  <span class="panel-sub">Intake &rarr; Retention</span>
+                </h3>
+                <div mjCardBody>
+                  @for (stage of CascadeFunnel; track stage.StageName) {
+                    <mj-row Density="xs" class="bar-mj-row">
+                      <div mjRowContent class="bar-row">
+                        <div class="bar-label-group">
+                          <span>{{ stage.StageName }}</span>
+                          <span>{{ stage.Count }} ({{ stage.Rate }}%)</span>
+                        </div>
+                        <div class="bar-track">
+                          <div class="bar-fill bar-fill--success" [style.width.%]="stage.Rate"></div>
+                        </div>
+                      </div>
+                    </mj-row>
                   }
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
+                </div>
+              </mj-card>
+
+              <!-- Practice Area Demand -->
+              <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+                <h3 mjCardHeader class="panel-heading">
+                  <span class="panel-title-group">
+                    <mj-icon Name="chart-line" Size="sm" Tone="info" [Decorative]="true" />
+                    <span>{{ Vocab.PracticeAreaLabel }} Demand</span>
+                  </span>
+                  <span class="panel-sub">{{ PracticeAreaBars.length }} Active Specialties</span>
+                </h3>
+                <div mjCardBody>
+                  @for (pa of PracticeAreaBars; track pa.Name) {
+                    <mj-row Density="xs" class="bar-mj-row">
+                      <div mjRowContent class="bar-row">
+                        <div class="bar-label-group">
+                          <span>
+                            {{ pa.Name }}
+                            <mj-badge Tone="neutral" Variant="subtle" Size="xs">{{ pa.Category }}</mj-badge>
+                          </span>
+                          <span>{{ pa.RequestCount }} req / {{ pa.ProCount }} {{ Vocab.ProfessionalPluralLabel }}</span>
+                        </div>
+                        <div class="bar-track">
+                          <div class="bar-fill bar-fill--accent" [style.width.%]="pa.SharePct"></div>
+                        </div>
+                      </div>
+                    </mj-row>
+                  }
+                </div>
+              </mj-card>
+
+              <!-- Semantic Match Quality -->
+              <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+                <h3 mjCardHeader class="panel-heading">
+                  <span class="panel-title-group">
+                    <mj-icon Name="check" Size="sm" Tone="success" [Decorative]="true" />
+                    <span>Semantic Match Quality</span>
+                  </span>
+                  <span class="panel-sub">Avg Score: {{ AverageMatchScore }}%</span>
+                </h3>
+                <div mjCardBody>
+                  @for (mq of MatchQualityBuckets; track mq.Label) {
+                    <mj-row Density="xs" class="bar-mj-row">
+                      <div mjRowContent class="bar-row">
+                        <div class="bar-label-group">
+                          <span>{{ mq.Label }}</span>
+                          <span>{{ mq.Count }} ({{ mq.Percentage }}%)</span>
+                        </div>
+                        <div class="bar-track">
+                          <div class="bar-fill" [style.width.%]="mq.Percentage" [style.background]="mq.Color"></div>
+                        </div>
+                      </div>
+                    </mj-row>
+                  }
+                </div>
+              </mj-card>
+            </section>
+
+            <!-- Partner Payout & Performance Ledger -->
+            <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+              <h3 mjCardHeader class="panel-heading">
+                <span class="panel-title-group">
+                  <mj-icon Name="user" Size="sm" Tone="info" [Decorative]="true" />
+                  <span>Partner Payout &amp; Engagement Ledger</span>
+                </span>
+                <span class="panel-sub">{{ PartnerPayoutRows.length }} Verified {{ Vocab.ProfessionalPluralLabel }}</span>
+              </h3>
+              <div mjCardBody class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{{ Vocab.ProfessionalLabel }}</th>
+                      <th>Organization / Firm</th>
+                      <th>Accepted</th>
+                      <th>Completed</th>
+                      <th>Avg SLA</th>
+                      <th>Rating</th>
+                      <th>Rate Range</th>
+                      <th>Est. Engagement Volume</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (partner of PartnerPayoutRows; track partner.ProfileID) {
+                      <tr>
+                        <td>
+                          <button type="button" mjButton Variant="flat" Size="sm" class="link-btn" (click)="OpenProfile(partner.ProfileID)">
+                            {{ partner.DisplayName }}
+                          </button>
+                        </td>
+                        <td>{{ partner.FirmName }}</td>
+                        <td>{{ partner.AcceptedCount }}</td>
+                        <td>{{ partner.CompletedCount }}</td>
+                        <td>{{ partner.AverageResponseHours != null ? (partner.AverageResponseHours + 'h') : '—' }}</td>
+                        <td>{{ partner.AverageRating != null ? (partner.AverageRating + ' / 5.0') : '—' }}</td>
+                        <td>
+                          @if (partner.HourlyRateMin != null && partner.HourlyRateMax != null) {
+                            \${{ partner.HourlyRateMin }}–\${{ partner.HourlyRateMax }}/hr
+                          } @else {
+                            —
+                          }
+                        </td>
+                        <td class="cell-emphasis-strong">\${{ partner.EstimatedVolume | number:'1.0-0' }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </mj-card>
+
+            <!-- Supply-Demand Equilibrium Matrix -->
+            <mj-card class="chart-panel" Level="base" Padding="md" Gap="md">
+              <h3 mjCardHeader class="panel-heading">
+                <span class="panel-title-group">
+                  <mj-icon Name="info" Size="sm" Tone="info" [Decorative]="true" />
+                  <span>Supply &amp; Demand Equilibrium Matrix</span>
+                </span>
+                <span class="panel-sub">{{ SupplyDemandRows.length }} Segments Monitored</span>
+              </h3>
+              <div mjCardBody class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{{ Vocab.PracticeAreaLabel }}</th>
+                      <th>{{ Vocab.JurisdictionLabel }}</th>
+                      <th>Intake Requests</th>
+                      <th>Available {{ Vocab.ProfessionalPluralLabel }}</th>
+                      <th>Supply Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of SupplyDemandRows; track row.PracticeArea + ':' + row.Jurisdiction) {
+                      <tr>
+                        <td class="cell-emphasis">{{ row.PracticeArea }}</td>
+                        <td>{{ row.Jurisdiction }}</td>
+                        <td>{{ row.RequestsCount }}</td>
+                        <td>{{ row.AvailablePros }}</td>
+                        <td>
+                          <mj-badge
+                            [Tone]="row.Status === 'Surplus' ? 'info' : row.Status === 'Deficit' ? 'error' : 'success'"
+                            Variant="subtle"
+                            Size="xs"
+                            [Pill]="true"
+                          >
+                            {{ row.Status }}
+                          </mj-badge>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </mj-card>
+          </div>
+        </mj-surface>
       </mj-page-body>
     </mj-page-layout>
   `,
