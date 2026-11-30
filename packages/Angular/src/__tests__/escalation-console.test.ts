@@ -149,6 +149,10 @@ describe('ReferralsEscalationConsoleComponent (Wave 3 Slice 4, AC-37/AC-38)', ()
     expect(cards).toHaveLength(1);
     const badges = Array.from(cards[0].querySelectorAll('mj-badge'));
     expect(badges.some((b) => b.textContent?.includes('CascadeExhausted'))).toBe(true);
+    expect(cmp.GetTriggerBadgeTone('SLABreach')).toBe('warning');
+    expect(cmp.GetTriggerBadgeTone('CascadeExhausted')).toBe('warning');
+    expect(cmp.GetTriggerBadgeTone('SLAWarning')).toBe('warning');
+    expect(cmp.GetTriggerBadgeTone('Manual')).toBe('info');
     expect(host.textContent).toContain('REF-1');
     expect(host.querySelector('[aria-label*="Open linked task"]')).not.toBeNull();
     fixture.destroy();

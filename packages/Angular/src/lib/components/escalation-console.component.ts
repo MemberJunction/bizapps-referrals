@@ -441,7 +441,6 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
     switch (triggerType) {
       case 'SLABreach':
       case 'CascadeExhausted':
-        return 'warning';
       case 'SLAWarning':
         return 'warning';
       default:
