@@ -1,0 +1,285 @@
+{
+  "mode": "before",
+  "distDir": "/tmp/referrals-before-ng/packages/Angular/dist",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "views": [
+    {
+      "view": "escalation-console",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "sheetWidth": 1440,
+      "sheetHeight": 866,
+      "pageTitle": "Escalation Console Refresh",
+      "kpiGrid": {
+        "x": 190,
+        "y": 166,
+        "w": 1060,
+        "h": 74
+      },
+      "kpiTileCount": 4,
+      "kpiChildren": [
+        {
+          "x": 190,
+          "y": 166,
+          "w": 256,
+          "h": 74
+        },
+        {
+          "x": 458,
+          "y": 166,
+          "w": 256,
+          "h": 74
+        },
+        {
+          "x": 726,
+          "y": 166,
+          "w": 256,
+          "h": 74
+        },
+        {
+          "x": 994,
+          "y": 166,
+          "w": 256,
+          "h": 74
+        }
+      ],
+      "mjSurfaceCount": 0,
+      "mjStatTileCount": 0,
+      "mjMetricCount": 0,
+      "mjBadgeCount": 0,
+      "mjRowCount": 0,
+      "mjCardCount": 0,
+      "blankIcons": [],
+      "decorativeBorders": [],
+      "hasRawMarkdownLeak": false,
+      "screenshotPath": "/Users/amith/Dropbox/develop/M5-sf-proj-one-contract/planning-joined-ws/.sf-worktrees/bizapps-referrals-BAABEA81-a5-dcc541c9/packages/Angular/src/__tests__/playwright/screenshots/escalation-console-before.png",
+      "screenshotBytes": 88538,
+      "screenshotSha256": "3fd571b2d51147f3a0771b758cab20b88954a9d45749a34f564b3bb15e82744e"
+    },
+    {
+      "view": "reciprocity-scorecard",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "sheetWidth": 1440,
+      "sheetHeight": 850,
+      "pageTitle": "Reciprocity ScorecardQuarterQ4 2026Q3 2026Q2 2026Q1 2026Q4 2025Q3 2025 Recompute",
+      "kpiGrid": {
+        "x": 90,
+        "y": 166,
+        "w": 1260,
+        "h": 74
+      },
+      "kpiTileCount": 4,
+      "kpiChildren": [
+        {
+          "x": 90,
+          "y": 166,
+          "w": 306,
+          "h": 74
+        },
+        {
+          "x": 408,
+          "y": 166,
+          "w": 306,
+          "h": 74
+        },
+        {
+          "x": 726,
+          "y": 166,
+          "w": 306,
+          "h": 74
+        },
+        {
+          "x": 1044,
+          "y": 166,
+          "w": 306,
+          "h": 74
+        }
+      ],
+      "mjSurfaceCount": 0,
+      "mjStatTileCount": 0,
+      "mjMetricCount": 0,
+      "mjBadgeCount": 0,
+      "mjRowCount": 0,
+      "mjCardCount": 0,
+      "blankIcons": [],
+      "decorativeBorders": [],
+      "hasRawMarkdownLeak": false,
+      "screenshotPath": "/Users/amith/Dropbox/develop/M5-sf-proj-one-contract/planning-joined-ws/.sf-worktrees/bizapps-referrals-BAABEA81-a5-dcc541c9/packages/Angular/src/__tests__/playwright/screenshots/reciprocity-scorecard-before.png",
+      "screenshotBytes": 62347,
+      "screenshotSha256": "ae683201e81e55d4261f1e57d582cc840a84f71925d23b93fd2a474a12b8b0c5"
+    },
+    {
+      "view": "ops-telemetry",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "sheetWidth": 1440,
+      "sheetHeight": 908,
+      "pageTitle": "Referrals Ops CommandExhausted Only Sweep Expired SLAs Refresh",
+      "kpiGrid": {
+        "x": 44,
+        "y": 166,
+        "w": 1352,
+        "h": 271
+      },
+      "kpiTileCount": 9,
+      "kpiChildren": [
+        {
+          "x": 44,
+          "y": 166,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 386,
+          "y": 166,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 727,
+          "y": 166,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 1069,
+          "y": 166,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 44,
+          "y": 261,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 386,
+          "y": 261,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 727,
+          "y": 261,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 1069,
+          "y": 261,
+          "w": 327,
+          "h": 81
+        },
+        {
+          "x": 44,
+          "y": 357,
+          "w": 327,
+          "h": 80
+        }
+      ],
+      "mjSurfaceCount": 0,
+      "mjStatTileCount": 0,
+      "mjMetricCount": 0,
+      "mjBadgeCount": 0,
+      "mjRowCount": 0,
+      "mjCardCount": 0,
+      "blankIcons": [],
+      "decorativeBorders": [],
+      "hasRawMarkdownLeak": false,
+      "screenshotPath": "/Users/amith/Dropbox/develop/M5-sf-proj-one-contract/planning-joined-ws/.sf-worktrees/bizapps-referrals-BAABEA81-a5-dcc541c9/packages/Angular/src/__tests__/playwright/screenshots/ops-telemetry-before.png",
+      "screenshotBytes": 121307,
+      "screenshotSha256": "d34161c2ac20610358a10a8755e47bcb4341df6089ec59d6da4e5f4a8e5f48cb"
+    },
+    {
+      "view": "report-gallery",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "sheetWidth": 1440,
+      "sheetHeight": 1296,
+      "pageTitle": "Referrals Report GalleryAll DomainsIT & Tech ConsultingLegalMedical & Healthcare",
+      "kpiGrid": {
+        "x": 48,
+        "y": 170,
+        "w": 1344,
+        "h": 100
+      },
+      "kpiTileCount": 5,
+      "kpiChildren": [
+        {
+          "x": 48,
+          "y": 170,
+          "w": 256,
+          "h": 100
+        },
+        {
+          "x": 320,
+          "y": 170,
+          "w": 256,
+          "h": 100
+        },
+        {
+          "x": 592,
+          "y": 170,
+          "w": 256,
+          "h": 100
+        },
+        {
+          "x": 864,
+          "y": 170,
+          "w": 256,
+          "h": 100
+        },
+        {
+          "x": 1136,
+          "y": 170,
+          "w": 256,
+          "h": 100
+        }
+      ],
+      "mjSurfaceCount": 0,
+      "mjStatTileCount": 0,
+      "mjMetricCount": 0,
+      "mjBadgeCount": 0,
+      "mjRowCount": 0,
+      "mjCardCount": 0,
+      "blankIcons": [],
+      "decorativeBorders": [],
+      "hasRawMarkdownLeak": false,
+      "screenshotPath": "/Users/amith/Dropbox/develop/M5-sf-proj-one-contract/planning-joined-ws/.sf-worktrees/bizapps-referrals-BAABEA81-a5-dcc541c9/packages/Angular/src/__tests__/playwright/screenshots/report-gallery-before.png",
+      "screenshotBytes": 215122,
+      "screenshotSha256": "5d7a9141df916536d32deaf58f503c85167fb9d61b7abd178fca36a96d346442"
+    },
+    {
+      "view": "pro-inbox",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "sheetWidth": 1440,
+      "sheetHeight": 850,
+      "pageTitle": "Member Pro Lead Inbox Readiness: 96 StatusAvailableLimitedOnLeaveUnavailableMax ",
+      "kpiGrid": null,
+      "kpiTileCount": 0,
+      "kpiChildren": [],
+      "mjSurfaceCount": 0,
+      "mjStatTileCount": 0,
+      "mjMetricCount": 0,
+      "mjBadgeCount": 0,
+      "mjRowCount": 0,
+      "mjCardCount": 0,
+      "blankIcons": [],
+      "decorativeBorders": [],
+      "hasRawMarkdownLeak": false,
+      "screenshotPath": "/Users/amith/Dropbox/develop/M5-sf-proj-one-contract/planning-joined-ws/.sf-worktrees/bizapps-referrals-BAABEA81-a5-dcc541c9/packages/Angular/src/__tests__/playwright/screenshots/pro-inbox-before.png",
+      "screenshotBytes": 105448,
+      "screenshotSha256": "f6377f842ea9ba57a3b356e8ff20c39f7a601d609626a458763995472dad1e8c"
+    }
+  ]
+}
