@@ -238,13 +238,13 @@ describe('Wave 3 Slice 4 Pro Inbox (AC-40) & Seeker Intake (AC-41) enhancements'
       const cmp = fixture.componentInstance;
       await cmp.ngOnInit();
 
-      cmp.CompletionOutcomeStatus = 'Completed';
+      cmp.CompletionOutcomeStatus = 'Resolved';
       cmp.CompletionFeeAmount = 2500;
       cmp.CompletionNotes = 'Matter closed successfully.';
       await cmp.CompleteAndReportOutcome();
 
       expect(completeSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ ReferralAssignmentID: assignmentId, OutcomeStatus: 'Completed', FeeAmount: 2500 }),
+        expect.objectContaining({ ReferralAssignmentID: assignmentId, OutcomeStatus: 'Resolved', FeeAmount: 2500 }),
         mockCurrentUser,
       );
       fixture.destroy();
