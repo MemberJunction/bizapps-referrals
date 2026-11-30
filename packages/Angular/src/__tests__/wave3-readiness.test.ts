@@ -125,4 +125,19 @@ describe('Wave 3 Slice 4 OpenApp v3 Readiness (AC-42..AC-46)', () => {
     const loadSection = panelSection.slice(0, panelSection.indexOf('\n}\n'));
     expect(loadSection).toContain('AssertValidUUID(rec.ID');
   });
+
+  it('NG8113 regression: every component in referrals-form-panels.ts importing MJButtonDirective uses mjButton in its template', () => {
+    const content = fs.readFileSync(path.join(ngLibDir, 'form-panels/referrals-form-panels.ts'), 'utf8');
+    const blocks = content.split('@Component({').slice(1);
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const block of blocks) {
+      const importsMatch = /imports:\s*\[([^\]]*)\]/.exec(block);
+      const templateMatch = /template:\s*`([\s\S]*?)`,\s*\n\}\)/.exec(block);
+      if (!importsMatch) continue;
+      if (/\bMJButtonDirective\b/.test(importsMatch[1])) {
+        expect(templateMatch).not.toBeNull();
+        expect(templateMatch![1]).toMatch(/\bmjButton\b/);
+      }
+    }
+  });
 });
