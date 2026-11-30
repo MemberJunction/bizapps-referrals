@@ -307,7 +307,7 @@ export class ProfessionalProfileHeroPanel extends BaseFormPanel implements OnIni
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-referral-assignment-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -368,7 +368,7 @@ export class ReferralAssignmentHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-conflict-check-party-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -407,7 +407,7 @@ export class ConflictCheckPartyHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-practice-area-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -448,7 +448,7 @@ export class PracticeAreaHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-jurisdiction-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -488,7 +488,7 @@ export class JurisdictionHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-referral-tier-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -529,7 +529,7 @@ export class ReferralTierHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-pro-practice-area-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -570,7 +570,7 @@ export class ProfessionalPracticeAreaHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-pro-jurisdiction-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -613,7 +613,7 @@ export class ProfessionalJurisdictionHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-referral-feedback-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -661,7 +661,7 @@ export class ReferralFeedbackHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-referral-escalation-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -720,7 +720,7 @@ export class ReferralEscalationHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-referral-outcome-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
@@ -774,7 +774,7 @@ export class ReferralOutcomeHeroPanel extends BaseFormPanel {
 })
 @Component({
   standalone: true,
-  imports: [CommonModule, MJButtonDirective],
+  imports: [CommonModule],
   selector: 'mj-professional-availability-window-hero-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [HERO_PANEL_STYLES],
