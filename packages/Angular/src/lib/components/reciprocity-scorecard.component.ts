@@ -253,6 +253,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
   public Rows: ScorecardRow[] = [];
   public IsRecomputing = false;
   public RecomputeSummary = '';
+  private refreshSequence = 0;
 
   async ngOnInit(): Promise<void> {
     super.ngOnInit();
@@ -299,6 +300,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
   }
 
   public async Refresh(): Promise<void> {
+    const seq = ++this.refreshSequence;
     const period = this.GetSelectedPeriod();
     const md = new Metadata();
     const rv =
@@ -318,8 +320,13 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
       md.CurrentUser,
     );
 
+    if (seq !== this.refreshSequence) {
+      return;
+    }
+
     if (!snapshotsRes.Success || snapshotsRes.Results.length === 0) {
       this.Rows = [];
+      this.cdr.markForCheck();
       return;
     }
 
@@ -332,6 +339,11 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
       },
       md.CurrentUser,
     );
+
+    if (seq !== this.refreshSequence) {
+      return;
+    }
+
     const profilesById = new Map<string, ProfessionalProfileEntity>();
     if (profilesRes.Success) {
       for (const p of profilesRes.Results) {
@@ -358,6 +370,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
         AttributedFeeTotal: s.AttributedFeeTotal,
       };
     }).sort((a, b) => b.ReciprocityIndex - a.ReciprocityIndex);
+    this.cdr.markForCheck();
   }
 
   public get AvgAcceptanceRate(): number {

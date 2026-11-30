@@ -131,6 +131,25 @@ const UPGRADED_COMPONENT_PATHS = [
   'src/lib/components/pro-inbox.component.ts',
 ] as const;
 
+async function createAndInitComponent<T extends { ngOnInit(): Promise<void> }>(
+  componentType: new () => T,
+): Promise<{ fixture: ReturnType<typeof TestBed.createComponent<T>>; cmp: T }> {
+  let initPromise: Promise<void> | undefined;
+  const origNgOnInit = componentType.prototype.ngOnInit;
+  const spy = vi.spyOn(componentType.prototype, 'ngOnInit').mockImplementation(function (this: T) {
+    initPromise = origNgOnInit.call(this);
+    return initPromise;
+  });
+  const fixture = TestBed.createComponent(componentType);
+  fixture.detectChanges();
+  spy.mockRestore();
+  if (initPromise) {
+    await initPromise;
+  }
+  fixture.detectChanges();
+  return { fixture, cmp: fixture.componentInstance };
+}
+
 describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () => {
   beforeAll(() => {
     try {
@@ -262,10 +281,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
       imports: [ReferralsEscalationConsoleComponent],
       providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
     });
-    const fixture = TestBed.createComponent(ReferralsEscalationConsoleComponent);
-    const cmp = fixture.componentInstance;
-    await cmp.ngOnInit();
-    fixture.detectChanges();
+    const { fixture, cmp } = await createAndInitComponent(ReferralsEscalationConsoleComponent);
 
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
@@ -319,10 +335,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
       imports: [ReferralsReciprocityScorecardComponent],
       providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
     });
-    const fixture = TestBed.createComponent(ReferralsReciprocityScorecardComponent);
-    const cmp = fixture.componentInstance;
-    await cmp.ngOnInit();
-    fixture.detectChanges();
+    const { fixture, cmp } = await createAndInitComponent(ReferralsReciprocityScorecardComponent);
 
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
@@ -334,9 +347,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
     expect(cmp.FormattedAvgAcceptanceRate).toBe('94.4%');
     expect(cmp.FormattedTotalAttributedFees).toBe('38,400');
 
-    // Empty-state boundary KPI values (drain Angular's detectChanges ngOnInit before toggling)
-    await Promise.resolve();
-    await Promise.resolve();
+    // Empty-state boundary KPI values
     returnEmpty = true;
     await cmp.Refresh();
     fixture.detectChanges();
@@ -344,6 +355,58 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
     expect(cmp.FormattedAvgAcceptanceRate).toBe('0%');
     expect(cmp.FormattedTotalAttributedFees).toBe('0');
     expect(host.textContent).toContain('No reciprocity snapshots');
+    fixture.destroy();
+  });
+
+  it('ReferralsReciprocityScorecardComponent discards stale Refresh responses when a newer empty Refresh finishes first', async () => {
+    const profile = { ID: 'p-1', DisplayName: 'Claire Dubois', ReadinessScore: 94 } as ProfessionalProfileEntity;
+    const snap = {
+      ProfessionalProfileID: 'p-1',
+      ReferralsSent: 14,
+      ReferralsReceived: 18,
+      ReferralsAccepted: 17,
+      ReferralsResolved: 16,
+      AcceptanceRate: 0.944,
+      MedianResponseHours: 2.4,
+      SLABreachCount: 0,
+      ReciprocityIndex: 1.285,
+      AttributedFeeTotal: 38400,
+    } as ReciprocitySnapshotEntity;
+
+    let signalProfilesStarted: (() => void) | undefined;
+    const profilesStarted = new Promise<void>((resolve) => {
+      signalProfilesStarted = resolve;
+    });
+    let releaseSlowProfiles: (() => void) | undefined;
+    let snapshotCallCount = 0;
+
+    runViewMock.mockImplementation(async (params: { EntityName: string }) => {
+      if (params.EntityName === 'MJ_BizApps_Referrals: Professional Profiles') {
+        signalProfilesStarted?.();
+        await new Promise<void>((resolve) => {
+          releaseSlowProfiles = resolve;
+        });
+        return { Success: true, Results: [profile] };
+      }
+      snapshotCallCount += 1;
+      return { Success: true, Results: snapshotCallCount === 1 ? [snap] : [] };
+    });
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsReciprocityScorecardComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsReciprocityScorecardComponent);
+    const cmp = fixture.componentInstance;
+
+    const slowRefresh = cmp.Refresh();
+    await profilesStarted;
+    await cmp.Refresh();
+    expect(cmp.Rows).toHaveLength(0);
+
+    releaseSlowProfiles?.();
+    await slowRefresh;
+    expect(cmp.Rows).toHaveLength(0);
     fixture.destroy();
   });
 
@@ -392,10 +455,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
       imports: [ReferralsOpsTelemetryComponent],
       providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: openNavSpy } }],
     });
-    const fixture = TestBed.createComponent(ReferralsOpsTelemetryComponent);
-    const cmp = fixture.componentInstance;
-    await cmp.ngOnInit();
-    fixture.detectChanges();
+    const { fixture, cmp } = await createAndInitComponent(ReferralsOpsTelemetryComponent);
 
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
@@ -466,10 +526,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
       imports: [ReferralsReportGalleryComponent],
       providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
     });
-    const fixture = TestBed.createComponent(ReferralsReportGalleryComponent);
-    const cmp = fixture.componentInstance;
-    await cmp.ngOnInit();
-    fixture.detectChanges();
+    const { fixture, cmp } = await createAndInitComponent(ReferralsReportGalleryComponent);
 
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
@@ -535,10 +592,7 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
       imports: [ReferralsProInboxComponent],
       providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: vi.fn() } }],
     });
-    const fixture = TestBed.createComponent(ReferralsProInboxComponent);
-    const cmp = fixture.componentInstance;
-    await cmp.ngOnInit();
-    fixture.detectChanges();
+    const { fixture, cmp } = await createAndInitComponent(ReferralsProInboxComponent);
 
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('mj-surface.mj-surface-bare.mj-surface-frameless')).not.toBeNull();
