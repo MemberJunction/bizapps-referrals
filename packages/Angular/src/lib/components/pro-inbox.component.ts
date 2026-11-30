@@ -11,6 +11,16 @@ import {
   MJPageHeaderComponent,
   MJPageLayoutComponent,
 } from '@memberjunction/ng-ui-components';
+import type { BadgeVariant, PrimitiveTone } from '@memberjunction/ui-primitives-core';
+import {
+  MJBadgeComponent,
+  MJCardComponent,
+  MJRowComponent,
+  MJRowContentDirective,
+  MJRowTrailingDirective,
+  MJSurfaceBodyDirective,
+  MJSurfaceComponent,
+} from '@memberjunction/ui-primitives-core/angular';
 import {
   AssertValidUUID,
   AssignmentResponseAction,
@@ -28,7 +38,6 @@ import {
   ProfessionalAvailabilityWindowEntity,
   ProfessionalProfileEntity,
   ReferralAssignmentEntity,
-  ReferralFeedbackEntity,
   ReferralRequestEntity,
 } from '@mj-biz-apps/referrals-entities';
 import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referrals-ui-state.service.js';
@@ -48,6 +57,13 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
     MJPageLayoutComponent,
     MJPageHeaderComponent,
     MJPageBodyComponent,
+    MJSurfaceComponent,
+    MJSurfaceBodyDirective,
+    MJCardComponent,
+    MJBadgeComponent,
+    MJRowComponent,
+    MJRowContentDirective,
+    MJRowTrailingDirective,
   ],
   template: `
     <mj-page-layout>
@@ -55,9 +71,15 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
         <div class="toolbar" actions>
           @if (CurrentProfile) {
             <div class="capacity-controls">
-              <span class="status-pill" data-tone="readiness" [attr.aria-label]="'Readiness score ' + CurrentProfile.ReadinessScore">
+              <mj-badge
+                Tone="info"
+                Variant="subtle"
+                Size="xs"
+                [Pill]="true"
+                [AriaLabel]="'Readiness score ' + CurrentProfile.ReadinessScore"
+              >
                 Readiness: {{ CurrentProfile.ReadinessScore | number:'1.0-0' }}
-              </span>
+              </mj-badge>
               <label class="cap-label">
                 <span>Status</span>
                 <select [(ngModel)]="ProfileAvailability" aria-label="Availability Status">
@@ -94,224 +116,238 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
         </div>
       </mj-page-header>
       <mj-page-body>
-        @if (ShowAvailabilityManager) {
-          <div class="availability-manager" aria-label="Availability Manager">
-            <h4>Manage Availability</h4>
-            <div class="availability-grid">
-              <label class="cap-label">
-                <span>Mode</span>
-                <select [(ngModel)]="AvailabilityMode" aria-label="Availability Mode">
-                  <option value="Paused">Pause (short break)</option>
-                  <option value="OnLeave">Take Leave</option>
-                  <option value="ReducedCapacity">Reduce Capacity</option>
-                </select>
-              </label>
-              <label class="cap-label">
-                <span>Starts</span>
-                <input type="date" [(ngModel)]="AvailabilityStartsAt" aria-label="Availability window start date" />
-              </label>
-              <label class="cap-label">
-                <span>Ends</span>
-                <input type="date" [(ngModel)]="AvailabilityEndsAt" aria-label="Availability window end date" />
-              </label>
-              @if (AvailabilityMode === 'ReducedCapacity') {
-                <label class="cap-label">
-                  <span>Capacity Override</span>
-                  <input type="number" min="0" [(ngModel)]="AvailabilityCapacityOverride" aria-label="Availability capacity override" />
-                </label>
-              }
-              <button type="button" mjButton Variant="primary" Size="sm" (click)="SaveAvailabilityWindow()" [disabled]="IsSavingAvailability">
-                {{ IsSavingAvailability ? 'Saving...' : 'Save Window' }}
-              </button>
-            </div>
-            @if (AvailabilityError) {
-              <div class="action-banner" data-tone="error">{{ AvailabilityError }}</div>
-            }
-          </div>
-        }
-        <div class="split-workbench">
-          <aside class="lead-list">
-            @for (a of Assignments; track a.ID) {
-              <button
-                type="button"
-                mjButton
-                Variant="flat"
-                class="lead-item"
-                [class.selected]="IsSelected(a)"
-                [AriaLabel]="'Cascade offer number ' + a.CascadeOrder + ', status ' + a.Status"
-                (click)="SelectAssignment(a)"
-              >
-                <div class="lead-top">
-                  <strong>Cascade #{{ a.CascadeOrder }}</strong>
-                  <span class="status-pill" [attr.data-status]="a.Status">{{ a.Status }}</span>
-                </div>
-                <div class="lead-meta">Score: {{ a.MatchScore | number:'1.0-1' }} • Conflict: {{ a.ConflictStatus }}</div>
-                @if (a.SLADeadlineAt) {
-                  <div class="lead-sla" [class.sla-urgent]="IsSlaUrgent(a.SLADeadlineAt)">
-                    SLA: {{ FormatSlaCountdown(a.SLADeadlineAt) }} ({{ a.SLADeadlineAt | date:'short' }})
-                  </div>
-                }
-              </button>
-            } @empty {
-              <div class="empty-state">No referral leads match the current filter.</div>
-            }
-          </aside>
-
-          <section class="lead-detail">
-            @if (SelectedAssignment; as active) {
-              <div class="detail-header">
-                <div>
-                  <h3>{{ SelectedRequest?.MatterTitle || 'Referral Offer' }}</h3>
-                  <div class="detail-sub">
-                    Request {{ SelectedRequest?.RequestNumber }} • Seeker: {{ SelectedRequest?.SeekerName }}
-                  </div>
-                </div>
-                @if (SelectedRequest) {
-                  <button type="button" mjButton Variant="outline" Size="sm" (click)="OpenRequestRecord(SelectedRequest.ID)">
-                    Open Request ↗
+        <mj-surface Level="bare" [Frameless]="true" Padding="none">
+          <div mjSurfaceBody>
+            @if (ShowAvailabilityManager) {
+              <mj-card class="availability-manager" Level="base" Elevation="none" Padding="md" Gap="sm" aria-label="Availability Manager">
+                <h4>Manage Availability</h4>
+                <div class="availability-grid">
+                  <label class="cap-label">
+                    <span>Mode</span>
+                    <select [(ngModel)]="AvailabilityMode" aria-label="Availability Mode">
+                      <option value="Paused">Pause (short break)</option>
+                      <option value="OnLeave">Take Leave</option>
+                      <option value="ReducedCapacity">Reduce Capacity</option>
+                    </select>
+                  </label>
+                  <label class="cap-label">
+                    <span>Starts</span>
+                    <input type="date" [(ngModel)]="AvailabilityStartsAt" aria-label="Availability window start date" />
+                  </label>
+                  <label class="cap-label">
+                    <span>Ends</span>
+                    <input type="date" [(ngModel)]="AvailabilityEndsAt" aria-label="Availability window end date" />
+                  </label>
+                  @if (AvailabilityMode === 'ReducedCapacity') {
+                    <label class="cap-label">
+                      <span>Capacity Override</span>
+                      <input type="number" min="0" [(ngModel)]="AvailabilityCapacityOverride" aria-label="Availability capacity override" />
+                    </label>
+                  }
+                  <button type="button" mjButton Variant="primary" Size="sm" (click)="SaveAvailabilityWindow()" [disabled]="IsSavingAvailability">
+                    {{ IsSavingAvailability ? 'Saving...' : 'Save Window' }}
                   </button>
+                </div>
+                @if (AvailabilityError) {
+                  <div class="action-banner" data-tone="error">{{ AvailabilityError }}</div>
                 }
-              </div>
-
-              @if (ActionMessage) {
-                <div class="action-banner">{{ ActionMessage }}</div>
-              }
-
-              <div class="detail-summary">
-                <p>{{ SelectedRequest?.MatterSummary }}</p>
-              </div>
-
-              <div class="conflict-panel">
-                <h4>Conflict Screening Parties ({{ ConflictParties.length }})</h4>
-                @for (party of ConflictParties; track party.ID) {
-                  <div class="party-row">
-                    <span>{{ party.PartyName }}</span>
-                    <span class="role-chip">{{ party.PartyRole }}</span>
-                  </div>
-                } @empty {
-                  <div class="empty-state">No adverse or related parties listed.</div>
-                }
-              </div>
-
-              @if (active.Status === 'Offered') {
-                <div class="response-box">
-                  <textarea rows="2" [(ngModel)]="ResponseNotes" placeholder="Optional response notes or conflict detail..."></textarea>
-                  <div class="response-actions">
-                    <button type="button" mjButton Variant="success" Size="md" (click)="Respond('Accept')" [disabled]="IsActing">Accept Lead</button>
-                    <button type="button" mjButton Variant="warning" Size="md" (click)="Respond('Decline')" [disabled]="IsActing">Decline</button>
-                    <button type="button" mjButton Variant="danger" Size="md" (click)="Respond('ConflictReject')" [disabled]="IsActing">Flag Conflict</button>
-                  </div>
-                </div>
-              }
-
-              @if (active.Status === 'Accepted') {
-                <div class="response-box" aria-label="Mark In Progress">
-                  <div class="response-actions">
-                    <button type="button" mjButton Variant="primary" Size="md" (click)="MarkInProgress()" [disabled]="IsActing">
-                      {{ IsActing ? 'Updating...' : 'Mark In Progress' }}
-                    </button>
-                  </div>
-                </div>
-              }
-
-              @if (active.Status === 'Accepted' || active.Status === 'InProgress') {
-                <div class="feedback-panel" aria-label="Complete & Report Outcome">
-                  <h4>Complete &amp; Report Outcome</h4>
-                  <div class="feedback-grid">
-                    <label class="cap-label">
-                      <span>Outcome Status</span>
-                      <select [(ngModel)]="CompletionOutcomeStatus" aria-label="Completion Outcome Status">
-                        <option value="Engaged">Engaged</option>
-                        <option value="Resolved">Resolved</option>
-                        <option value="Withdrawn">Withdrawn</option>
-                        <option value="NoEngagement">No Engagement</option>
-                        <option value="Lost">Lost</option>
-                      </select>
-                    </label>
-                    <label class="cap-label">
-                      <span>Fee ($)</span>
-                      <input type="number" min="0" step="0.01" [(ngModel)]="CompletionFeeAmount" aria-label="Fee Amount" />
-                    </label>
-                  </div>
-                  <textarea
-                    rows="2"
-                    [(ngModel)]="CompletionNotes"
-                    placeholder="Completion notes (resolution summary, next steps, etc.)..."
-                  ></textarea>
-                  <div class="response-actions">
-                    <button type="button" mjButton Variant="primary" Size="md" [disabled]="IsCompleting" (click)="CompleteAndReportOutcome()">
-                      {{ IsCompleting ? 'Completing...' : 'Complete & Report Outcome' }}
-                    </button>
-                  </div>
-                </div>
-              }
-
-              @if (active.Status === 'Accepted') {
-                <div class="feedback-panel" aria-label="Post-Acceptance Outcome & Feedback">
-                  <h4>Post-Acceptance Outcome &amp; Feedback</h4>
-                  <div class="feedback-grid">
-                    <label class="cap-label">
-                      <span>Rating (1–5 ★)</span>
-                      <div class="star-row">
-                        @for (star of [1, 2, 3, 4, 5]; track star) {
-                          <button
-                            type="button"
-                            mjButton
-                            Variant="flat"
-                            Size="sm"
-                            class="star-btn"
-                            [class.star-active]="star <= FeedbackRating"
-                            [AriaLabel]="'Rate ' + star + ' of 5 stars'"
-                            (click)="FeedbackRating = star"
-                          >
-                            ★
-                          </button>
-                        }
-                      </div>
-                    </label>
-                    <label class="cap-label">
-                      <span>Outcome Status</span>
-                      <select [(ngModel)]="FeedbackOutcome">
-                        <option value="Engaged">Engaged</option>
-                        <option value="ConsultedOnly">Consulted Only</option>
-                        <option value="NoResponse">No Response</option>
-                        <option value="NotAFit">Not A Fit</option>
-                        <option value="Resolved">Resolved</option>
-                      </select>
-                    </label>
-                    <label class="cap-label">
-                      <span>Submitted By</span>
-                      <select [(ngModel)]="FeedbackSubmittedBy">
-                        <option value="Professional">Professional</option>
-                        <option value="Seeker">Seeker</option>
-                        <option value="Operator">Operator</option>
-                      </select>
-                    </label>
-                  </div>
-                  <textarea
-                    rows="2"
-                    [(ngModel)]="FeedbackComments"
-                    placeholder="Capture engagement outcome, resolution notes, or client feedback..."
-                  ></textarea>
-                  <div class="response-actions">
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="success"
-                      Size="md"
-                      [disabled]="IsSubmittingFeedback"
-                      (click)="SubmitFeedbackOutcome()"
-                    >
-                      {{ IsSubmittingFeedback ? 'Saving Feedback...' : 'Submit Outcome & Feedback' }}
-                    </button>
-                  </div>
-                </div>
-              }
-            } @else {
-              <div class="empty-detail">Select an assignment from the left workbench to inspect conflict parties and respond within SLA.</div>
+              </mj-card>
             }
-          </section>
-        </div>
+            <div class="split-workbench">
+              <mj-card class="lead-list" Level="base" Elevation="none" Padding="md" Gap="xs">
+                @for (a of Assignments; track a.ID) {
+                  <mj-row
+                    class="lead-item"
+                    Density="sm"
+                    [Interactive]="true"
+                    [Selected]="IsSelected(a)"
+                    [attr.aria-label]="'Cascade offer number ' + a.CascadeOrder + ', status ' + a.Status"
+                    (AfterSelect)="SelectAssignment(a)"
+                  >
+                    <div mjRowContent class="lead-item-content">
+                      <div class="lead-top">
+                        <strong>Cascade #{{ a.CascadeOrder }}</strong>
+                        <mj-badge
+                          [Tone]="GetAssignmentBadgeTone(a.Status)"
+                          [Variant]="GetAssignmentBadgeVariant(a.Status)"
+                          Size="xs"
+                          [Pill]="true"
+                        >
+                          {{ a.Status }}
+                        </mj-badge>
+                      </div>
+                      <div class="lead-meta">Score: {{ a.MatchScore | number:'1.0-1' }} • Conflict: {{ a.ConflictStatus }}</div>
+                      @if (a.SLADeadlineAt) {
+                        <div class="lead-sla" [class.sla-urgent]="IsSlaUrgent(a.SLADeadlineAt)">
+                          SLA: {{ FormatSlaCountdown(a.SLADeadlineAt) }} ({{ a.SLADeadlineAt | date:'short' }})
+                        </div>
+                      }
+                    </div>
+                  </mj-row>
+                } @empty {
+                  <div class="empty-state">No referral leads match the current filter.</div>
+                }
+              </mj-card>
+
+              <mj-card class="lead-detail" Level="base" Elevation="none" Padding="md" Gap="md">
+                @if (SelectedAssignment; as active) {
+                  <div class="detail-header">
+                    <div>
+                      <h3>{{ SelectedRequest?.MatterTitle || 'Referral Offer' }}</h3>
+                      <div class="detail-sub">
+                        Request {{ SelectedRequest?.RequestNumber }} • Seeker: {{ SelectedRequest?.SeekerName }}
+                      </div>
+                    </div>
+                    @if (SelectedRequest) {
+                      <button type="button" mjButton Variant="outline" Size="sm" (click)="OpenRequestRecord(SelectedRequest.ID)">
+                        Open Request ↗
+                      </button>
+                    }
+                  </div>
+
+                  @if (ActionMessage) {
+                    <div class="action-banner">{{ ActionMessage }}</div>
+                  }
+
+                  <div class="detail-summary">
+                    <p>{{ SelectedRequest?.MatterSummary }}</p>
+                  </div>
+
+                  <div class="conflict-panel">
+                    <h4>Conflict Screening Parties ({{ ConflictParties.length }})</h4>
+                    @for (party of ConflictParties; track party.ID) {
+                      <mj-row class="party-row" Density="xs">
+                        <span mjRowContent>{{ party.PartyName }}</span>
+                        <span mjRowTrailing>
+                          <mj-badge Tone="neutral" Variant="outline" Size="xs" [Pill]="true">{{ party.PartyRole }}</mj-badge>
+                        </span>
+                      </mj-row>
+                    } @empty {
+                      <div class="empty-state">No adverse or related parties listed.</div>
+                    }
+                  </div>
+
+                  @if (active.Status === 'Offered') {
+                    <div class="response-box">
+                      <textarea rows="2" [(ngModel)]="ResponseNotes" placeholder="Optional response notes or conflict detail..."></textarea>
+                      <div class="response-actions">
+                        <button type="button" mjButton Variant="success" Size="md" (click)="Respond('Accept')" [disabled]="IsActing">Accept Lead</button>
+                        <button type="button" mjButton Variant="warning" Size="md" (click)="Respond('Decline')" [disabled]="IsActing">Decline</button>
+                        <button type="button" mjButton Variant="danger" Size="md" (click)="Respond('ConflictReject')" [disabled]="IsActing">Flag Conflict</button>
+                      </div>
+                    </div>
+                  }
+
+                  @if (active.Status === 'Accepted') {
+                    <div class="response-box" aria-label="Mark In Progress">
+                      <div class="response-actions">
+                        <button type="button" mjButton Variant="primary" Size="md" (click)="MarkInProgress()" [disabled]="IsActing">
+                          {{ IsActing ? 'Updating...' : 'Mark In Progress' }}
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  @if (active.Status === 'Accepted' || active.Status === 'InProgress') {
+                    <div class="feedback-panel" aria-label="Complete & Report Outcome">
+                      <h4>Complete &amp; Report Outcome</h4>
+                      <div class="feedback-grid">
+                        <label class="cap-label">
+                          <span>Outcome Status</span>
+                          <select [(ngModel)]="CompletionOutcomeStatus" aria-label="Completion Outcome Status">
+                            <option value="Engaged">Engaged</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Withdrawn">Withdrawn</option>
+                            <option value="NoEngagement">No Engagement</option>
+                            <option value="Lost">Lost</option>
+                          </select>
+                        </label>
+                        <label class="cap-label">
+                          <span>Fee ($)</span>
+                          <input type="number" min="0" step="0.01" [(ngModel)]="CompletionFeeAmount" aria-label="Fee Amount" />
+                        </label>
+                      </div>
+                      <textarea
+                        rows="2"
+                        [(ngModel)]="CompletionNotes"
+                        placeholder="Completion notes (resolution summary, next steps, etc.)..."
+                      ></textarea>
+                      <div class="response-actions">
+                        <button type="button" mjButton Variant="primary" Size="md" [disabled]="IsCompleting" (click)="CompleteAndReportOutcome()">
+                          {{ IsCompleting ? 'Completing...' : 'Complete & Report Outcome' }}
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  @if (active.Status === 'Accepted') {
+                    <div class="feedback-panel" aria-label="Post-Acceptance Outcome & Feedback">
+                      <h4>Post-Acceptance Outcome &amp; Feedback</h4>
+                      <div class="feedback-grid">
+                        <label class="cap-label">
+                          <span>Rating (1–5 ★)</span>
+                          <div class="star-row">
+                            @for (star of [1, 2, 3, 4, 5]; track star) {
+                              <button
+                                type="button"
+                                mjButton
+                                Variant="flat"
+                                Size="sm"
+                                class="star-btn"
+                                [class.star-active]="star <= FeedbackRating"
+                                [AriaLabel]="'Rate ' + star + ' of 5 stars'"
+                                (click)="FeedbackRating = star"
+                              >
+                                ★
+                              </button>
+                            }
+                          </div>
+                        </label>
+                        <label class="cap-label">
+                          <span>Outcome Status</span>
+                          <select [(ngModel)]="FeedbackOutcome">
+                            <option value="Engaged">Engaged</option>
+                            <option value="ConsultedOnly">Consulted Only</option>
+                            <option value="NoResponse">No Response</option>
+                            <option value="NotAFit">Not A Fit</option>
+                            <option value="Resolved">Resolved</option>
+                          </select>
+                        </label>
+                        <label class="cap-label">
+                          <span>Submitted By</span>
+                          <select [(ngModel)]="FeedbackSubmittedBy">
+                            <option value="Professional">Professional</option>
+                            <option value="Seeker">Seeker</option>
+                            <option value="Operator">Operator</option>
+                          </select>
+                        </label>
+                      </div>
+                      <textarea
+                        rows="2"
+                        [(ngModel)]="FeedbackComments"
+                        placeholder="Capture engagement outcome, resolution notes, or client feedback..."
+                      ></textarea>
+                      <div class="response-actions">
+                        <button
+                          type="button"
+                          mjButton
+                          Variant="success"
+                          Size="md"
+                          [disabled]="IsSubmittingFeedback"
+                          (click)="SubmitFeedbackOutcome()"
+                        >
+                          {{ IsSubmittingFeedback ? 'Saving Feedback...' : 'Submit Outcome & Feedback' }}
+                        </button>
+                      </div>
+                    </div>
+                  }
+                } @else {
+                  <div class="empty-detail">Select an assignment from the left workbench to inspect conflict parties and respond within SLA.</div>
+                }
+              </mj-card>
+            </div>
+          </div>
+        </mj-surface>
       </mj-page-body>
     </mj-page-layout>
   `,
@@ -324,23 +360,10 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
       border-radius: var(--mj-radius-sm, 6px);
       padding: 0.4rem 0.65rem;
     }
-    .status-pill[data-tone="readiness"] {
-      background: var(--mj-status-info-bg);
-      color: var(--mj-status-info-text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-    }
     .availability-manager {
       margin: 1rem 1rem 0 1rem;
-      padding: 0.9rem;
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      color: var(--mj-text-primary);
     }
-    .availability-manager h4 { margin: 0 0 0.6rem 0; font-size: 0.92rem; }
+    .availability-manager h4 { margin: 0 0 0.25rem 0; font-size: 0.92rem; color: var(--mj-text-primary); }
     .availability-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
     .availability-grid input[type="date"] {
       background: var(--mj-bg-surface);
@@ -356,47 +379,27 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
       grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
       gap: 1rem;
       padding: 1rem;
+      width: 100%;
+      box-sizing: border-box;
       height: 100%;
     }
     .lead-list, .lead-detail {
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      padding: 0.9rem;
-      color: var(--mj-text-primary);
       overflow-y: auto;
     }
     .lead-item {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      gap: 0.2rem;
+      --mj-row-bg: var(--mj-bg-surface);
+      --mj-row-border: var(--mj-border-default);
+      --mj-row-radius: var(--mj-radius-sm, 6px);
+      --mj-row-padding-block: 0.7rem;
+      --mj-row-padding-inline: 0.7rem;
+      --mj-row-border-selected: var(--mj-brand-primary);
+      --mj-row-bg-selected: var(--mj-bg-surface-hover);
       width: 100%;
-      height: auto;
-      white-space: normal;
-      text-align: left;
-      background: var(--mj-bg-surface);
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-sm, 6px);
-      padding: 0.7rem;
       margin-bottom: 0.55rem;
-      cursor: pointer;
-      color: var(--mj-text-primary);
     }
-    .lead-item.selected { border-color: var(--mj-brand-primary); background: var(--mj-bg-surface-hover); }
+    .lead-item-content { display: flex; flex-direction: column; gap: 0.2rem; width: 100%; }
     .lead-top { display: flex; justify-content: space-between; align-items: center; }
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      background: var(--mj-status-info-bg);
-      color: var(--mj-status-info-text);
-    }
-    .status-pill[data-status="Accepted"] { background: var(--mj-status-success-bg); color: var(--mj-status-success-text); }
-    .status-pill[data-status="ConflictRejected"] { background: var(--mj-status-error-bg); color: var(--mj-status-error-text); }
-    .lead-meta, .lead-sla { font-size: 0.78rem; color: var(--mj-text-secondary); margin-top: 0.25rem; }
+    .lead-meta, .lead-sla { font-size: 0.78rem; color: var(--mj-text-secondary); margin-top: 0.15rem; }
     .lead-sla.sla-urgent { color: var(--mj-status-error-text); font-weight: 600; }
     .capacity-controls { display: flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem; }
     .cap-label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--mj-text-secondary); }
@@ -411,28 +414,23 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
     .cap-label input { width: 4rem; }
     .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .detail-sub { font-size: 0.82rem; color: var(--mj-text-secondary); }
-    .detail-summary { margin: 1rem 0; font-size: 0.9rem; color: var(--mj-text-primary); }
+    .detail-summary { margin: 0.5rem 0; font-size: 0.9rem; color: var(--mj-text-primary); }
     .conflict-panel {
       border-top: 1px solid var(--mj-border-default);
       padding-top: 0.75rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
     }
     .party-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.4rem 0;
+      --mj-row-padding-block: 0.4rem;
+      --mj-row-padding-inline: 0rem;
+      --mj-row-min-height: 2rem;
+      --mj-row-radius: 0px;
       border-bottom: 1px solid var(--mj-border-subtle, var(--mj-border-default));
       font-size: 0.86rem;
     }
-    .role-chip {
-      font-size: 0.74rem;
-      background: var(--mj-bg-surface-sunken, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-    }
     .response-box textarea {
       width: 100%;
+      box-sizing: border-box;
       background: var(--mj-bg-surface);
       color: var(--mj-text-primary);
       border: 1px solid var(--mj-border-default);
@@ -444,7 +442,7 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
     .feedback-panel {
       border-top: 1px solid var(--mj-border-default);
       padding-top: 0.9rem;
-      margin-top: 1rem;
+      margin-top: 0.5rem;
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
@@ -462,6 +460,7 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
     }
     .feedback-panel textarea {
       width: 100%;
+      box-sizing: border-box;
       background: var(--mj-bg-surface);
       color: var(--mj-text-primary);
       border: 1px solid var(--mj-border-default);
@@ -558,6 +557,32 @@ export class ReferralsProInboxComponent extends BaseResourceComponent implements
 
   public IsSelected(assignment: ReferralAssignmentEntity): boolean {
     return UUIDsEqual(this.SelectedAssignment?.ID, assignment.ID);
+  }
+
+  public GetAssignmentBadgeTone(status: ReferralAssignmentEntity['Status'] | string): PrimitiveTone {
+    switch (status) {
+      case 'Accepted':
+        return 'success';
+      case 'ConflictRejected':
+      case 'Expired':
+        return 'error';
+      case 'Declined':
+        return 'warning';
+      default:
+        return 'info';
+    }
+  }
+
+  public GetAssignmentBadgeVariant(status: ReferralAssignmentEntity['Status'] | string): BadgeVariant {
+    switch (status) {
+      case 'InProgress':
+        return 'solid';
+      case 'Declined':
+      case 'Expired':
+        return 'outline';
+      default:
+        return 'subtle';
+    }
   }
 
   public FormatSlaCountdown(deadline: Date | string | null | undefined): string {

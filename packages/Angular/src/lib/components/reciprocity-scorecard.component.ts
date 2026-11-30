@@ -11,6 +11,16 @@ import {
   MJPageHeaderComponent,
   MJPageLayoutComponent,
 } from '@memberjunction/ng-ui-components';
+import {
+  MJBadgeComponent,
+  MJCardComponent,
+  MJMetricComponent,
+  MJRowComponent,
+  MJRowContentDirective,
+  MJStatTileComponent,
+  MJSurfaceBodyDirective,
+  MJSurfaceComponent,
+} from '@memberjunction/ui-primitives-core/angular';
 import { CurrentUtcQuarter, ReciprocityPeriod, ReciprocityScorecardService, ReferralTelemetry } from '@mj-biz-apps/referrals-core';
 import { ProfessionalProfileEntity, ReciprocitySnapshotEntity } from '@mj-biz-apps/referrals-entities';
 import { ReferralsUiStateHelper } from '../services/referrals-ui-state.service.js';
@@ -55,6 +65,14 @@ function periodKey(period: ReciprocityPeriod): string {
     MJPageLayoutComponent,
     MJPageHeaderComponent,
     MJPageBodyComponent,
+    MJSurfaceComponent,
+    MJSurfaceBodyDirective,
+    MJCardComponent,
+    MJStatTileComponent,
+    MJMetricComponent,
+    MJBadgeComponent,
+    MJRowComponent,
+    MJRowContentDirective,
   ],
   template: `
     <mj-page-layout>
@@ -74,91 +92,117 @@ function periodKey(period: ReciprocityPeriod): string {
         </div>
       </mj-page-header>
       <mj-page-body>
-        <div class="scorecard-container">
-          @if (RecomputeSummary) {
-            <div class="recompute-banner">{{ RecomputeSummary }}</div>
-          }
+        <mj-surface Level="bare" [Frameless]="true" Padding="none">
+          <div mjSurfaceBody class="scorecard-container">
+            @if (RecomputeSummary) {
+              <div class="recompute-banner">{{ RecomputeSummary }}</div>
+            }
 
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">Professionals Tracked</span>
-              <strong class="kpi-value">{{ Rows.length }}</strong>
+            <div class="kpi-grid">
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="Professionals Tracked"
+                [Value]="Rows.length"
+              />
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="Avg Acceptance Rate"
+                [Value]="AvgAcceptanceRate | number:'1.0-1'"
+                Unit="%"
+              />
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="Total SLA Breaches"
+                [Value]="TotalSlaBreaches"
+              />
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="Total Attributed Fees"
+                [Value]="TotalAttributedFees | number:'1.0-0'"
+              />
             </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Avg Acceptance Rate</span>
-              <strong class="kpi-value">{{ AvgAcceptanceRate | number:'1.0-1' }}%</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Total SLA Breaches</span>
-              <strong class="kpi-value">{{ TotalSlaBreaches }}</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Total Attributed Fees</span>
-              <strong class="kpi-value">{{ TotalAttributedFees | number:'1.0-0' }}</strong>
-            </div>
-          </div>
 
-          <div class="table-card">
-            <table>
-              <thead>
-                <tr>
-                  <th>Professional</th>
-                  <th>Readiness</th>
-                  <th>Sent</th>
-                  <th>Received</th>
-                  <th>Accepted</th>
-                  <th>Resolved</th>
-                  <th>Acceptance Rate</th>
-                  <th>Median Response (h)</th>
-                  <th>SLA Breaches</th>
-                  <th>Reciprocity Index</th>
-                  <th>Attributed Fees</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of Rows; track row.ProfessionalProfileID) {
-                  <tr>
-                    <td>
-                      <button
-                        type="button"
-                        mjButton
-                        Variant="flat"
-                        Size="sm"
-                        [AriaLabel]="'Open professional profile for ' + row.DisplayName"
-                        (click)="OpenProfessionalRecord(row.ProfessionalProfileID)"
-                      >
-                        {{ row.DisplayName }}
-                      </button>
-                    </td>
-                    <td>
-                      <span class="readiness-badge" [attr.aria-label]="'Readiness score ' + row.ReadinessScore">
-                        {{ row.ReadinessScore | number:'1.0-0' }}
-                      </span>
-                    </td>
-                    <td>{{ row.Sent }}</td>
-                    <td>{{ row.Received }}</td>
-                    <td>{{ row.Accepted }}</td>
-                    <td>{{ row.Resolved }}</td>
-                    <td>
-                      <div class="rate-bar-track">
-                        <div class="rate-bar-fill" [style.width.%]="row.AcceptanceRate"></div>
+            <mj-card class="table-card" Level="base" Elevation="none" Padding="md" Gap="xs">
+              <div class="scorecard-scroll">
+                <div class="scorecard-grid-header" role="row">
+                  <span>Professional</span>
+                  <span>Readiness</span>
+                  <span>Sent</span>
+                  <span>Received</span>
+                  <span>Accepted</span>
+                  <span>Resolved</span>
+                  <span>Acceptance Rate</span>
+                  <span>Median Response (h)</span>
+                  <span>SLA Breaches</span>
+                  <span>Reciprocity Index</span>
+                  <span>Attributed Fees</span>
+                </div>
+                <div class="scorecard-rows">
+                  @for (row of Rows; track row.ProfessionalProfileID) {
+                    <mj-row class="scorecard-row" Density="sm">
+                      <div mjRowContent class="scorecard-row-grid">
+                        <div>
+                          <button
+                            type="button"
+                            mjButton
+                            Variant="flat"
+                            Size="sm"
+                            [AriaLabel]="'Open professional profile for ' + row.DisplayName"
+                            (click)="OpenProfessionalRecord(row.ProfessionalProfileID)"
+                          >
+                            {{ row.DisplayName }}
+                          </button>
+                        </div>
+                        <div>
+                          <mj-badge
+                            Tone="success"
+                            Variant="subtle"
+                            Size="xs"
+                            [Pill]="true"
+                            [AriaLabel]="'Readiness score ' + row.ReadinessScore"
+                          >
+                            {{ row.ReadinessScore | number:'1.0-0' }}
+                          </mj-badge>
+                        </div>
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.Sent" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.Received" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.Accepted" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.Resolved" />
+                        <div class="rate-cell">
+                          <div class="rate-bar-track">
+                            <div class="rate-bar-fill" [style.width.%]="row.AcceptanceRate"></div>
+                          </div>
+                          <span class="rate-bar-label">{{ row.AcceptanceRate | number:'1.0-1' }}%</span>
+                        </div>
+                        <mj-metric
+                          class="scorecard-metric"
+                          Size="xs"
+                          Density="xs"
+                          [Value]="row.MedianResponseHours != null ? (row.MedianResponseHours | number:'1.0-1') : null"
+                        />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.SLABreachCount" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.ReciprocityIndex | number:'1.2-3'" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.AttributedFeeTotal | number:'1.0-2'" />
                       </div>
-                      <span class="rate-bar-label">{{ row.AcceptanceRate | number:'1.0-1' }}%</span>
-                    </td>
-                    <td>{{ row.MedianResponseHours != null ? (row.MedianResponseHours | number:'1.0-1') : '—' }}</td>
-                    <td>{{ row.SLABreachCount }}</td>
-                    <td><strong>{{ row.ReciprocityIndex | number:'1.2-3' }}</strong></td>
-                    <td>{{ row.AttributedFeeTotal | number:'1.0-2' }}</td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="11" class="empty-cell">No reciprocity snapshots for this period yet. Click Recompute to generate them.</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
+                    </mj-row>
+                  } @empty {
+                    <mj-row Density="md">
+                      <span mjRowContent class="empty-cell">No reciprocity snapshots for this period yet. Click Recompute to generate them.</span>
+                    </mj-row>
+                  }
+                </div>
+              </div>
+            </mj-card>
           </div>
-        </div>
+        </mj-surface>
       </mj-page-body>
     </mj-page-layout>
   `,
@@ -173,7 +217,7 @@ function periodKey(period: ReciprocityPeriod): string {
       color: var(--mj-text-primary);
       font-size: 0.85rem;
     }
-    .scorecard-container { padding: 1.25rem; max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+    .scorecard-container { padding: 1.25rem; max-width: 1340px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
     .recompute-banner {
       padding: 0.6rem 0.8rem;
       border-radius: var(--mj-radius-sm, 6px);
@@ -182,37 +226,38 @@ function periodKey(period: ReciprocityPeriod): string {
       font-size: 0.85rem;
     }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
-    .kpi-card {
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      padding: 0.85rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+    .scorecard-scroll { overflow-x: auto; }
+    .scorecard-grid-header,
+    .scorecard-row-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr 0.55fr 0.7fr 0.7fr 0.7fr 1.35fr 1.2fr 0.9fr 1.1fr 1fr;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 960px;
     }
-    .kpi-label { font-size: 0.72rem; color: var(--mj-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--mj-text-primary); }
-    .table-card {
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      padding: 1rem;
-      overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th { text-align: left; padding: 0.5rem 0.6rem; color: var(--mj-text-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--mj-border-default); }
-    td { padding: 0.5rem 0.6rem; color: var(--mj-text-primary); border-bottom: 1px solid var(--mj-border-default); }
-    .empty-cell { text-align: center; color: var(--mj-text-secondary); padding: 1.5rem 0; }
-    .readiness-badge {
-      display: inline-block;
+    .scorecard-grid-header {
+      padding: 0.5rem 0.6rem;
+      color: var(--mj-text-secondary);
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--mj-status-success-text);
-      background: var(--mj-status-success-bg);
-      border-radius: 999px;
-      padding: 0.1rem 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--mj-border-default);
     }
+    .scorecard-rows { display: flex; flex-direction: column; }
+    .scorecard-row {
+      --mj-row-padding-block: 0.35rem;
+      --mj-row-padding-inline: 0.6rem;
+      --mj-row-min-height: 2.25rem;
+      --mj-row-radius: 0px;
+      border-bottom: 1px solid var(--mj-border-default);
+    }
+    .scorecard-metric {
+      --mj-metric-xs-font-size: 0.82rem;
+      --mj-metric-min-height: auto;
+    }
+    .empty-cell { text-align: center; color: var(--mj-text-secondary); padding: 1.5rem 0; font-size: 0.82rem; }
+    .rate-cell { display: flex; align-items: center; }
     .rate-bar-track {
       display: inline-block;
       width: 60px;

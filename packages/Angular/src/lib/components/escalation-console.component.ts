@@ -11,6 +11,14 @@ import {
   MJPageHeaderComponent,
   MJPageLayoutComponent,
 } from '@memberjunction/ng-ui-components';
+import type { PrimitiveTone } from '@memberjunction/ui-primitives-core';
+import {
+  MJBadgeComponent,
+  MJCardComponent,
+  MJStatTileComponent,
+  MJSurfaceBodyDirective,
+  MJSurfaceComponent,
+} from '@memberjunction/ui-primitives-core/angular';
 import {
   CascadeRoutingService,
   EscalationTransitionResult,
@@ -65,6 +73,11 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
     MJPageLayoutComponent,
     MJPageHeaderComponent,
     MJPageBodyComponent,
+    MJSurfaceComponent,
+    MJSurfaceBodyDirective,
+    MJCardComponent,
+    MJStatTileComponent,
+    MJBadgeComponent,
   ],
   template: `
     <mj-page-layout>
@@ -76,195 +89,180 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
         </div>
       </mj-page-header>
       <mj-page-body>
-        <div class="console-container">
-          <div class="kpi-grid">
+        <mj-surface Level="bare" [Frameless]="true" Padding="none">
+          <div mjSurfaceBody class="console-container">
+            <div class="kpi-grid">
+              @for (group of LevelGroups; track group.Level) {
+                <mj-stat-tile
+                  Level="base"
+                  Elevation="none"
+                  Size="sm"
+                  [Label]="'Open Level ' + group.Level"
+                  [Value]="group.Items.length"
+                />
+              }
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="SLA Breaches (7 Days)"
+                [Value]="BreachesLast7Days"
+              />
+              <mj-stat-tile
+                Level="base"
+                Elevation="none"
+                Size="sm"
+                Label="Exhausted Requests"
+                [Value]="ExhaustedRequestCount"
+              />
+            </div>
+
             @for (group of LevelGroups; track group.Level) {
-              <div class="kpi-card">
-                <span class="kpi-label">Open Level {{ group.Level }}</span>
-                <strong class="kpi-value">{{ group.Items.length }}</strong>
-              </div>
-            }
-            <div class="kpi-card">
-              <span class="kpi-label">SLA Breaches (7 Days)</span>
-              <strong class="kpi-value">{{ BreachesLast7Days }}</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Exhausted Requests</span>
-              <strong class="kpi-value">{{ ExhaustedRequestCount }}</strong>
-            </div>
-          </div>
-
-          @for (group of LevelGroups; track group.Level) {
-            <section class="level-group">
-              <h3>Level {{ group.Level }} ({{ group.Items.length }})</h3>
-              @for (esc of group.Items; track esc.ID) {
-                <div class="escalation-card">
-                  <div class="escalation-top">
-                    <div class="escalation-title">
-                      <strong>{{ RequestsById[esc.ReferralRequestID]?.RequestNumber ?? esc.ReferralRequestID }}</strong>
-                      <span class="trigger-badge" [attr.data-trigger]="esc.TriggerType">{{ esc.TriggerType }}</span>
-                    </div>
-                    <span class="countdown-chip">{{ GetCountdownText(esc) }}</span>
-                  </div>
-                  <div class="escalation-meta">
-                    {{ RequestsById[esc.ReferralRequestID]?.MatterTitle }} — {{ RequestsById[esc.ReferralRequestID]?.SeekerName }}
-                  </div>
-                  @if (esc.Notes) {
-                    <p class="escalation-notes">{{ esc.Notes }}</p>
-                  }
-                  @if (esc.LinkedTaskID) {
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="flat"
-                      Size="sm"
-                      [AriaLabel]="'Open linked task for escalation ' + esc.ID"
-                      (click)="OpenLinkedTask(esc.LinkedTaskID)"
-                    >
-                      Linked Task ↗
-                    </button>
-                  }
-
-                  <div class="advisor-box">
-                    @if (GetDisplayedRationale(esc); as rationale) {
-                      <div class="advisor-result">
-                        <span class="advisor-source" [attr.data-source]="rationale.Source">
-                          {{ rationale.Source === 'AI' ? 'AI Advisor' : 'Rules Advisor' }}
-                        </span>
-                        <strong class="advisor-action">{{ esc.RecommendedAction }}</strong>
-                        <p class="advisor-summary">{{ rationale.Summary }}</p>
+              <section class="level-group">
+                <h3>Level {{ group.Level }} ({{ group.Items.length }})</h3>
+                @for (esc of group.Items; track esc.ID) {
+                  <mj-card class="escalation-card" Level="base" Elevation="none" Padding="md" Gap="sm">
+                    <div class="escalation-top">
+                      <div class="escalation-title">
+                        <strong>{{ RequestsById[esc.ReferralRequestID]?.RequestNumber ?? esc.ReferralRequestID }}</strong>
+                        <mj-badge [Tone]="GetTriggerBadgeTone(esc.TriggerType)" Variant="subtle" Size="xs" [Pill]="true">
+                          {{ esc.TriggerType }}
+                        </mj-badge>
                       </div>
+                      <mj-badge Tone="info" Variant="subtle" Size="xs" [Pill]="true">{{ GetCountdownText(esc) }}</mj-badge>
+                    </div>
+                    <div class="escalation-meta">
+                      {{ RequestsById[esc.ReferralRequestID]?.MatterTitle }} — {{ RequestsById[esc.ReferralRequestID]?.SeekerName }}
+                    </div>
+                    @if (esc.Notes) {
+                      <p class="escalation-notes">{{ esc.Notes }}</p>
                     }
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="outline"
-                      Size="sm"
-                      [disabled]="IsAdvisorBusyId === esc.ID"
-                      (click)="AskAdvisor(esc.ID)"
-                    >
-                      {{ IsAdvisorBusyId === esc.ID ? 'Asking Advisor...' : 'Ask AI Advisor' }}
-                    </button>
-                    @if (AdvisorError[esc.ID]) {
-                      <p class="action-banner" data-tone="error">{{ AdvisorError[esc.ID] }}</p>
-                    }
-                  </div>
-
-                  <label class="field full-width">
-                    <span>Notes</span>
-                    <textarea rows="2" [(ngModel)]="NotesDraft[esc.ID]" placeholder="Add resolution or acknowledgement notes..."></textarea>
-                  </label>
-
-                  <div class="escalation-actions">
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="secondary"
-                      Size="sm"
-                      [disabled]="IsBusyId === esc.ID || esc.Status !== 'Open'"
-                      (click)="Acknowledge(esc)"
-                    >
-                      Acknowledge
-                    </button>
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="success"
-                      Size="sm"
-                      [disabled]="IsBusyId === esc.ID || !(NotesDraft[esc.ID] || '').trim()"
-                      (click)="Resolve(esc)"
-                    >
-                      Resolve
-                    </button>
-                    <button
-                      type="button"
-                      mjButton
-                      Variant="danger"
-                      Size="sm"
-                      [disabled]="IsBusyId === esc.ID"
-                      (click)="Dismiss(esc)"
-                    >
-                      Dismiss
-                    </button>
-                  </div>
-
-                  @if (esc.TriggerType === 'CascadeExhausted' && CurrentUserIsAdmin) {
-                    <div class="reopen-box">
-                      <label class="checkbox-row">
-                        <input type="checkbox" [(ngModel)]="ExpandToAncestor[esc.ID]" />
-                        <span>Expand to parent practice area</span>
-                      </label>
+                    @if (esc.LinkedTaskID) {
                       <button
                         type="button"
                         mjButton
-                        Variant="primary"
+                        Variant="flat"
+                        Size="sm"
+                        [AriaLabel]="'Open linked task for escalation ' + esc.ID"
+                        (click)="OpenLinkedTask(esc.LinkedTaskID)"
+                      >
+                        Linked Task ↗
+                      </button>
+                    }
+
+                    <mj-card class="advisor-box" Level="sunken" Elevation="none" Padding="sm" Gap="xs">
+                      @if (GetDisplayedRationale(esc); as rationale) {
+                        <div class="advisor-result">
+                          <mj-badge
+                            [Tone]="rationale.Source === 'AI' ? 'info' : 'neutral'"
+                            Variant="subtle"
+                            Size="xs"
+                            [Pill]="true"
+                          >
+                            {{ rationale.Source === 'AI' ? 'AI Advisor' : 'Rules Advisor' }}
+                          </mj-badge>
+                          <strong class="advisor-action">{{ esc.RecommendedAction }}</strong>
+                          <p class="advisor-summary">{{ rationale.Summary }}</p>
+                        </div>
+                      }
+                      <button
+                        type="button"
+                        mjButton
+                        Variant="outline"
+                        Size="sm"
+                        [disabled]="IsAdvisorBusyId === esc.ID"
+                        (click)="AskAdvisor(esc.ID)"
+                      >
+                        {{ IsAdvisorBusyId === esc.ID ? 'Asking Advisor...' : 'Ask AI Advisor' }}
+                      </button>
+                      @if (AdvisorError[esc.ID]) {
+                        <p class="action-banner" data-tone="error">{{ AdvisorError[esc.ID] }}</p>
+                      }
+                    </mj-card>
+
+                    <label class="field full-width">
+                      <span>Notes</span>
+                      <textarea rows="2" [(ngModel)]="NotesDraft[esc.ID]" placeholder="Add resolution or acknowledgement notes..."></textarea>
+                    </label>
+
+                    <div class="escalation-actions">
+                      <button
+                        type="button"
+                        mjButton
+                        Variant="secondary"
+                        Size="sm"
+                        [disabled]="IsBusyId === esc.ID || esc.Status !== 'Open'"
+                        (click)="Acknowledge(esc)"
+                      >
+                        Acknowledge
+                      </button>
+                      <button
+                        type="button"
+                        mjButton
+                        Variant="success"
+                        Size="sm"
+                        [disabled]="IsBusyId === esc.ID || !(NotesDraft[esc.ID] || '').trim()"
+                        (click)="Resolve(esc)"
+                      >
+                        Resolve
+                      </button>
+                      <button
+                        type="button"
+                        mjButton
+                        Variant="danger"
                         Size="sm"
                         [disabled]="IsBusyId === esc.ID"
-                        (click)="Reopen(esc)"
+                        (click)="Dismiss(esc)"
                       >
-                        Reopen Exhausted Request
+                        Dismiss
                       </button>
                     </div>
-                  }
-                  @if (ActionError[esc.ID]) {
-                    <p class="action-banner" data-tone="error">{{ ActionError[esc.ID] }}</p>
-                  }
-                </div>
-              }
-            </section>
-          }
 
-          @if (LevelGroups.length === 0 && !IsLoading) {
-            <p class="empty-hint">No open or acknowledged escalations. The queue is clear.</p>
-          }
-        </div>
+                    @if (esc.TriggerType === 'CascadeExhausted' && CurrentUserIsAdmin) {
+                      <div class="reopen-box">
+                        <label class="checkbox-row">
+                          <input type="checkbox" [(ngModel)]="ExpandToAncestor[esc.ID]" />
+                          <span>Expand to parent practice area</span>
+                        </label>
+                        <button
+                          type="button"
+                          mjButton
+                          Variant="primary"
+                          Size="sm"
+                          [disabled]="IsBusyId === esc.ID"
+                          (click)="Reopen(esc)"
+                        >
+                          Reopen Exhausted Request
+                        </button>
+                      </div>
+                    }
+                    @if (ActionError[esc.ID]) {
+                      <p class="action-banner" data-tone="error">{{ ActionError[esc.ID] }}</p>
+                    }
+                  </mj-card>
+                }
+              </section>
+            }
+
+            @if (LevelGroups.length === 0 && !IsLoading) {
+              <p class="empty-hint">No open or acknowledged escalations. The queue is clear.</p>
+            }
+          </div>
+        </mj-surface>
       </mj-page-body>
     </mj-page-layout>
   `,
   styles: [`
     .console-toolbar { display: flex; gap: 0.5rem; align-items: center; }
-    .console-container { padding: 1.25rem; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+    .console-container { padding: 1.25rem; max-width: 1140px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
-    .kpi-card {
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      padding: 0.85rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .kpi-label { font-size: 0.72rem; color: var(--mj-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--mj-text-primary); }
     .level-group { display: flex; flex-direction: column; gap: 0.75rem; }
     .level-group h3 { margin: 0; font-size: 1rem; color: var(--mj-text-primary); }
-    .escalation-card {
-      background: var(--mj-bg-surface-card, var(--mj-bg-surface));
-      border: 1px solid var(--mj-border-default);
-      border-radius: var(--mj-radius-md, 8px);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
     .escalation-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
     .escalation-title { display: flex; align-items: center; gap: 0.5rem; }
-    .trigger-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      background: var(--mj-status-warning-bg);
-      color: var(--mj-status-warning-text);
-    }
-    .countdown-chip { font-size: 0.78rem; font-weight: 600; color: var(--mj-status-info-text); background: var(--mj-status-info-bg); padding: 0.15rem 0.55rem; border-radius: 999px; }
     .escalation-meta { font-size: 0.82rem; color: var(--mj-text-secondary); }
     .escalation-notes { margin: 0; font-size: 0.82rem; color: var(--mj-text-primary); }
-    .advisor-box { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem; border-radius: var(--mj-radius-sm, 6px); background: var(--mj-bg-surface); border: 1px solid var(--mj-border-default); }
-    .advisor-result { display: flex; flex-direction: column; gap: 0.2rem; }
-    .advisor-source { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--mj-text-secondary); }
-    .advisor-source[data-source="AI"] { color: var(--mj-brand-primary); }
+    .advisor-result { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
     .advisor-action { font-size: 0.88rem; color: var(--mj-text-primary); }
     .advisor-summary { margin: 0; font-size: 0.8rem; color: var(--mj-text-secondary); }
     .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--mj-text-secondary); }
@@ -437,6 +435,18 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
 
   public GetDisplayedRationale(esc: ReferralEscalationEntity): PersistedEscalationRationale | null {
     return this.AdvisorResult[esc.ID] ?? null;
+  }
+
+  public GetTriggerBadgeTone(triggerType: ReferralEscalationEntity['TriggerType'] | string): PrimitiveTone {
+    switch (triggerType) {
+      case 'SLABreach':
+      case 'CascadeExhausted':
+        return 'warning';
+      case 'SLAWarning':
+        return 'warning';
+      default:
+        return 'info';
+    }
   }
 
   public GetCountdownText(esc: ReferralEscalationEntity): string {
