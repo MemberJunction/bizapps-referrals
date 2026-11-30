@@ -206,13 +206,19 @@ describe('S6 Referrals Dashboards Primitives Adoption (S1-AC-1 .. S1-AC-3)', () 
     }
   });
 
-  it('S1-AC-3: README and changeset exist on disk', () => {
+  it('S1-AC-3: README, changeset, and workspace-safe vitest.config.ts exist on disk', () => {
     const readmePath = path.join(ngPkgDir, 'README.md');
     const changesetPath = path.join(repoRoot, '.changeset/s6-referrals-primitives-adoption.md');
+    const vitestCfgPath = path.join(ngPkgDir, 'vitest.config.ts');
     expect(fs.existsSync(readmePath)).toBe(true);
     expect(fs.readFileSync(readmePath, 'utf8')).toContain('@memberjunction/ui-primitives-core/angular');
     expect(fs.existsSync(changesetPath)).toBe(true);
     expect(fs.readFileSync(changesetPath, 'utf8')).toContain('@mj-biz-apps/referrals-ng');
+    expect(fs.existsSync(vitestCfgPath)).toBe(true);
+    const vitestCfg = fs.readFileSync(vitestCfgPath, 'utf8');
+    expect(vitestCfg).toContain("'@angular/core'");
+    expect(vitestCfg).toContain("'@memberjunction/global'");
+    expect(vitestCfg).toContain('ui-primitives-core');
   });
 
   it('ReferralsEscalationConsoleComponent renders mj-surface, mj-stat-tile, mj-card, mj-badge, mj-row, and mj-icon for populated and empty queues', async () => {

@@ -24,6 +24,8 @@ The five core Referrals dashboard and workbench resources compose [`@memberjunct
 
 ## Build & Test
 
+`packages/Angular/vitest.config.ts` pins `@angular/*` and `@memberjunction/global` to single canonical resolutions and inlines `@memberjunction/ui-primitives-core` and `@memberjunction/ng-*` so Vitest runs cleanly inside multi-repo `mj-next-workspace` CI environments as well as standalone checkouts.
+
 ```bash
 pnpm --filter @mj-biz-apps/referrals-ng run build
 pnpm --filter @mj-biz-apps/referrals-ng run test
