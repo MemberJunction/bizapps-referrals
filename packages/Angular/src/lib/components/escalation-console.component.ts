@@ -254,7 +254,7 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
   `,
   styles: [`
     .console-toolbar { display: flex; gap: 0.5rem; align-items: center; }
-    .console-container { padding: 1.25rem; max-width: 1140px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+    .console-container { padding: 1.25rem; max-width: 1100px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
     .level-group { display: flex; flex-direction: column; gap: 0.75rem; }
     .level-group h3 { margin: 0; font-size: 1rem; color: var(--mj-text-primary); }

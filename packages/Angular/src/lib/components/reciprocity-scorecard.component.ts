@@ -221,7 +221,7 @@ function periodKey(period: ReciprocityPeriod): string {
       color: var(--mj-text-primary);
       font-size: 0.85rem;
     }
-    .scorecard-container { padding: 1.25rem; max-width: 1340px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+    .scorecard-container { padding: 1.25rem; max-width: 1300px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
     .recompute-banner {
       padding: 0.6rem 0.8rem;
       border-radius: var(--mj-radius-sm, 6px);
