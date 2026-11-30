@@ -88,8 +88,8 @@ describe('Wave 3 Slice 4 OpenApp v3 Readiness (AC-42..AC-46)', () => {
       fs.readFileSync(path.join(repoRoot, 'packages/Angular/package.json'), 'utf8'),
     ) as { devDependencies?: Record<string, string> };
     const dev = pkg.devDependencies ?? {};
-    expect(dev['@angular/platform-browser']).toBe('21.1.3');
-    expect(dev['@angular/platform-browser-dynamic']).toBe('21.1.3');
+    expect(dev['@angular/platform-browser']).toBe('^21.1.3');
+    expect(dev['@angular/platform-browser-dynamic']).toBe('^21.1.3');
     expect(dev['jsdom']).toBeDefined();
     expect(dev['@memberjunction/ng-ui-components']).toBe('6.3.0-edge.1');
   });
