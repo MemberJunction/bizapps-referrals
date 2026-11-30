@@ -29,4 +29,5 @@ The five core Referrals dashboard and workbench resources compose [`@memberjunct
 ```bash
 pnpm --filter @mj-biz-apps/referrals-ng run build
 pnpm --filter @mj-biz-apps/referrals-ng run test
+node packages/Angular/e2e/verify-primitives-playwright.mjs
 ```
