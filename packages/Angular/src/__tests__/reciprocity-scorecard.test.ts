@@ -183,8 +183,8 @@ describe('ReferralsReciprocityScorecardComponent (Wave 3 Slice 4, AC-37/AC-39)',
     expect(rows[0].textContent).toContain('High Giver');
     expect(rows[1].textContent).toContain('Low Giver');
     expect(rows[0].querySelectorAll('mj-metric').length).toBeGreaterThanOrEqual(8);
-    expect(rows[0].textContent).toContain('3.50');
-    expect(rows[1].textContent).toContain('1.20');
+    expect(rows[0].textContent).toContain('3.5');
+    expect(rows[1].textContent).toContain('1.2');
     expect(host.textContent).toContain('80%');
     expect(host.querySelectorAll('mj-row.scorecard-row mj-badge')).toHaveLength(2);
     fixture.destroy();

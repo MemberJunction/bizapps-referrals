@@ -463,9 +463,45 @@ describe('@mj-biz-apps/referrals-ng DOM rendering & interaction tests (ART-TEST-
     expect(statTiles).toHaveLength(9);
     expect(statTiles[0].textContent).toContain('0');
     expect(statTiles[4].textContent).toContain('0%');
-    expect(statTiles[5].textContent).toContain('0.0');
+    expect(statTiles[5].textContent).toContain('Avg Cascade Step');
+    expect(statTiles[5].textContent).toContain('0');
     expect(host.textContent).toContain('No supply-demand activity recorded yet.');
     expect(host.textContent).toContain('No referral requests found.');
+    fixture.destroy();
+  });
+
+  it('rounds fractional AcceptanceRatePct and AverageCascadeStep raw numeric [Value] bindings to 1 decimal place', async () => {
+    const paId = '10000000-0000-4000-8000-000000000001';
+    const jurId = '20000000-0000-4000-8000-000000000001';
+    runViewsMock.mockImplementation(async (views: Array<{ EntityName: string }>) =>
+      views.map((v) => {
+        if (v.EntityName === 'MJ_BizApps_Referrals: Referral Requests') {
+          return {
+            Success: true,
+            Results: [
+              { ID: 'req-1', RequestNumber: 'REF-1', MatterTitle: 'A', PracticeAreaID: paId, JurisdictionID: jurId, Status: 'Accepted', CurrentCascadeStep: 1 },
+              { ID: 'req-2', RequestNumber: 'REF-2', MatterTitle: 'B', PracticeAreaID: paId, JurisdictionID: jurId, Status: 'Completed', CurrentCascadeStep: 2 },
+              { ID: 'req-3', RequestNumber: 'REF-3', MatterTitle: 'C', PracticeAreaID: paId, JurisdictionID: jurId, Status: 'Exhausted', CurrentCascadeStep: 3 },
+            ] as ReferralRequestEntity[],
+          };
+        }
+        return { Success: true, Results: [] };
+      }),
+    );
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsOpsTelemetryComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn(), OpenNavItemByName: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsOpsTelemetryComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    const statTiles = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('mj-stat-tile'));
+    expect(fixture.componentInstance.AcceptanceRatePct).toBe(66.7);
+    expect(fixture.componentInstance.AverageCascadeStep).toBe(1.5);
+    expect(statTiles[4].textContent).toContain('66.7%');
+    expect(statTiles[5].textContent).toContain('1.5');
     fixture.destroy();
   });
 });

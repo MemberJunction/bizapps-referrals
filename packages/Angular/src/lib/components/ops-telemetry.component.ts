@@ -96,7 +96,7 @@ export interface SupplyDemandGapRow {
                 Elevation="none"
                 Size="sm"
                 Label="Acceptance Rate"
-                [Value]="AcceptanceRatePct | number:'1.0-1'"
+                [Value]="AcceptanceRatePct"
                 Unit="%"
               />
               <mj-stat-tile
@@ -104,7 +104,7 @@ export interface SupplyDemandGapRow {
                 Elevation="none"
                 Size="sm"
                 Label="Avg Cascade Step"
-                [Value]="AverageCascadeStep | number:'1.1-1'"
+                [Value]="AverageCascadeStep"
               />
               <mj-stat-tile Level="base" Elevation="none" Size="sm" Label="Conflict Rejections" [Value]="ConflictRejectionCount" />
               <mj-stat-tile Level="base" Elevation="none" Size="sm" Label="Expired SLAs" [Value]="ExpiredAssignmentCount" />
@@ -258,14 +258,14 @@ export class ReferralsOpsTelemetryComponent extends BaseResourceComponent implem
 
   public get AcceptanceRatePct(): number {
     const routedOrDone = this.Requests.filter((r) => r.Status !== 'Draft').length;
-    return routedOrDone === 0 ? 0 : (this.AcceptedCount / routedOrDone) * 100;
+    return routedOrDone === 0 ? 0 : Math.round((this.AcceptedCount / routedOrDone) * 1000) / 10;
   }
 
   public get AverageCascadeStep(): number {
     const accepted = this.Requests.filter((r) => r.Status === 'Accepted' || r.Status === 'Completed');
     if (accepted.length === 0) return 0;
     const sum = accepted.reduce((acc, r) => acc + (r.CurrentCascadeStep || 1), 0);
-    return sum / accepted.length;
+    return Math.round((sum / accepted.length) * 10) / 10;
   }
 
   /** Memoized by {@link Refresh}; recomputed only when the underlying data reloads, not on every CD cycle. */

@@ -111,7 +111,7 @@ function periodKey(period: ReciprocityPeriod): string {
                 Elevation="none"
                 Size="sm"
                 Label="Avg Acceptance Rate"
-                [Value]="AvgAcceptanceRate | number:'1.0-1'"
+                [Value]="AvgAcceptanceRate"
                 Unit="%"
               />
               <mj-stat-tile
@@ -126,7 +126,7 @@ function periodKey(period: ReciprocityPeriod): string {
                 Elevation="none"
                 Size="sm"
                 Label="Total Attributed Fees"
-                [Value]="TotalAttributedFees | number:'1.0-0'"
+                [Value]="TotalAttributedFees"
               />
             </div>
 
@@ -186,11 +186,11 @@ function periodKey(period: ReciprocityPeriod): string {
                           class="scorecard-metric"
                           Size="xs"
                           Density="xs"
-                          [Value]="row.MedianResponseHours != null ? (row.MedianResponseHours | number:'1.0-1') : null"
+                          [Value]="row.MedianResponseHours"
                         />
                         <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.SLABreachCount" />
-                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.ReciprocityIndex | number:'1.2-3'" />
-                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.AttributedFeeTotal | number:'1.0-2'" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.ReciprocityIndex" />
+                        <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.AttributedFeeTotal" />
                       </div>
                     </mj-row>
                   } @empty {
@@ -380,17 +380,19 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
         // AcceptanceRate is persisted as a 0..1 fraction; convert to a 0..100
         // percentage here so the template's bare `%` suffix renders correctly.
         AcceptanceRate: s.AcceptanceRate * 100,
-        MedianResponseHours: s.MedianResponseHours,
+        MedianResponseHours:
+          s.MedianResponseHours != null ? Math.round(s.MedianResponseHours * 10) / 10 : null,
         SLABreachCount: s.SLABreachCount,
-        ReciprocityIndex: s.ReciprocityIndex,
-        AttributedFeeTotal: s.AttributedFeeTotal,
+        ReciprocityIndex: Math.round(s.ReciprocityIndex * 1000) / 1000,
+        AttributedFeeTotal: Math.round(s.AttributedFeeTotal * 100) / 100,
       };
     }).sort((a, b) => b.ReciprocityIndex - a.ReciprocityIndex);
   }
 
   public get AvgAcceptanceRate(): number {
     if (this.Rows.length === 0) return 0;
-    return this.Rows.reduce((sum, r) => sum + r.AcceptanceRate, 0) / this.Rows.length;
+    const avg = this.Rows.reduce((sum, r) => sum + r.AcceptanceRate, 0) / this.Rows.length;
+    return Math.round(avg * 10) / 10;
   }
 
   public get TotalSlaBreaches(): number {
@@ -398,7 +400,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
   }
 
   public get TotalAttributedFees(): number {
-    return this.Rows.reduce((sum, r) => sum + r.AttributedFeeTotal, 0);
+    return Math.round(this.Rows.reduce((sum, r) => sum + r.AttributedFeeTotal, 0));
   }
 
   public async Recompute(): Promise<void> {
