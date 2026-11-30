@@ -282,4 +282,37 @@ describe('ReferralsReciprocityScorecardComponent (Wave 3 Slice 4, AC-37/AC-39)',
     expect(cmp.IsRecomputing).toBe(false);
     fixture.destroy();
   });
+
+  it('renders an explicit em-dash fallback when MedianResponseHours is null and preserves fractional rounding', async () => {
+    const snap = {
+      ...snapshotFor(highProfile, 3.4567),
+      MedianResponseHours: null,
+      AttributedFeeTotal: 1500.754,
+      AcceptanceRate: 0.8333,
+    } as ReciprocitySnapshotEntity;
+    mockViews([snap], [highProfile]);
+
+    TestBed.configureTestingModule({
+      imports: [ReferralsReciprocityScorecardComponent],
+      providers: [{ provide: NavigationService, useValue: { OpenEntityRecord: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(ReferralsReciprocityScorecardComponent);
+    const cmp = fixture.componentInstance;
+    await cmp.ngOnInit();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const row = host.querySelector('mj-row.scorecard-row');
+    expect(row).not.toBeNull();
+    expect(row?.querySelectorAll('mj-metric')).toHaveLength(7);
+    const emptyIndicator = row?.querySelector('.scorecard-empty-metric');
+    expect(emptyIndicator?.textContent).toBe('—');
+    expect(row?.textContent).toContain('3.457');
+    expect(row?.textContent).toContain('1500.75');
+
+    const statTiles = Array.from(host.querySelectorAll('mj-stat-tile'));
+    expect(statTiles[1].textContent).toContain('83.3%');
+    expect(statTiles[3].textContent).toContain('1501');
+    fixture.destroy();
+  });
 });

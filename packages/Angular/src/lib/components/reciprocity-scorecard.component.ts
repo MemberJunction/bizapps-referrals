@@ -182,12 +182,16 @@ function periodKey(period: ReciprocityPeriod): string {
                           </div>
                           <span class="rate-bar-label">{{ row.AcceptanceRate | number:'1.0-1' }}%</span>
                         </div>
-                        <mj-metric
-                          class="scorecard-metric"
-                          Size="xs"
-                          Density="xs"
-                          [Value]="row.MedianResponseHours"
-                        />
+                        @if (row.MedianResponseHours != null) {
+                          <mj-metric
+                            class="scorecard-metric"
+                            Size="xs"
+                            Density="xs"
+                            [Value]="row.MedianResponseHours"
+                          />
+                        } @else {
+                          <span class="scorecard-empty-metric" aria-label="No response data">—</span>
+                        }
                         <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.SLABreachCount" />
                         <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.ReciprocityIndex" />
                         <mj-metric class="scorecard-metric" Size="xs" Density="xs" [Value]="row.AttributedFeeTotal" />
@@ -255,6 +259,11 @@ function periodKey(period: ReciprocityPeriod): string {
     .scorecard-metric {
       --mj-metric-xs-font-size: 0.82rem;
       --mj-metric-min-height: auto;
+    }
+    .scorecard-empty-metric {
+      font-size: 0.82rem;
+      color: var(--mj-text-secondary);
+      line-height: 1.25;
     }
     .empty-cell { text-align: center; color: var(--mj-text-secondary); padding: 1.5rem 0; font-size: 0.82rem; }
     .rate-cell { display: flex; align-items: center; }
