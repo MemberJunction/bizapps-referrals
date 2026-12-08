@@ -359,7 +359,7 @@ BEGIN
            'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182'::uuid, lower(i."ID"::text), NULL::timestamptz
     FROM new_tbl AS i
     INNER JOIN __mj_bizappsreferrals."ProfessionalProfile" AS pp ON pp."ID" = i."ProfessionalProfileID"
-    WHERE i."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL
+    WHERE i."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL AND pp."UserID" <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'::uuid
     UNION
     SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65'::uuid, i."ReferralRequestID", lower(i."ReferralRequestID"::text),
            'Person', pp."PersonID", TRUE, FALSE, FALSE, FALSE, 1, FALSE, TRUE,
@@ -420,7 +420,7 @@ BEGIN
                'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182'::uuid, lower(ra."ID"::text), NULL::timestamptz
         FROM new_tbl AS pp
         INNER JOIN __mj_bizappsreferrals."ReferralAssignment" AS ra ON ra."ProfessionalProfileID" = pp."ID"
-        WHERE ra."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL
+        WHERE ra."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL AND pp."UserID" <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'::uuid
         UNION
         SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65'::uuid, ra."ReferralRequestID", lower(ra."ReferralRequestID"::text),
                'Person', pp."PersonID", TRUE, FALSE, FALSE, FALSE, 1, FALSE, TRUE,
@@ -464,7 +464,7 @@ SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65'::uuid, i."ReferralRequestID", lowe
        'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182'::uuid, lower(i."ID"::text), NULL::timestamptz
 FROM __mj_bizappsreferrals."ReferralAssignment" AS i
 INNER JOIN __mj_bizappsreferrals."ProfessionalProfile" AS pp ON pp."ID" = i."ProfessionalProfileID"
-WHERE i."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL
+WHERE i."ConflictStatus" IN ('Cleared', 'Waived') AND pp."UserID" IS NOT NULL AND pp."UserID" <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'::uuid
 UNION
 SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65'::uuid, i."ReferralRequestID", lower(i."ReferralRequestID"::text),
        'Person', pp."PersonID", TRUE, FALSE, FALSE, FALSE, 1, FALSE, TRUE,

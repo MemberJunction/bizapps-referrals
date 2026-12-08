@@ -297,7 +297,7 @@ BEGIN
             N'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182', LOWER(CONVERT(NVARCHAR(36), i.[ID])), NULL
         FROM inserted AS i
         INNER JOIN [${flyway:defaultSchema}].[ProfessionalProfile] AS pp ON pp.[ID] = i.[ProfessionalProfileID]
-        WHERE i.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL
+        WHERE i.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL AND pp.[UserID] <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'
         UNION
         SELECT
             'C1CEBBE7-15E6-4134-B303-96F38D585F65', i.[ReferralRequestID], LOWER(CONVERT(NVARCHAR(36), i.[ReferralRequestID])),
@@ -347,7 +347,7 @@ BEGIN
                N'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182', LOWER(CONVERT(NVARCHAR(36), ra.[ID])), NULL
         FROM inserted AS pp
         INNER JOIN [${flyway:defaultSchema}].[ReferralAssignment] AS ra ON ra.[ProfessionalProfileID] = pp.[ID]
-        WHERE ra.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL
+        WHERE ra.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL AND pp.[UserID] <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'
         UNION
         SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65', ra.[ReferralRequestID], LOWER(CONVERT(NVARCHAR(36), ra.[ReferralRequestID])),
                N'Person', pp.[PersonID], 1, 0, 0, 0, 1, 0, 1,
@@ -379,7 +379,7 @@ SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65', i.[ReferralRequestID], LOWER(CONV
        N'Projector', '7EB379C8-6C97-4640-B0AA-94F0874F4182', LOWER(CONVERT(NVARCHAR(36), i.[ID])), NULL
 FROM [${flyway:defaultSchema}].[ReferralAssignment] AS i
 INNER JOIN [${flyway:defaultSchema}].[ProfessionalProfile] AS pp ON pp.[ID] = i.[ProfessionalProfileID]
-WHERE i.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL
+WHERE i.[ConflictStatus] IN (N'Cleared', N'Waived') AND pp.[UserID] IS NOT NULL AND pp.[UserID] <> '273910DF-28F1-45C1-A8F8-6E9AD8E5F008'
 UNION
 SELECT 'C1CEBBE7-15E6-4134-B303-96F38D585F65', i.[ReferralRequestID], LOWER(CONVERT(NVARCHAR(36), i.[ReferralRequestID])),
        N'Person', pp.[PersonID], 1, 0, 0, 0, 1, 0, 1,
