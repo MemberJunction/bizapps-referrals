@@ -1,0 +1,465 @@
+[
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "Name": "Professional Profiles - User Owner",
+      "Description": "Professional Profiles - User Owner (Owner)",
+      "PolicyKind": "Owner",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 0,
+      "InheritUpHierarchy": true,
+      "PropagatesToLinked": true,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "PrincipalSourceType": "User",
+      "PrincipalIDField": "UserID"
+    },
+    "primaryKey": {
+      "ID": "989C93A5-668E-5833-8D60-BB72CB3F9475"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "Name": "Professional Profiles - Person Owner",
+      "Description": "Professional Profiles - Person Owner (Owner)",
+      "PolicyKind": "Owner",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 0,
+      "InheritUpHierarchy": true,
+      "PropagatesToLinked": true,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 20,
+      "PrincipalSourceType": "Person",
+      "PrincipalIDField": "PersonID"
+    },
+    "primaryKey": {
+      "ID": "52845CC1-7E4C-5A39-9F91-3107E06FE192"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "Name": "Professional Profiles - Organization Scope",
+      "Description": "Professional Profiles - Organization Scope (Organization)",
+      "PolicyKind": "Organization",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": true,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 30,
+      "PrincipalSourceType": "Organization",
+      "PrincipalIDField": "OrganizationID"
+    },
+    "primaryKey": {
+      "ID": "6B868B53-404F-59D4-8325-A4C490C90E31"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests - Seeker Person Owner",
+      "Description": "Referral Requests - Seeker Person Owner (Owner)",
+      "PolicyKind": "Owner",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 0,
+      "InheritUpHierarchy": true,
+      "PropagatesToLinked": true,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "PrincipalSourceType": "Person",
+      "PrincipalIDField": "SeekerPersonID"
+    },
+    "primaryKey": {
+      "ID": "D0E7CF81-01C6-5654-B531-F41589A99970"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests - Assigned Professional Inherit",
+      "Description": "Referral Requests - Assigned Professional Inherit (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 20,
+      "ParentEntityField": "AssignedProfessionalID"
+    },
+    "primaryKey": {
+      "ID": "53FDDF13-6CC3-57DF-A134-8A8EF841319A"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests - Referring Professional Inherit",
+      "Description": "Referral Requests - Referring Professional Inherit (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 30,
+      "ParentEntityField": "ReferringProfessionalID"
+    },
+    "primaryKey": {
+      "ID": "7E5FB825-A16E-59B0-86D3-7CD22656AE4B"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests - Conflict-Screened Assignment Projector",
+      "Description": "Projects User/Person grants from Cleared/Waived ReferralAssignment rows via ProfessionalProfile (enforcing ConflictStatus ethical wall).",
+      "PolicyKind": "CustomProjector",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": true,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 40
+    },
+    "primaryKey": {
+      "ID": "266A4CEE-DA13-50F1-8C1C-FBF78F8DF394"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Practice Areas",
+      "Name": "Professional Practice Areas - Inherit From Profile",
+      "Description": "Professional Practice Areas - Inherit From Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": true,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "2787F0C0-3C89-5DFE-811A-233D9A877C49"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Jurisdictions",
+      "Name": "Professional Jurisdictions - Inherit From Profile",
+      "Description": "Professional Jurisdictions - Inherit From Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": true,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "CFCD84F4-C75D-507C-8957-61CEC480FADC"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Credentials",
+      "Name": "Professional Credentials - Inherit From Profile",
+      "Description": "Professional Credentials - Inherit From Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": true,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "E9436EF8-DDEB-521F-B452-3C73286BEF5E"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Availability Windows",
+      "Name": "Professional Availability Windows - Inherit From Profile",
+      "Description": "Professional Availability Windows - Inherit From Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": true,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "A240310B-D46F-57B8-B4FD-AE1ED41FF712"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Reciprocity Snapshots",
+      "Name": "Reciprocity Snapshots - Inherit From Profile",
+      "Description": "Reciprocity Snapshots - Inherit From Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "7708BC41-C14A-548F-82C3-A41509BC3B2B"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Conflict Check Parties",
+      "Name": "Conflict Check Parties - Inherit From Referral Request",
+      "Description": "Conflict Check Parties - Inherit From Referral Request (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ReferralRequestID"
+    },
+    "primaryKey": {
+      "ID": "FA14C1B3-FFB2-5F6A-A7C2-BA84FBDAFAA0"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Assignments",
+      "Name": "Referral Assignments - Inherit From Referral Request",
+      "Description": "Referral Assignments - Inherit From Referral Request (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ReferralRequestID"
+    },
+    "primaryKey": {
+      "ID": "7D0D331E-D2E6-5917-AAB0-00E939A28178"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Assignments",
+      "Name": "Referral Assignments - Inherit From Professional Profile",
+      "Description": "Referral Assignments - Inherit From Professional Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 20,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "B77B98B7-A6FF-56C9-979F-93B42BF3B06D"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Feedbacks",
+      "Name": "Referral Feedbacks - Inherit From Referral Request",
+      "Description": "Referral Feedbacks - Inherit From Referral Request (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ReferralRequestID"
+    },
+    "primaryKey": {
+      "ID": "ECA3B007-146D-567D-A32E-C329D3F45E0D"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Feedbacks",
+      "Name": "Referral Feedbacks - Inherit From Professional Profile",
+      "Description": "Referral Feedbacks - Inherit From Professional Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": false,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 20,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "A2E3480B-C4EA-5056-B840-630947ADD5C4"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Escalations",
+      "Name": "Referral Escalations - Inherit From Referral Request",
+      "Description": "Referral Escalations - Inherit From Referral Request (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ReferralRequestID"
+    },
+    "primaryKey": {
+      "ID": "D4EDFDC9-3F7D-5F15-A29A-6DF654E462FD"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Outcomes",
+      "Name": "Referral Outcomes - Inherit From Referral Request",
+      "Description": "Referral Outcomes - Inherit From Referral Request (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 10,
+      "ParentEntityField": "ReferralRequestID"
+    },
+    "primaryKey": {
+      "ID": "F904EA2E-496A-5333-AF20-80A97AF6DF46"
+    }
+  },
+  {
+    "fields": {
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Outcomes",
+      "Name": "Referral Outcomes - Inherit From Professional Profile",
+      "Description": "Referral Outcomes - Inherit From Professional Profile (ParentInherit)",
+      "PolicyKind": "ParentInherit",
+      "SourceEntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "TargetRecordField": "ID",
+      "DefaultMaxVisibilityTier": 1,
+      "InheritUpHierarchy": false,
+      "PropagatesToLinked": false,
+      "CanRead": true,
+      "CanUpdate": true,
+      "CanDelete": false,
+      "CanShare": false,
+      "IsActive": true,
+      "Sequence": 20,
+      "ParentEntityField": "ProfessionalProfileID"
+    },
+    "primaryKey": {
+      "ID": "B0C1CBF6-0527-5115-9CE0-CBB75DA76366"
+    }
+  }
+]
