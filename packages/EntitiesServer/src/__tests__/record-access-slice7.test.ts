@@ -161,7 +161,7 @@ describe('bizapps-referrals — Record Access Slice 7A', () => {
       }
 
       if (f.ConditionRulesJSON) {
-        const parsed = JSON.parse(f.ConditionRulesJSON) as Array<{ Field?: unknown; Op?: unknown }>;
+        const parsed = JSON.parse(f.ConditionRulesJSON) as Array<{ Field?: string | number | boolean; Op?: string | number | boolean }>;
         expect(Array.isArray(parsed)).toBe(true);
         for (const rule of parsed) {
           expect(typeof rule.Field).toBe('string');
