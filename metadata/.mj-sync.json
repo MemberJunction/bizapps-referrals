@@ -5,6 +5,9 @@
   },
   "directoryOrder": [
     "entities",
+    "entity-access-policies",
+    "row-level-security-filters",
+    "entity-permissions",
     "practice-areas",
     "jurisdictions",
     "referral-tiers",
