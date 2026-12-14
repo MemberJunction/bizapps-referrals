@@ -79,11 +79,20 @@ const HERO_PANEL_STYLES = `
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    min-width: 0;
   }
   .metric-label { font-size: 0.72rem; color: var(--mj-text-secondary); }
   .metric-val { font-size: 0.92rem; font-weight: 700; color: var(--mj-text-primary); }
   .metric-tile--wide { grid-column: span 3; }
   .metric-val--comment { font-weight: 400; font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .mj-referrals-hero { padding: 0.85rem; }
+    .hero-header > div { min-width: 0; overflow-wrap: anywhere; }
+    .hero-actions { flex-wrap: wrap; }
+    .hero-metrics { grid-template-columns: minmax(0, 1fr); }
+    .metric-tile { overflow-wrap: anywhere; }
+    .metric-tile--wide { grid-column: span 1; }
+  }
 `;
 
 @RegisterClassEx(BaseFormPanel, {

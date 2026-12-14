@@ -274,6 +274,17 @@ export interface VerificationQueueItem {
       padding: 2.5rem;
       color: var(--mj-text-muted);
     }
+    @media (max-width: 768px) {
+      .directory-container { padding: 0.75rem; gap: 0.85rem; }
+      .filter-bar { grid-template-columns: minmax(0, 1fr); padding: 0.85rem; gap: 0.75rem; }
+      .cards-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+      .pro-card { padding: 0.9rem; min-width: 0; }
+      .form-control { width: 100%; max-width: 100%; min-width: 0; }
+      .queue-panel { padding: 0.85rem; }
+      .queue-actions { flex-wrap: wrap; width: 100%; }
+      .queue-actions .form-group { width: 100%; min-width: 0; }
+      .pro-metrics { flex-wrap: wrap; gap: 0.65rem; }
+    }
   `],
   template: `
     <mj-page-layout>

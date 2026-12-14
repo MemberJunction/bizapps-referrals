@@ -190,6 +190,7 @@ function periodKey(period: ReciprocityPeriod): string {
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      min-width: 0;
     }
     .kpi-label { font-size: 0.72rem; color: var(--mj-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--mj-text-primary); }
@@ -199,6 +200,9 @@ function periodKey(period: ReciprocityPeriod): string {
       border-radius: var(--mj-radius-md, 8px);
       padding: 1rem;
       overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th { text-align: left; padding: 0.5rem 0.6rem; color: var(--mj-text-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--mj-border-default); }
@@ -225,6 +229,15 @@ function periodKey(period: ReciprocityPeriod): string {
     }
     .rate-bar-fill { height: 100%; background: var(--mj-brand-primary); }
     .rate-bar-label { font-size: 0.78rem; color: var(--mj-text-secondary); }
+    @media (max-width: 768px) {
+      .scorecard-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+      .scorecard-container { padding: 0.75rem; gap: 0.85rem; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+      .kpi-card { padding: 0.75rem; }
+      .kpi-value { font-size: 1.25rem; }
+      .table-card { padding: 0.65rem; }
+      th, td { padding: 0.45rem 0.5rem; font-size: 0.78rem; }
+    }
   `],
 })
 export class ReferralsReciprocityScorecardComponent extends BaseResourceComponent implements OnInit {
