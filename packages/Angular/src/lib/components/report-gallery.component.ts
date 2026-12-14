@@ -207,6 +207,7 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       display: flex;
       flex-direction: column;
       gap: var(--mj-space-4, 1rem);
+      min-width: 0;
     }
     .panel-heading {
       margin: 0;
@@ -255,6 +256,8 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
     }
     .table-container {
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
     }
     table {
       width: 100%;
@@ -319,6 +322,53 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       background: var(--mj-bg-surface-sunken);
       color: var(--mj-text-secondary);
       border: 1px solid var(--mj-border-subtle);
+    }
+    @media (max-width: 768px) {
+      .report-gallery {
+        padding: var(--mj-space-3, 0.75rem);
+        gap: var(--mj-space-4, 1rem);
+      }
+      .toolbar-group {
+        width: 100%;
+        gap: var(--mj-space-2, 0.5rem);
+      }
+      .domain-select {
+        max-width: 100%;
+      }
+      .filter-pills {
+        flex-wrap: wrap;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--mj-space-3, 0.75rem);
+      }
+      .kpi-card {
+        padding: var(--mj-space-3, 0.75rem);
+        min-width: 0;
+      }
+      .kpi-value {
+        font-size: 1.3rem;
+      }
+      .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--mj-space-4, 1rem);
+      }
+      .chart-panel {
+        padding: var(--mj-space-3-5, 0.85rem);
+        gap: var(--mj-space-3, 0.75rem);
+      }
+      .panel-heading {
+        flex-wrap: wrap;
+        font-size: 0.94rem;
+      }
+      .bar-label-group {
+        flex-wrap: wrap;
+        gap: var(--mj-space-1, 0.25rem);
+      }
+      th, td {
+        padding: var(--mj-space-2, 0.5rem) var(--mj-space-2-5, 0.6rem);
+        font-size: 0.8rem;
+      }
     }
   `],
   template: `

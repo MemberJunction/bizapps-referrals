@@ -365,6 +365,7 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
       padding: 0.9rem;
       color: var(--mj-text-primary);
       overflow-y: auto;
+      min-width: 0;
     }
     .lead-item {
       display: flex;
@@ -495,6 +496,29 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
       font-size: 0.85rem;
     }
     .empty-state, .empty-detail { color: var(--mj-text-secondary); font-size: 0.86rem; padding: 1rem 0; }
+    @media (max-width: 768px) {
+      .toolbar { flex-wrap: wrap; width: 100%; }
+      .toolbar select { max-width: 100%; }
+      .capacity-controls { flex-wrap: wrap; margin-right: 0; width: 100%; }
+      .availability-manager { margin: 0.75rem 0.75rem 0 0.75rem; padding: 0.75rem; }
+      .split-workbench {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.75rem;
+        gap: 0.75rem;
+        height: auto;
+      }
+      .lead-list,
+      .lead-detail { padding: 0.75rem; }
+      .lead-top { flex-wrap: wrap; gap: 0.35rem; }
+      .detail-header { flex-wrap: wrap; gap: 0.5rem; }
+      .response-actions { flex-wrap: wrap; }
+      .party-row { flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    }
+    @media (max-width: 640px) {
+      .cap-label { flex-wrap: wrap; }
+      .availability-grid input[type="date"],
+      .cap-label select { max-width: 100%; }
+    }
   `],
 })
 export class ReferralsProInboxComponent extends BaseResourceComponent implements OnInit, OnDestroy {

@@ -267,6 +267,21 @@ export interface FinderMatchItem {
       padding: 1.5rem 2rem;
       box-shadow: 0 20px 25px -5px var(--mj-shadow-color), 0 10px 10px -5px var(--mj-shadow-color);
     }
+    @media (max-width: 768px) {
+      .finder-header { padding: 1rem; gap: 0.65rem; }
+      .finder-title-group h2 { font-size: 1.2rem; }
+      .finder-body { padding: 1rem; gap: 1rem; }
+      .search-row { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+      .span-2 { grid-column: span 1; }
+      .form-control { width: 100%; max-width: 100%; min-width: 0; }
+      .search-actions { justify-content: flex-start; gap: 0.5rem; }
+      .results-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+      .pro-card { padding: 0.9rem; min-width: 0; }
+      .card-top { flex-wrap: wrap; }
+      .card-stats { flex-wrap: wrap; gap: 0.5rem 0.85rem; }
+      .intake-modal { padding: 1rem; }
+      .modal-actions { flex-wrap: wrap; }
+    }
   `],
   template: `
     <div class="finder-container" [style.--mj-finder-accent]="AccentColor">

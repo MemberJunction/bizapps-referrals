@@ -352,6 +352,7 @@ export interface ConflictCheckPartyDraft {
       border-radius: var(--mj-radius-md, 8px);
       padding: 1.5rem;
       color: var(--mj-text-primary);
+      min-width: 0;
     }
     .eyebrow {
       font-size: 0.72rem;
@@ -368,7 +369,7 @@ export interface ConflictCheckPartyDraft {
       gap: 0.9rem;
       margin-bottom: 0.9rem;
     }
-    .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--mj-text-secondary); }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--mj-text-secondary); min-width: 0; }
     .field input, .field select, .field textarea {
       background: var(--mj-bg-surface);
       border: 1px solid var(--mj-border-default);
@@ -391,7 +392,7 @@ export interface ConflictCheckPartyDraft {
     }
     .conflict-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
     .conflict-header .hint { color: var(--mj-text-secondary); font-size: 0.78rem; }
-    .conflict-add-row { display: grid; grid-template-columns: 1.4fr 0.9fr 1.2fr auto; gap: 0.5rem; }
+    .conflict-add-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.2fr) auto; gap: 0.5rem; }
     .conflict-add-row input, .conflict-add-row select {
       background: var(--mj-bg-surface-card, var(--mj-bg-surface));
       border: 1px solid var(--mj-border-default);
@@ -399,6 +400,7 @@ export interface ConflictCheckPartyDraft {
       padding: 0.4rem 0.55rem;
       color: var(--mj-text-primary);
       font-size: 0.84rem;
+      min-width: 0;
     }
     .conflict-list { list-style: none; padding: 0; margin: 0.65rem 0 0 0; display: flex; flex-direction: column; gap: 0.35rem; }
     .conflict-item {
@@ -479,6 +481,36 @@ export interface ConflictCheckPartyDraft {
     .explain-summary { margin: 0.35rem 0; font-size: 0.82rem; color: var(--mj-text-primary); }
     .explain-reasons { margin: 0.35rem 0 0 1rem; padding: 0; font-size: 0.8rem; color: var(--mj-text-secondary); }
     .empty-hint { color: var(--mj-text-secondary); font-size: 0.85rem; }
+    @media (max-width: 768px) {
+      .header-actions { flex-wrap: wrap; }
+      .concierge-shell,
+      .concierge-shell.drawer-open {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.75rem;
+        gap: 0.85rem;
+      }
+      .editorial-card,
+      .filter-drawer { padding: 1rem; }
+      .intake-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+      .field input,
+      .field select,
+      .field textarea { width: 100%; max-width: 100%; min-width: 0; }
+      .conflict-header { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .conflict-add-row { grid-template-columns: minmax(0, 1fr); }
+      .conflict-add-row input,
+      .conflict-add-row select { width: 100%; min-width: 0; }
+      .conflict-item { flex-wrap: wrap; gap: 0.4rem; }
+      .candidate-top { flex-wrap: wrap; gap: 0.35rem; }
+      .seeker-feedback-panel .field-row { display: flex; flex-direction: column; gap: 0.65rem; }
+      .seeker-feedback-panel .field-label { display: flex; flex-direction: column; gap: 0.25rem; }
+      .seeker-feedback-panel select,
+      .seeker-feedback-panel input { width: 100%; max-width: 100%; min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .parse-row { flex-direction: column; }
+      .parse-btn { align-self: flex-start; }
+      .intake-footer { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+    }
   `],
 })
 export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implements OnInit {

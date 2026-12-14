@@ -233,6 +233,7 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      min-width: 0;
     }
     .kpi-label { font-size: 0.72rem; color: var(--mj-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--mj-text-primary); }
@@ -246,6 +247,7 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
+      min-width: 0;
     }
     .escalation-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
     .escalation-title { display: flex; align-items: center; gap: 0.5rem; }
@@ -282,6 +284,21 @@ function parseRationale(raw: string | null): PersistedEscalationRationale | null
     .action-banner { margin: 0; font-size: 0.8rem; padding: 0.4rem 0.6rem; border-radius: var(--mj-radius-sm, 6px); }
     .action-banner[data-tone="error"] { background: var(--mj-status-error-bg); color: var(--mj-status-error-text); }
     .empty-hint { color: var(--mj-text-secondary); font-size: 0.9rem; text-align: center; padding: 2rem 0; }
+    @media (max-width: 768px) {
+      .console-toolbar { flex-wrap: wrap; }
+      .console-container { padding: 0.75rem; gap: 0.85rem; }
+      .escalation-card { padding: 0.85rem; }
+      .field textarea { width: 100%; max-width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+      .kpi-card { padding: 0.75rem; }
+      .kpi-value { font-size: 1.25rem; }
+      .escalation-top { flex-wrap: wrap; align-items: flex-start; gap: 0.4rem; }
+      .escalation-title { flex-wrap: wrap; min-width: 0; word-break: break-word; }
+      .escalation-actions { flex-wrap: wrap; }
+      .reopen-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
   `],
 })
 export class ReferralsEscalationConsoleComponent extends BaseResourceComponent implements OnInit, OnDestroy {
