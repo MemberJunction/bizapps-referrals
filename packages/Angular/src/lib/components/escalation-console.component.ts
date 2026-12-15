@@ -384,16 +384,16 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
 
       this.ExhaustedRequestCount = results[2]?.Success ? results[2].Results.length : 0;
 
-      await this.LoadRelatedRecords(md);
-      this.BuildLevelGroups();
-      this.HydrateAdvisorResultsFromRationale();
+      await this.loadRelatedRecords(md);
+      this.buildLevelGroups();
+      this.hydrateAdvisorResultsFromRationale();
     } finally {
       this.IsLoading = false;
       this.cdr.markForCheck();
     }
   }
 
-  private async LoadRelatedRecords(md: Metadata): Promise<void> {
+  private async loadRelatedRecords(md: Metadata): Promise<void> {
     this.RequestsById = {};
     this.AssignmentsById = {};
     if (this.Escalations.length === 0) {
@@ -430,7 +430,7 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
     }
   }
 
-  private BuildLevelGroups(): void {
+  private buildLevelGroups(): void {
     const byLevel = new Map<number, ReferralEscalationEntity[]>();
     for (const esc of this.Escalations) {
       const list = byLevel.get(esc.EscalationLevel) ?? [];
@@ -442,7 +442,7 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
       .map(([level, items]) => ({ Level: level, Items: items }));
   }
 
-  private HydrateAdvisorResultsFromRationale(): void {
+  private hydrateAdvisorResultsFromRationale(): void {
     this.AdvisorResult = {};
     for (const esc of this.Escalations) {
       const parsed = parseRationale(esc.AIRationaleJSON);
@@ -474,24 +474,24 @@ export class ReferralsEscalationConsoleComponent extends BaseResourceComponent i
   }
 
   public async Acknowledge(esc: ReferralEscalationEntity): Promise<void> {
-    await this.RunTransition(esc, (provider, user) =>
+    await this.runTransition(esc, (provider, user) =>
       SlaEscalationService.AcknowledgeEscalation(esc.ID, user, provider, this.NotesDraft[esc.ID]),
     );
   }
 
   public async Resolve(esc: ReferralEscalationEntity): Promise<void> {
-    await this.RunTransition(esc, (provider, user) =>
+    await this.runTransition(esc, (provider, user) =>
       SlaEscalationService.ResolveEscalation(esc.ID, user, provider, this.NotesDraft[esc.ID]),
     );
   }
 
   public async Dismiss(esc: ReferralEscalationEntity): Promise<void> {
-    await this.RunTransition(esc, (provider, user) =>
+    await this.runTransition(esc, (provider, user) =>
       SlaEscalationService.DismissEscalation(esc.ID, user, provider, this.NotesDraft[esc.ID]),
     );
   }
 
-  private async RunTransition(
+  private async runTransition(
     esc: ReferralEscalationEntity,
     run: (provider: IMetadataProvider & IRunViewProvider, user: UserInfo) => Promise<EscalationTransitionResult>,
   ): Promise<void> {

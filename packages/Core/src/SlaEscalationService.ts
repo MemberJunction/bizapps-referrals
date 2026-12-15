@@ -140,10 +140,10 @@ export class BizAppsTasksEscalationNotifier extends BaseEscalationNotifier {
     escalation: ReferralEscalationEntity,
     context: EscalationNotifyContext,
   ): Promise<EscalationNotifyResult> {
-    return this.NotifyInternal(escalation, context);
+    return this.notifyInternal(escalation, context);
   }
 
-  private async NotifyInternal(
+  private async notifyInternal(
     escalation: ReferralEscalationEntity,
     context: EscalationNotifyContext,
   ): Promise<EscalationNotifyResult> {
