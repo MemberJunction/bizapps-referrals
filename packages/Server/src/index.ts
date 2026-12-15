@@ -27,6 +27,7 @@ export {
 } from './probes/ReferralLifecycleProbe.js';
 export { ReferralsSlaSweepScheduler, type SlaSweepRunRecord, type ReciprocityRunRecord } from './SweepScheduler.js';
 
+// case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
 export interface LoadBizAppsReferralsServerOptions {
   contextUser?: UserInfo;
   sweepIntervalMs?: number;
