@@ -6,7 +6,7 @@ import type { EscalationRecommendedAction } from '../types.js';
 export const AI_RATIONALE_SOURCES = ['AI', 'Deterministic'] as const;
 
 /** Runtime validator for a `Source` value read back from persisted `AIRationaleJSON`. */
-export function isValidAIRationaleSource(value: string): boolean {
+export function isValidAIRationaleSource(value: string): boolean {  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   return (AI_RATIONALE_SOURCES as readonly string[]).includes(value);
 }
 

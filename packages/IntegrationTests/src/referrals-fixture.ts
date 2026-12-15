@@ -25,6 +25,7 @@ export interface ReferralsWorldState {
 
 const worldByUser = new Map<string, ReferralsWorldState>();
 
+// case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
 export function getReferralsWorld(ctx: IntegrationCheckContext): ReferralsWorldState {
   const key = ctx.User.ID || 'default';
   let state = worldByUser.get(key);
@@ -59,6 +60,7 @@ async function resolveUserIdByEmail(email: string, user: UserInfo): Promise<stri
   return res.Success && res.Results.length > 0 ? res.Results[0].ID : null;
 }
 
+// case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
 export async function ensureReferralsCatalog(
   ctx: IntegrationCheckContext,
   state: ReferralsWorldState,
@@ -84,6 +86,7 @@ export async function ensureReferralsCatalog(
   }
 }
 
+// case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
 export async function ensureReferralsWorld(ctx: IntegrationCheckContext): Promise<ReferralsWorldState> {
   const state = getReferralsWorld(ctx);
   await ensureReferralsCatalog(ctx, state);

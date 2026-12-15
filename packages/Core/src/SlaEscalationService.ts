@@ -44,6 +44,7 @@ export interface EscalationTransitionResult {
   RequestEscalationLevelReset: boolean;
 }
 
+// case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
 export interface EscalationNotifyContext {
   request: ReferralRequestEntity;
   contextUser: UserInfo;
@@ -139,10 +140,10 @@ export class BizAppsTasksEscalationNotifier extends BaseEscalationNotifier {
     escalation: ReferralEscalationEntity,
     context: EscalationNotifyContext,
   ): Promise<EscalationNotifyResult> {
-    return this.NotifyInternal(escalation, context);
+    return this.notifyInternal(escalation, context);
   }
 
-  private async NotifyInternal(
+  private async notifyInternal(
     escalation: ReferralEscalationEntity,
     context: EscalationNotifyContext,
   ): Promise<EscalationNotifyResult> {

@@ -355,6 +355,7 @@ import {
   `,
 })
 export class ReferralRequestFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralRequestEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -786,6 +787,7 @@ export class ReferralRequestFormComponent extends BaseFormComponent {
   `,
 })
 export class ProfessionalProfileFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ProfessionalProfileEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1019,6 +1021,7 @@ export class ProfessionalProfileFormComponent extends BaseFormComponent {
   `,
 })
 export class ReferralAssignmentFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralAssignmentEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1147,6 +1150,7 @@ export class ReferralAssignmentFormComponent extends BaseFormComponent {
   `,
 })
 export class ConflictCheckPartyFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ConflictCheckPartyEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1361,6 +1365,7 @@ export class ConflictCheckPartyFormComponent extends BaseFormComponent {
   `,
 })
 export class PracticeAreaFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: PracticeAreaEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1570,6 +1575,7 @@ export class PracticeAreaFormComponent extends BaseFormComponent {
   `,
 })
 export class JurisdictionFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: JurisdictionEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1738,6 +1744,7 @@ export class JurisdictionFormComponent extends BaseFormComponent {
   `,
 })
 export class ReferralTierFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralTierEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1857,6 +1864,7 @@ export class ReferralTierFormComponent extends BaseFormComponent {
   `,
 })
 export class ProfessionalPracticeAreaFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ProfessionalPracticeAreaEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -1983,6 +1991,7 @@ export class ProfessionalPracticeAreaFormComponent extends BaseFormComponent {
   `,
 })
 export class ProfessionalJurisdictionFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ProfessionalJurisdictionEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2126,6 +2135,7 @@ export class ProfessionalJurisdictionFormComponent extends BaseFormComponent {
   `,
 })
 export class ReferralFeedbackFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralFeedbackEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2185,6 +2195,7 @@ export class ReferralFeedbackFormComponent extends BaseFormComponent {
   `,
 })
 export class ProfessionalCredentialFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ProfessionalCredentialEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2257,6 +2268,7 @@ export class ProfessionalCredentialFormComponent extends BaseFormComponent {
   `,
 })
 export class ReferralEscalationFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralEscalationEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2323,6 +2335,7 @@ export class ReferralEscalationFormComponent extends BaseFormComponent {
   `,
 })
 export class ReferralOutcomeFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReferralOutcomeEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2384,6 +2397,7 @@ export class ReferralOutcomeFormComponent extends BaseFormComponent {
   `,
 })
 export class ProfessionalAvailabilityWindowFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ProfessionalAvailabilityWindowEntity;
 
   override async ngOnInit(): Promise<void> {
@@ -2447,6 +2461,7 @@ export class ProfessionalAvailabilityWindowFormComponent extends BaseFormCompone
   `,
 })
 export class ReciprocitySnapshotFormComponent extends BaseFormComponent {
+  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
   public declare record: ReciprocitySnapshotEntity;
 
   override async ngOnInit(): Promise<void> {

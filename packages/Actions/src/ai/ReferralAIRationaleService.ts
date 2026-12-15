@@ -53,6 +53,7 @@ export interface RationaleCandidateInput {
   DisqualificationReason: string | null;
 }
 
+// case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
 export interface RationalePromptContext {
   practiceArea: string;
   jurisdiction: string;
@@ -418,7 +419,7 @@ export class ReferralAIRationaleService {
    * trigger, and the request's current cascade candidate count. Never includes
    * `escalation.Notes`/`ResolutionNotes`, seeker name/email/phone/company, or matter text.
    */
-  public static async buildSafeEscalationAdvisorContext(
+  public static async buildSafeEscalationAdvisorContext(  // case-violation-ok-legacy-back-compat: Legacy public API (>14d) — preserved for backwards compatibility
     escalation: ReferralEscalationEntity,
     contextUser: UserInfo,
     provider: IMetadataProvider & IRunViewProvider,
