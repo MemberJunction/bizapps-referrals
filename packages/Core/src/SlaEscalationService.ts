@@ -180,8 +180,12 @@ export class BizAppsTasksEscalationNotifier extends BaseEscalationNotifier {
     const schema = taskEntity.SchemaName;
     const table = taskEntity.BaseTable;
     const insertSql = isPostgres
-      ? `INSERT INTO ${schema}."${table}" ("Name", "Description", "TypeID", "Status", "Priority", "DueAt") VALUES ($1, $2, $3, 'Open', $4, $5) RETURNING "ID"`
-      : `INSERT INTO [${schema}].[${table}] ([Name], [Description], [TypeID], [Status], [Priority], [DueAt]) OUTPUT INSERTED.[ID] VALUES (@p0, @p1, @p2, N'Open', @p3, @p4)`;
+      ? `INSERT INTO "${schema}"."${table}" ("Name", "Description", "TypeID", "Status", "Priority", "DueAt") VALUES ($1, $2, $3, 'Open', $4, $5) RETURNING "ID"`
+      : `DECLARE @Inserted TABLE ([ID] UNIQUEIDENTIFIER);
+         INSERT INTO [${schema}].[${table}] ([Name], [Description], [TypeID], [Status], [Priority], [DueAt])
+         OUTPUT INSERTED.[ID] INTO @Inserted ([ID])
+         VALUES (@p0, @p1, @p2, N'Open', @p3, @p4);
+         SELECT [ID] FROM @Inserted;`;
 
     try {
       const rows = await sqlProvider.ExecuteSQL<{ ID: string }>(

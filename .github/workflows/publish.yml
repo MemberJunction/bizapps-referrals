@@ -1,6 +1,7 @@
 # Publishes a release line: the newest line through `main` (npm dist-tag `latest`), every older
-# line from its own `lts/X.Y` branch (dist-tag `lts-X.Y`). `next` never publishes. Which line is
-# which comes from release-lines.json on `next` (guides/RELEASE_LINES.md).
+# line from its own `lts/X.Y` branch (dist-tag `lts-X.Y`). `next` itself never publishes directly
+# (even when a line in release-lines.json branches from `next`, it releases through `main`). Which
+# line is which comes from release-lines.json on `next` (guides/RELEASE_LINES.md).
 #
 # This workflow does not compute or commit a version. `changeset version` runs earlier, in the
 # Version Packages PR (changeset-release/main -> main, or changeset-release/lts/X.Y -> lts/X.Y; see

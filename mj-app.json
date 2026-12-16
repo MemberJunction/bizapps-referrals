@@ -31,8 +31,7 @@
   },
   "migrations": {
     "directory": "migrations",
-    "engine": "skyway",
-    "teardownDirectory": "teardown"
+    "engine": "skyway"
   },
   "metadata": {
     "directory": "metadata"

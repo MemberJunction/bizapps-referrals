@@ -14886,3 +14886,10 @@ BEGIN
     END IF;
   END IF;
 END $mj$;
+
+-- Normalize Entity.SchemaName to match PostgreSQL's folded lowercase schema identifier.
+-- Without this, RunAppMigrations metadata refresh finds zero matching columns in
+-- information_schema / pg_catalog and orphans all Referrals EntityField rows.
+UPDATE ${mjSchema}."Entity"
+SET "SchemaName" = '__mj_bizappsreferrals'
+WHERE "SchemaName" = '__mj_BizAppsReferrals';

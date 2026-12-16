@@ -182,14 +182,16 @@ async function atomicClaimAssignmentOffer(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ReferralAssignment"
+      ? `UPDATE "__mj_bizappsreferrals"."ReferralAssignment"
          SET "Status" = $1, "RespondedAt" = $2, "ResponseNotes" = COALESCE($3, "ResponseNotes"), "ResponseHours" = COALESCE($5, "ResponseHours")
          WHERE "ID" = $4 AND "Status" = 'Offered'
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
+      : `DECLARE @Claimed TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
          SET [Status] = @p0, [RespondedAt] = @p1, [ResponseNotes] = COALESCE(@p2, [ResponseNotes]), [ResponseHours] = COALESCE(@p4, [ResponseHours])
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p3 AND [Status] = N'Offered'`;
+         OUTPUT INSERTED.[ID] INTO @Claimed ([ID])
+         WHERE [ID] = @p3 AND [Status] = N'Offered';
+         SELECT [ID] FROM @Claimed;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(
       sql,
       [nextStatus, respondedAt, notes, assignment.ID, responseHours],
@@ -258,16 +260,18 @@ async function atomicIncrementProCapacity(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ProfessionalProfile"
+      ? `UPDATE "__mj_bizappsreferrals"."ProfessionalProfile"
          SET "ActiveReferralCount" = "ActiveReferralCount" + 1,
              "TotalAcceptedCount" = "TotalAcceptedCount" + 1
          WHERE "ID" = $1 AND "ActiveReferralCount" < "MaxConcurrentReferrals"
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
+      : `DECLARE @Updated TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
          SET [ActiveReferralCount] = [ActiveReferralCount] + 1,
              [TotalAcceptedCount] = [TotalAcceptedCount] + 1
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p0 AND [ActiveReferralCount] < [MaxConcurrentReferrals]`;
+         OUTPUT INSERTED.[ID] INTO @Updated ([ID])
+         WHERE [ID] = @p0 AND [ActiveReferralCount] < [MaxConcurrentReferrals];
+         SELECT [ID] FROM @Updated;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(sql, [pro.ID], undefined, contextUser);
     if (rows.length !== 1) {
       throw new InvalidLifecycleStateError(
@@ -301,16 +305,18 @@ async function atomicDecrementProCapacityOnCompletion(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ProfessionalProfile"
+      ? `UPDATE "__mj_bizappsreferrals"."ProfessionalProfile"
          SET "ActiveReferralCount" = CASE WHEN "ActiveReferralCount" > 0 THEN "ActiveReferralCount" - 1 ELSE 0 END,
              "TotalCompletedCount" = "TotalCompletedCount" + 1
          WHERE "ID" = $1
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
+      : `DECLARE @Updated TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
          SET [ActiveReferralCount] = CASE WHEN [ActiveReferralCount] > 0 THEN [ActiveReferralCount] - 1 ELSE 0 END,
              [TotalCompletedCount] = [TotalCompletedCount] + 1
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p0`;
+         OUTPUT INSERTED.[ID] INTO @Updated ([ID])
+         WHERE [ID] = @p0;
+         SELECT [ID] FROM @Updated;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(sql, [pro.ID], undefined, contextUser);
     if (rows.length !== 1) {
       throw new PersistenceError(`Failed to update completion counters for ProfessionalProfile '${pro.ID}'.`);
@@ -1259,14 +1265,16 @@ export class CascadeRoutingService {
         if (hasSqlSupport(txProvider)) {
           const isPostgres = txProvider.PlatformKey === 'postgresql';
           const claimSql = isPostgres
-            ? `UPDATE __mj_BizAppsReferrals."ReferralAssignment"
+            ? `UPDATE "__mj_bizappsreferrals"."ReferralAssignment"
                SET "Status" = 'Expired', "RespondedAt" = $1
                WHERE "ID" = $2 AND "Status" = 'Offered' AND "SLADeadlineAt" < $1
                RETURNING "ID"`
-            : `UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
+            : `DECLARE @Claimed TABLE ([ID] UNIQUEIDENTIFIER);
+               UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
                SET [Status] = N'Expired', [RespondedAt] = @p0
-               OUTPUT INSERTED.[ID]
-               WHERE [ID] = @p1 AND [Status] = N'Offered' AND [SLADeadlineAt] < @p0`;
+               OUTPUT INSERTED.[ID] INTO @Claimed ([ID])
+               WHERE [ID] = @p1 AND [Status] = N'Offered' AND [SLADeadlineAt] < @p0;
+               SELECT [ID] FROM @Claimed;`;
           const claimed = await txProvider.ExecuteSQL<{ ID: string }>(
             claimSql,
             [asOfDate, assignment.ID],

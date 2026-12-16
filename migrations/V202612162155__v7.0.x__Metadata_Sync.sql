@@ -16825,3 +16825,20 @@ EXEC [${mjSchema}].spUpdateAISkillAction @ID = @ID_e047bcb1f47a,
   @ExposeToModel = @ExposeToModel_e047bcb1f47a,
   @Role = @Role_e047bcb1f47a
 END;
+
+-- Parity with PostgreSQL: populate missing entity descriptions for the four v1.2.0 entities
+UPDATE [${mjSchema}].[Entity]
+SET [Description] = N'SLA warning/breach escalation events raised against a ReferralRequest or ReferralAssignment.'
+WHERE [ID] = 'A3000001-1111-4111-8111-000000000001' AND ([Description] IS NULL OR [Description] = N'');
+
+UPDATE [${mjSchema}].[Entity]
+SET [Description] = N'Terminal outcome recorded when a ReferralAssignment is marked complete.'
+WHERE [ID] = 'A3000001-1111-4111-8111-000000000002' AND ([Description] IS NULL OR [Description] = N'');
+
+UPDATE [${mjSchema}].[Entity]
+SET [Description] = N'Recurring, date-range, or blackout availability windows for a ProfessionalProfile.'
+WHERE [ID] = 'A3000001-1111-4111-8111-000000000003' AND ([Description] IS NULL OR [Description] = N'');
+
+UPDATE [${mjSchema}].[Entity]
+SET [Description] = N'Periodic snapshot of a ProfessionalProfile referral give/receive balance used to compute ReciprocityIndex.'
+WHERE [ID] = 'A3000001-1111-4111-8111-000000000004' AND ([Description] IS NULL OR [Description] = N'');

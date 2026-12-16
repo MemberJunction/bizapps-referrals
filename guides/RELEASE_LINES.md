@@ -1,12 +1,13 @@
 # Release lines
 
 bizapps-referrals follows MJ's branch model, as agreed in the "OpenApp Release Lines" spec (Nov 10,
-2026). `next` is built on MJ Edge and never publishes. Each MJ version gets a release line,
-`lts/<MJ major.minor>`, which is what production hosts run.
+2026). `next` is built on MJ Edge and does not publish directly; production hosts run a release
+line (`lts/<MJ major.minor>`, or temporarily a `next`-backed line that releases through `main`
+before its LTS branch is cut).
 
 | Branch | Built on | Publishes | What lands there |
 |---|---|---|---|
-| `next` | MJ Edge | never | all new work, first |
+| `next` | MJ Edge | never directly (may release through `main` when listed in `release-lines.json`) | all new work, first |
 | `lts/X.Y` | MJ X.Y | yes | backports from `next` |
 | `main` | the newest line | yes, as `latest` | release merges only |
 

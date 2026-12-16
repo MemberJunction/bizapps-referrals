@@ -1,9 +1,15 @@
-import { UserInfo } from '@memberjunction/core';
+import { LogError, UserInfo } from '@memberjunction/core';
 import {
   EvaluateEscalationsAction,
   RecomputeReciprocityAction,
   SweepExpiredReferralSLAsAction,
 } from '@mj-biz-apps/referrals-actions';
+
+export type ContextUserSource = UserInfo | (() => UserInfo | undefined);
+
+function resolveUser(source: ContextUserSource): UserInfo | undefined {
+  return typeof source === 'function' ? source() : source;
+}
 
 export interface SlaSweepRunRecord {
   Timestamp: string;
@@ -56,7 +62,7 @@ export class ReferralsSlaSweepScheduler {
    * Idempotent: calling Start while already running leaves the active timers intact.
    */
   public static Start(
-    contextUser: UserInfo,
+    contextUser: ContextUserSource,
     intervalMs: number = this.DEFAULT_INTERVAL_MS,
     options?: { escalationNotifierKey?: string; disableAutoReciprocity?: boolean; reciprocityIntervalMs?: number },
   ): void {
@@ -102,7 +108,7 @@ export class ReferralsSlaSweepScheduler {
    * single escalation evaluation pass via `EvaluateEscalationsAction`. Guards
    * against overlapping concurrent runs.
    */
-  public static async RunOnce(contextUser: UserInfo, asOf?: Date): Promise<SlaSweepRunRecord> {
+  public static async RunOnce(contextUserSource: ContextUserSource, asOf?: Date): Promise<SlaSweepRunRecord> {
     if (this._running) {
       return {
         Timestamp: new Date().toISOString(),
@@ -111,6 +117,20 @@ export class ReferralsSlaSweepScheduler {
         Message: 'Previous SLA sweep pass still in progress.',
         EscalationsRaised: 0,
       };
+    }
+
+    const contextUser = resolveUser(contextUserSource);
+    if (!contextUser) {
+      const record: SlaSweepRunRecord = {
+        Timestamp: new Date().toISOString(),
+        Success: false,
+        ResultCode: 'NO_SYSTEM_USER',
+        Message: 'Referrals SLA sweep skipped: no MJ system user available yet (UserCache not loaded).',
+        EscalationsRaised: 0,
+      };
+      LogError(record.Message);
+      this._lastRun = record;
+      return record;
     }
 
     this._running = true;
@@ -145,23 +165,34 @@ export class ReferralsSlaSweepScheduler {
         }
       }
 
+      const success = sweepResult.Success && escalationResult.Success;
+      const failureDetails = [
+        !sweepResult.Success ? `SLA sweep failed (${sweepResult.ResultCode ?? 'FAILED'}): ${sweepResult.Message ?? ''}` : null,
+        !escalationResult.Success ? `Escalation evaluation failed (${escalationResult.ResultCode ?? 'FAILED'}): ${escalationResult.Message ?? ''}` : null,
+      ].filter(Boolean);
+
       const record: SlaSweepRunRecord = {
         Timestamp: new Date().toISOString(),
-        Success: sweepResult.Success && escalationResult.Success,
-        ResultCode: sweepResult.ResultCode ?? (sweepResult.Success ? 'SUCCESS' : 'FAILED'),
-        Message: sweepResult.Message ?? '',
+        Success: success,
+        ResultCode: sweepResult.ResultCode ?? (success ? 'SUCCESS' : 'FAILED'),
+        Message: success ? (sweepResult.Message ?? '') : failureDetails.join('; '),
         EscalationsRaised: escalationsRaised,
       };
+      if (!record.Success) {
+        LogError(`[ReferralsSlaSweepScheduler] ${record.Message}`);
+      }
       this._lastRun = record;
       return record;
     } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
       const record: SlaSweepRunRecord = {
         Timestamp: new Date().toISOString(),
         Success: false,
         ResultCode: 'ERROR',
-        Message: err instanceof Error ? err.message : String(err),
+        Message: message,
         EscalationsRaised: 0,
       };
+      LogError(`[ReferralsSlaSweepScheduler] Unhandled error during SLA sweep pass: ${message}`);
       this._lastRun = record;
       return record;
     } finally {
@@ -173,7 +204,7 @@ export class ReferralsSlaSweepScheduler {
    * Executes a single reciprocity recompute pass via `RecomputeReciprocityAction`.
    * Guards against overlapping concurrent runs.
    */
-  public static async RunReciprocityOnce(contextUser: UserInfo): Promise<ReciprocityRunRecord> {
+  public static async RunReciprocityOnce(contextUserSource: ContextUserSource): Promise<ReciprocityRunRecord> {
     if (this._reciprocityRunning) {
       return {
         Timestamp: new Date().toISOString(),
@@ -181,6 +212,19 @@ export class ReferralsSlaSweepScheduler {
         ResultCode: 'SKIPPED_CONCURRENT',
         Message: 'Previous reciprocity recompute pass still in progress.',
       };
+    }
+
+    const contextUser = resolveUser(contextUserSource);
+    if (!contextUser) {
+      const record: ReciprocityRunRecord = {
+        Timestamp: new Date().toISOString(),
+        Success: false,
+        ResultCode: 'NO_SYSTEM_USER',
+        Message: 'Referrals reciprocity recompute skipped: no MJ system user available yet (UserCache not loaded).',
+      };
+      LogError(record.Message);
+      this._lastReciprocityRun = record;
+      return record;
     }
 
     this._reciprocityRunning = true;
@@ -199,15 +243,20 @@ export class ReferralsSlaSweepScheduler {
         ResultCode: result.ResultCode ?? (result.Success ? 'SUCCESS' : 'FAILED'),
         Message: result.Message ?? '',
       };
+      if (!record.Success) {
+        LogError(`[ReferralsSlaSweepScheduler] Reciprocity recompute failed (${record.ResultCode}): ${record.Message}`);
+      }
       this._lastReciprocityRun = record;
       return record;
     } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
       const record: ReciprocityRunRecord = {
         Timestamp: new Date().toISOString(),
         Success: false,
         ResultCode: 'ERROR',
-        Message: err instanceof Error ? err.message : String(err),
+        Message: message,
       };
+      LogError(`[ReferralsSlaSweepScheduler] Unhandled error during reciprocity recompute pass: ${message}`);
       this._lastReciprocityRun = record;
       return record;
     } finally {
