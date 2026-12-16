@@ -1,7 +1,7 @@
 {
   "name": "@mj-biz-apps/referrals-server",
   "type": "module",
-  "version": "6.3.0-edge.1",
+  "version": "7.0.0",
   "description": "BizApps Referrals server bootstrap - GraphQL resolvers and class registrations for entities, server hooks, and actions",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -38,10 +38,10 @@
     "vitest": "1.6.1"
   },
   "dependencies": {
-    "@mj-biz-apps/referrals-actions": "^6.3.0-edge.1",
-    "@mj-biz-apps/referrals-core": "^6.3.0-edge.1",
-    "@mj-biz-apps/referrals-entities": "^6.3.0-edge.1",
-    "@mj-biz-apps/referrals-entities-server": "^6.3.0-edge.1",
+    "@mj-biz-apps/referrals-actions": "^7.0.0",
+    "@mj-biz-apps/referrals-core": "^7.0.0",
+    "@mj-biz-apps/referrals-entities": "^7.0.0",
+    "@mj-biz-apps/referrals-entities-server": "^7.0.0",
     "class-validator": "^0.14.3"
   },
   "peerDependencies": {
