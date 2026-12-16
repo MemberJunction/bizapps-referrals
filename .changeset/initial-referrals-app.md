@@ -3,7 +3,6 @@
 "@mj-biz-apps/referrals-core": minor
 "@mj-biz-apps/referrals-entities": minor
 "@mj-biz-apps/referrals-entities-server": minor
-"@mj-biz-apps/referrals-integration-tests": minor
 "@mj-biz-apps/referrals-ng": minor
 "@mj-biz-apps/referrals-server": minor
 ---
