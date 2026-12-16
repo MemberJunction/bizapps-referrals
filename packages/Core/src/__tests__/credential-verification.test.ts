@@ -310,6 +310,9 @@ class MockCredentialDataProvider implements IMetadataProvider, IRunViewProvider 
 
     const filter = params.ExtraFilter ?? '';
     if (params.EntityName === 'MJ_BizApps_Common: People') {
+      if (!filter.includes('LinkedUserID =')) {
+        return { Success: false, Results: [], ErrorMessage: `Invalid column in People filter: ${filter}` } as RunViewResult<T>;
+      }
       return { Success: true, Results: [{ ID: PERSON_A_ID }] as T[] } as RunViewResult<T>;
     }
     if (params.EntityName === 'MJ_BizApps_Referrals: Referral Requests') {

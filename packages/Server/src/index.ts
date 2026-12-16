@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Metadata, UserInfo } from '@memberjunction/core';
+import { UserCache } from '@memberjunction/sqlserver-dataprovider';
 import { ReferralsEngineBase } from '@mj-biz-apps/referrals-entities';
 import { LoadReferralsServerEntities } from '@mj-biz-apps/referrals-entities-server';
 import { LoadReferralsActions } from '@mj-biz-apps/referrals-actions';
@@ -45,18 +46,27 @@ export interface LoadBizAppsReferralsServerOptions {
 
 let shutdownHooksRegistered = false;
 
-function resolveSystemUser(explicit?: UserInfo): UserInfo {
+function resolveSystemUser(explicit?: UserInfo): UserInfo | undefined {
   if (explicit) {
     return explicit;
+  }
+  try {
+    const systemUser = UserCache.Instance.GetSystemUser();
+    if (systemUser) {
+      return systemUser;
+    }
+    const ownerUser = UserCache.Users.find((u) => u.Type === 'Owner' && u.IsActive);
+    if (ownerUser) {
+      return ownerUser;
+    }
+  } catch {
+    // UserCache may not yet be initialized during early server startup
   }
   const providerUser = Metadata.Provider?.CurrentUser;
   if (providerUser) {
     return providerUser;
   }
-  return new UserInfo(undefined, {
-    ID: '00000000-0000-0000-0000-000000000000',
-    Name: 'Referrals System Scheduler',
-  });
+  return undefined;
 }
 
 function registerShutdownHooks(): void {
@@ -81,7 +91,7 @@ export function LoadBizAppsReferralsServer(options?: LoadBizAppsReferralsServerO
 
   if (!options?.disableAutoSweep) {
     registerShutdownHooks();
-    ReferralsSlaSweepScheduler.Start(resolveSystemUser(options?.contextUser), options?.sweepIntervalMs, {
+    ReferralsSlaSweepScheduler.Start(() => resolveSystemUser(options?.contextUser), options?.sweepIntervalMs, {
       escalationNotifierKey: options?.escalationNotifierKey ?? 'BizAppsTasks',
       disableAutoReciprocity: options?.disableAutoReciprocity,
       reciprocityIntervalMs: options?.reciprocityIntervalMs,

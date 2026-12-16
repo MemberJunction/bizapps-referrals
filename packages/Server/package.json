@@ -25,13 +25,13 @@
   "author": "MemberJunction.com",
   "license": "BUSL-1.1",
   "devDependencies": {
-    "@memberjunction/actions": "6.3.0-edge.1",
-    "@memberjunction/core": "6.3.0-edge.1",
-    "@memberjunction/core-entities": "6.3.0-edge.1",
-    "@memberjunction/global": "6.3.0-edge.1",
-    "@memberjunction/server": "6.3.0-edge.1",
-    "@memberjunction/sqlserver-dataprovider": "6.3.0-edge.1",
-    "@mj-biz-apps/common-entities": "5.62.0",
+    "@memberjunction/actions": "6.3.0-edge.4",
+    "@memberjunction/core": "6.3.0-edge.4",
+    "@memberjunction/core-entities": "6.3.0-edge.4",
+    "@memberjunction/global": "6.3.0-edge.4",
+    "@memberjunction/server": "6.3.0-edge.4",
+    "@memberjunction/sqlserver-dataprovider": "6.3.0-edge.4",
+    "@mj-biz-apps/common-entities": "7.0.2",
     "@types/node": "^22.10.2",
     "tsc-alias": "^1.8.16",
     "typescript": "^5.9.3",
@@ -45,13 +45,13 @@
     "class-validator": "^0.14.3"
   },
   "peerDependencies": {
-    "@memberjunction/actions": "^6.3.0-edge.1",
-    "@memberjunction/core": "^6.3.0-edge.1",
-    "@memberjunction/core-entities": "^6.3.0-edge.1",
-    "@memberjunction/global": "^6.3.0-edge.1",
-    "@memberjunction/server": "^6.3.0-edge.1",
-    "@memberjunction/sqlserver-dataprovider": "^6.3.0-edge.1",
-    "@mj-biz-apps/common-entities": ">=5.62.0 <7.0.0"
+    "@memberjunction/actions": ">=6.3.0-edge.4 <6.4.0",
+    "@memberjunction/core": ">=6.3.0-edge.4 <6.4.0",
+    "@memberjunction/core-entities": ">=6.3.0-edge.4 <6.4.0",
+    "@memberjunction/global": ">=6.3.0-edge.4 <6.4.0",
+    "@memberjunction/server": ">=6.3.0-edge.4 <6.4.0",
+    "@memberjunction/sqlserver-dataprovider": ">=6.3.0-edge.4 <6.4.0",
+    "@mj-biz-apps/common-entities": ">=7.0.2 <8.0.0"
   },
   "repository": {
     "type": "git",

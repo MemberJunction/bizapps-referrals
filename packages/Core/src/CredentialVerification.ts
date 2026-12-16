@@ -205,7 +205,7 @@ export async function ResolvePersonIdForUser(
     const personRes = await rv.RunView<{ ID: string }>(
       {
         EntityName: 'MJ_BizApps_Common: People',
-        ExtraFilter: `UserID = '${validUserId}'`,
+        ExtraFilter: `LinkedUserID = '${validUserId}'`,
         Fields: ['ID'],
         ResultType: 'simple',
       },

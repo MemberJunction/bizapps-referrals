@@ -55,4 +55,15 @@ describe('ReferralsSlaSweepScheduler escalation & reciprocity wiring', () => {
     ShutdownBizAppsReferralsServer();
     expect(ReferralsSlaSweepScheduler.IsRunning).toBe(false);
   });
+
+  it('RunOnce and RunReciprocityOnce return NO_SYSTEM_USER when lazy resolver yields undefined', async () => {
+    ReferralsSlaSweepScheduler.Stop();
+    const sweepRecord = await ReferralsSlaSweepScheduler.RunOnce(() => undefined);
+    expect(sweepRecord.Success).toBe(false);
+    expect(sweepRecord.ResultCode).toBe('NO_SYSTEM_USER');
+
+    const reciprocityRecord = await ReferralsSlaSweepScheduler.RunReciprocityOnce(() => undefined);
+    expect(reciprocityRecord.Success).toBe(false);
+    expect(reciprocityRecord.ResultCode).toBe('NO_SYSTEM_USER');
+  });
 });

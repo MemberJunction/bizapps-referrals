@@ -38,29 +38,32 @@ SET standard_conforming_strings = on;
 -- ===================== DDL: Tables, PKs, Indexes =====================
 
 DO $$
+DECLARE
+    v_efid UUID;
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 WHERE (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'ProfessionalProfileID') IS NULL
-    ) THEN
-        "EXEC" ${mjSchema}."spUpdateEntityFieldRelatedEntityNameFieldMap" @"EntityFieldID"=(SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'ProfessionalProfileID'), @"RelatedEntityNameFieldMap"='ProfessionalProfile';
+    SELECT "ID" INTO v_efid FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'ProfessionalProfileID' LIMIT 1;
+    IF v_efid IS NOT NULL THEN
+        UPDATE ${mjSchema}."EntityField" SET "RelatedEntityNameFieldMap" = 'ProfessionalProfile' WHERE "ID" = v_efid;
     END IF;
 END $$;
 
 DO $$
+DECLARE
+    v_efid UUID;
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 WHERE (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'JurisdictionID') IS NULL
-    ) THEN
-        "EXEC" ${mjSchema}."spUpdateEntityFieldRelatedEntityNameFieldMap" @"EntityFieldID"=(SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'JurisdictionID'), @"RelatedEntityNameFieldMap"='Jurisdiction';
+    SELECT "ID" INTO v_efid FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'JurisdictionID' LIMIT 1;
+    IF v_efid IS NOT NULL THEN
+        UPDATE ${mjSchema}."EntityField" SET "RelatedEntityNameFieldMap" = 'Jurisdiction' WHERE "ID" = v_efid;
     END IF;
 END $$;
 
 DO $$
+DECLARE
+    v_efid UUID;
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 WHERE (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerifiedByPersonID') IS NULL
-    ) THEN
-        "EXEC" ${mjSchema}."spUpdateEntityFieldRelatedEntityNameFieldMap" @"EntityFieldID"=(SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerifiedByPersonID'), @"RelatedEntityNameFieldMap"='VerifiedByPerson';
+    SELECT "ID" INTO v_efid FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerifiedByPersonID' LIMIT 1;
+    IF v_efid IS NOT NULL THEN
+        UPDATE ${mjSchema}."EntityField" SET "RelatedEntityNameFieldMap" = 'VerifiedByPerson' WHERE "ID" = v_efid;
     END IF;
 END $$;
 
@@ -69,7 +72,7 @@ END $$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwConflictCheckParties';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwConflictCheckParties"
 AS SELECT
@@ -138,7 +141,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwProfessionalAvailabilityWindows';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwProfessionalAvailabilityWindows"
 AS SELECT
@@ -207,7 +210,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwProfessionalCredentials';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwProfessionalCredentials"
 AS SELECT
@@ -286,7 +289,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwProfessionalJurisdictions';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwProfessionalJurisdictions"
 AS SELECT
@@ -360,7 +363,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwProfessionalPracticeAreas';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwProfessionalPracticeAreas"
 AS SELECT
@@ -434,7 +437,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwProfessionalProfiles';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwProfessionalProfiles"
 AS SELECT
@@ -513,7 +516,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReciprocitySnapshots';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReciprocitySnapshots"
 AS SELECT
@@ -582,7 +585,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralAssignments';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralAssignments"
 AS SELECT
@@ -656,7 +659,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralEscalations';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralEscalations"
 AS SELECT
@@ -735,7 +738,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralFeedbacks';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralFeedbacks"
 AS SELECT
@@ -809,7 +812,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralOutcomes';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralOutcomes"
 AS SELECT
@@ -883,7 +886,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralRequests';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralRequests"
 AS SELECT
@@ -977,7 +980,7 @@ $do$;
 
 DO $do$
 DECLARE
-  v_target_schema CONSTANT TEXT := '__mj_BizAppsReferrals';
+  v_target_schema CONSTANT TEXT := '__mj_bizappsreferrals';
   v_target_name CONSTANT TEXT := 'vwReferralTiers';
   vsql CONSTANT TEXT := $vsql$CREATE OR REPLACE VIEW __mj_BizAppsReferrals."vwReferralTiers"
 AS SELECT
@@ -6676,21 +6679,27 @@ UPDATE ${mjSchema}."EntityField" SET "ValueListType"='List' WHERE "ID"='BAE2CEBD
 -- @CredVerStatusEFID (T-SQL batch variable) is inlined below as its SELECT
 
 DO $$
+DECLARE
+    v_efid UUID;
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 WHERE (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') IS NULL
-    ) THEN
-        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'ac29bf4b-3034-4305-877f-541ddda242cb' OR ("EntityFieldID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') AND "Value" = 'Expired'))
-        INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('ac29bf4b-3034-4305-877f-541ddda242cb', (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus'), 1, 'Expired', 'Expired', 'Check', NOW(), NOW());
-        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = '4c04a4c3-db13-480e-986c-5880d363cb8d' OR ("EntityFieldID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') AND "Value" = 'Pending'))
-        INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('4c04a4c3-db13-480e-986c-5880d363cb8d', (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus'), 2, 'Pending', 'Pending', 'Check', NOW(), NOW());
-        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'e3598b7a-8af1-418a-a905-6cd9946aa35a' OR ("EntityFieldID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') AND "Value" = 'Rejected'))
-        INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('e3598b7a-8af1-418a-a905-6cd9946aa35a', (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus'), 3, 'Rejected', 'Rejected', 'Check', NOW(), NOW());
-        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'bd434b77-8b43-4073-94d2-8e2a688dcc37' OR ("EntityFieldID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') AND "Value" = 'Revoked'))
-        INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('bd434b77-8b43-4073-94d2-8e2a688dcc37', (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus'), 4, 'Revoked', 'Revoked', 'Check', NOW(), NOW());
-        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = '182427ef-62d2-4679-8090-c8440c3c1cd8' OR ("EntityFieldID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus') AND "Value" = 'Verified'))
-        INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('182427ef-62d2-4679-8090-c8440c3c1cd8', (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus'), 5, 'Verified', 'Verified', 'Check', NOW(), NOW());
-        UPDATE ${mjSchema}."EntityField" SET "ValueListType"='List' WHERE "ID" = (SELECT "TOP" 1 "ID" FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus');
+    SELECT "ID" INTO v_efid FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'D1000001-0000-0000-0000-000000000011' AND "Name" = 'VerificationStatus' LIMIT 1;
+    IF v_efid IS NOT NULL THEN
+        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'ac29bf4b-3034-4305-877f-541ddda242cb' OR ("EntityFieldID" = v_efid AND "Value" = 'Expired')) THEN
+            INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('ac29bf4b-3034-4305-877f-541ddda242cb', v_efid, 1, 'Expired', 'Expired', 'Check', NOW(), NOW());
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = '4c04a4c3-db13-480e-986c-5880d363cb8d' OR ("EntityFieldID" = v_efid AND "Value" = 'Pending')) THEN
+            INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('4c04a4c3-db13-480e-986c-5880d363cb8d', v_efid, 2, 'Pending', 'Pending', 'Check', NOW(), NOW());
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'e3598b7a-8af1-418a-a905-6cd9946aa35a' OR ("EntityFieldID" = v_efid AND "Value" = 'Rejected')) THEN
+            INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('e3598b7a-8af1-418a-a905-6cd9946aa35a', v_efid, 3, 'Rejected', 'Rejected', 'Check', NOW(), NOW());
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = 'bd434b77-8b43-4073-94d2-8e2a688dcc37' OR ("EntityFieldID" = v_efid AND "Value" = 'Revoked')) THEN
+            INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('bd434b77-8b43-4073-94d2-8e2a688dcc37', v_efid, 4, 'Revoked', 'Revoked', 'Check', NOW(), NOW());
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM ${mjSchema}."EntityFieldValue" WHERE "ID" = '182427ef-62d2-4679-8090-c8440c3c1cd8' OR ("EntityFieldID" = v_efid AND "Value" = 'Verified')) THEN
+            INSERT INTO ${mjSchema}."EntityFieldValue" ("ID", "EntityFieldID", "Sequence", "Value", "Code", "Source", "__mj_CreatedAt", "__mj_UpdatedAt") VALUES ('182427ef-62d2-4679-8090-c8440c3c1cd8', v_efid, 5, 'Verified', 'Verified', 'Check', NOW(), NOW());
+        END IF;
+        UPDATE ${mjSchema}."EntityField" SET "ValueListType"='List' WHERE "ID" = v_efid;
     END IF;
 END $$;
 
@@ -6804,7 +6813,7 @@ UPDATE ${mjSchema}."Entity"
             WHERE e."AllowUserSearchAPI" = TRUE
               AND e."AutoUpdateAllowUserSearchAPI" = TRUE
               AND e."VirtualEntity" = FALSE
-              AND COALESCE(e."FullTextSearchEnabled", 0) = 0
+              AND COALESCE(e."FullTextSearchEnabled", FALSE) = FALSE
               AND e."SchemaName" = '__mj_BizAppsReferrals'
               AND NOT EXISTS (
                SELECT 1 FROM ${mjSchema}."EntityField" f2
