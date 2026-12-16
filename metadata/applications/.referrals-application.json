@@ -4,7 +4,8 @@
       "Name": "Referrals",
       "Description": "Professional Referral & Verified Member Directory Open App: AI-guided seeker intake, credentialed matching, conflict screening, SLA cascade routing, and ops telemetry.",
       "Icon": "fa-solid fa-scale-balanced",
-      "DefaultForNewUser": true,
+      "DefaultForNewUser": false,
+      "DefaultSequence": 580,
       "DefaultNavItems": [
         {
           "Label": "Seeker Intake",

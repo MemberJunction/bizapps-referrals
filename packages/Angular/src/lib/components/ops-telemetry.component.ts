@@ -21,6 +21,7 @@ import {
   ReferralAssignmentEntity,
   ReferralEscalationEntity,
   ReferralRequestEntity,
+  ReferralsEngineBase,
 } from '@mj-biz-apps/referrals-entities';
 import { OpsTelemetryPreferences, ReferralsUiStateHelper } from '../services/referrals-ui-state.service.js';
 
@@ -112,64 +113,68 @@ export interface SupplyDemandGapRow {
 
           <div class="table-card">
             <h3>Supply-Demand Gap Matrix (Practice Area × Jurisdiction)</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Practice Area</th>
-                  <th>Jurisdiction</th>
-                  <th>Verified Supply</th>
-                  <th>Open Demand</th>
-                  <th>Exhausted</th>
-                  <th>Coverage</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of SupplyDemandMatrix; track row.PracticeAreaID + ':' + row.JurisdictionID) {
+            <div class="table-scroll">
+              <table>
+                <thead>
                   <tr>
-                    <td>{{ row.PracticeAreaName }}</td>
-                    <td>{{ row.JurisdictionName }}</td>
-                    <td>{{ row.VerifiedSupply }}</td>
-                    <td>{{ row.OpenDemand }}</td>
-                    <td>{{ row.ExhaustedDemand }}</td>
-                    <td><span class="badge" [attr.data-gap]="row.GapStatus">{{ row.GapStatus }}</span></td>
+                    <th>Practice Area</th>
+                    <th>Jurisdiction</th>
+                    <th>Verified Supply</th>
+                    <th>Open Demand</th>
+                    <th>Exhausted</th>
+                    <th>Coverage</th>
                   </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="6" class="empty-cell">No supply-demand activity recorded yet.</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (row of SupplyDemandMatrix; track row.PracticeAreaID + ':' + row.JurisdictionID) {
+                    <tr>
+                      <td>{{ row.PracticeAreaName }}</td>
+                      <td>{{ row.JurisdictionName }}</td>
+                      <td>{{ row.VerifiedSupply }}</td>
+                      <td>{{ row.OpenDemand }}</td>
+                      <td>{{ row.ExhaustedDemand }}</td>
+                      <td><span class="badge" [attr.data-gap]="row.GapStatus">{{ row.GapStatus }}</span></td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="6" class="empty-cell">No supply-demand activity recorded yet.</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="table-card">
             <h3>Active Referral Cascade Pipeline</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Request #</th>
-                  <th>Matter</th>
-                  <th>Status</th>
-                  <th>Cascade Step</th>
-                  <th>Submitted</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (r of VisibleRequests; track r.ID) {
-                  <tr (click)="OpenRequest(r.ID)">
-                    <td>{{ r.RequestNumber }}</td>
-                    <td>{{ r.MatterTitle }}</td>
-                    <td><span class="badge" [attr.data-status]="r.Status">{{ r.Status }}</span></td>
-                    <td>#{{ r.CurrentCascadeStep }}</td>
-                    <td>{{ r.SubmittedAt ? (r.SubmittedAt | date:'short') : 'Draft' }}</td>
-                  </tr>
-                } @empty {
+            <div class="table-scroll">
+              <table>
+                <thead>
                   <tr>
-                    <td colspan="5" class="empty-cell">No referral requests found.</td>
+                    <th>Request #</th>
+                    <th>Matter</th>
+                    <th>Status</th>
+                    <th>Cascade Step</th>
+                    <th>Submitted</th>
                   </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (r of VisibleRequests; track r.ID) {
+                    <tr (click)="OpenRequest(r.ID)">
+                      <td>{{ r.RequestNumber }}</td>
+                      <td>{{ r.MatterTitle }}</td>
+                      <td><span class="badge" [attr.data-status]="r.Status">{{ r.Status }}</span></td>
+                      <td>#{{ r.CurrentCascadeStep }}</td>
+                      <td>{{ r.SubmittedAt ? (r.SubmittedAt | date:'short') : 'Draft' }}</td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="5" class="empty-cell">No referral requests found.</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </mj-page-body>
@@ -203,6 +208,7 @@ export interface SupplyDemandGapRow {
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      min-width: 0;
     }
     .kpi-card--link { align-items: flex-start; text-align: left; cursor: pointer; }
     .kpi-card--link:hover { background: var(--mj-bg-surface-hover); }
@@ -214,6 +220,12 @@ export interface SupplyDemandGapRow {
       border-radius: var(--mj-radius-md, 8px);
       padding: 1rem;
       color: var(--mj-text-primary);
+      min-width: 0;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
     }
     .table-card h3 { margin: 0 0 0.75rem 0; font-size: 1rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -237,6 +249,16 @@ export interface SupplyDemandGapRow {
     .badge[data-status="Exhausted"], .badge[data-gap="Deficit"] { background: var(--mj-status-error-bg); color: var(--mj-status-error-text); }
     .table-card { margin-bottom: 1.25rem; }
     .empty-cell { text-align: center; color: var(--mj-text-secondary); padding: 1.5rem; }
+    @media (max-width: 768px) {
+      .ops-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+      .ops-container { padding: 0.75rem; gap: 0.85rem; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .kpi-card { padding: 0.75rem; }
+      .kpi-value { font-size: 1.25rem; }
+      .table-card { padding: 0.75rem; margin-bottom: 0.75rem; }
+      .table-card h3 { font-size: 0.92rem; }
+      th, td { padding: 0.45rem 0.5rem; font-size: 0.8rem; }
+    }
   `],
 })
 export class ReferralsOpsTelemetryComponent extends BaseResourceComponent implements OnInit {
@@ -377,29 +399,34 @@ export class ReferralsOpsTelemetryComponent extends BaseResourceComponent implem
   }
 
   public async Refresh(): Promise<void> {
-    const rv = new RunView();
     const md = new Metadata();
-    const results = await rv.RunViews(
-      [
-        { EntityName: 'MJ_BizApps_Referrals: Referral Requests', OrderBy: '__mj_CreatedAt DESC', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Referral Assignments', OrderBy: '__mj_CreatedAt DESC', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Practice Areas', ExtraFilter: 'IsActive = 1', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Jurisdictions', ExtraFilter: 'IsActive = 1', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Professional Profiles', ExtraFilter: 'IsActive = 1', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Professional Practice Areas', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Referral Escalations', ResultType: 'entity_object' },
-      ],
-      md.CurrentUser,
-    );
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
+
+    const [, results] = await Promise.all([
+      ReferralsEngineBase.Instance.Config(false, md.CurrentUser),
+      rv.RunViews(
+        [
+          { EntityName: 'MJ_BizApps_Referrals: Referral Requests', OrderBy: '__mj_CreatedAt DESC', ResultType: 'simple' },
+          { EntityName: 'MJ_BizApps_Referrals: Referral Assignments', OrderBy: '__mj_CreatedAt DESC', ResultType: 'simple' },
+          { EntityName: 'MJ_BizApps_Referrals: Professional Profiles', ExtraFilter: 'IsActive = 1', ResultType: 'simple' },
+          { EntityName: 'MJ_BizApps_Referrals: Professional Practice Areas', ResultType: 'simple' },
+          { EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions', ResultType: 'simple' },
+          { EntityName: 'MJ_BizApps_Referrals: Referral Escalations', ResultType: 'simple' },
+        ],
+        md.CurrentUser,
+      ),
+    ]);
     this.Requests = results[0]?.Success ? (results[0].Results as ReferralRequestEntity[]) : [];
     this.Assignments = results[1]?.Success ? (results[1].Results as ReferralAssignmentEntity[]) : [];
-    this.PracticeAreas = results[2]?.Success ? (results[2].Results as PracticeAreaEntity[]) : [];
-    this.Jurisdictions = results[3]?.Success ? (results[3].Results as JurisdictionEntity[]) : [];
-    this.Profiles = results[4]?.Success ? (results[4].Results as ProfessionalProfileEntity[]) : [];
-    this.PracticeLinks = results[5]?.Success ? (results[5].Results as ProfessionalPracticeAreaEntity[]) : [];
-    this.JurisdictionLinks = results[6]?.Success ? (results[6].Results as ProfessionalJurisdictionEntity[]) : [];
-    this.Escalations = results[7]?.Success ? (results[7].Results as ReferralEscalationEntity[]) : [];
+    this.PracticeAreas = [...ReferralsEngineBase.Instance.ActivePracticeAreas];
+    this.Jurisdictions = [...ReferralsEngineBase.Instance.ActiveJurisdictions];
+    this.Profiles = results[2]?.Success ? (results[2].Results as ProfessionalProfileEntity[]) : [];
+    this.PracticeLinks = results[3]?.Success ? (results[3].Results as ProfessionalPracticeAreaEntity[]) : [];
+    this.JurisdictionLinks = results[4]?.Success ? (results[4].Results as ProfessionalJurisdictionEntity[]) : [];
+    this.Escalations = results[5]?.Success ? (results[5].Results as ReferralEscalationEntity[]) : [];
     this.SupplyDemandMatrix = this.computeSupplyDemandMatrix();
     this.cdr.markForCheck();
   }

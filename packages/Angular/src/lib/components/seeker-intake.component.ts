@@ -29,6 +29,7 @@ import {
   ReferralAssignmentEntity,
   ReferralRequestEntity,
   ReferralTierEntity,
+  ReferralsEngineBase,
 } from '@mj-biz-apps/referrals-entities';
 import { ReferralsUiStateHelper, SeekerFilterPreferences } from '../services/referrals-ui-state.service.js';
 
@@ -351,6 +352,7 @@ export interface ConflictCheckPartyDraft {
       border-radius: var(--mj-radius-md, 8px);
       padding: 1.5rem;
       color: var(--mj-text-primary);
+      min-width: 0;
     }
     .eyebrow {
       font-size: 0.72rem;
@@ -367,7 +369,7 @@ export interface ConflictCheckPartyDraft {
       gap: 0.9rem;
       margin-bottom: 0.9rem;
     }
-    .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--mj-text-secondary); }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--mj-text-secondary); min-width: 0; }
     .field input, .field select, .field textarea {
       background: var(--mj-bg-surface);
       border: 1px solid var(--mj-border-default);
@@ -390,7 +392,7 @@ export interface ConflictCheckPartyDraft {
     }
     .conflict-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
     .conflict-header .hint { color: var(--mj-text-secondary); font-size: 0.78rem; }
-    .conflict-add-row { display: grid; grid-template-columns: 1.4fr 0.9fr 1.2fr auto; gap: 0.5rem; }
+    .conflict-add-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.2fr) auto; gap: 0.5rem; }
     .conflict-add-row input, .conflict-add-row select {
       background: var(--mj-bg-surface-card, var(--mj-bg-surface));
       border: 1px solid var(--mj-border-default);
@@ -398,6 +400,7 @@ export interface ConflictCheckPartyDraft {
       padding: 0.4rem 0.55rem;
       color: var(--mj-text-primary);
       font-size: 0.84rem;
+      min-width: 0;
     }
     .conflict-list { list-style: none; padding: 0; margin: 0.65rem 0 0 0; display: flex; flex-direction: column; gap: 0.35rem; }
     .conflict-item {
@@ -478,6 +481,36 @@ export interface ConflictCheckPartyDraft {
     .explain-summary { margin: 0.35rem 0; font-size: 0.82rem; color: var(--mj-text-primary); }
     .explain-reasons { margin: 0.35rem 0 0 1rem; padding: 0; font-size: 0.8rem; color: var(--mj-text-secondary); }
     .empty-hint { color: var(--mj-text-secondary); font-size: 0.85rem; }
+    @media (max-width: 768px) {
+      .header-actions { flex-wrap: wrap; }
+      .concierge-shell,
+      .concierge-shell.drawer-open {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.75rem;
+        gap: 0.85rem;
+      }
+      .editorial-card,
+      .filter-drawer { padding: 1rem; }
+      .intake-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+      .field input,
+      .field select,
+      .field textarea { width: 100%; max-width: 100%; min-width: 0; }
+      .conflict-header { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .conflict-add-row { grid-template-columns: minmax(0, 1fr); }
+      .conflict-add-row input,
+      .conflict-add-row select { width: 100%; min-width: 0; }
+      .conflict-item { flex-wrap: wrap; gap: 0.4rem; }
+      .candidate-top { flex-wrap: wrap; gap: 0.35rem; }
+      .seeker-feedback-panel .field-row { display: flex; flex-direction: column; gap: 0.65rem; }
+      .seeker-feedback-panel .field-label { display: flex; flex-direction: column; gap: 0.25rem; }
+      .seeker-feedback-panel select,
+      .seeker-feedback-panel input { width: 100%; max-width: 100%; min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .parse-row { flex-direction: column; }
+      .parse-btn { align-self: flex-start; }
+      .intake-footer { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+    }
   `],
 })
 export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implements OnInit {
@@ -545,23 +578,13 @@ export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implem
   }
 
   public async LoadReferenceData(): Promise<void> {
-    const rv = new RunView();
     const md = new Metadata();
-    const results = await rv.RunViews(
-      [
-        { EntityName: 'MJ_BizApps_Referrals: Practice Areas', ExtraFilter: 'IsActive = 1', OrderBy: 'DisplayRank ASC', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Jurisdictions', ExtraFilter: 'IsActive = 1', OrderBy: 'Name ASC', ResultType: 'entity_object' },
-        { EntityName: 'MJ_BizApps_Referrals: Referral Tiers', ExtraFilter: 'IsActive = 1', OrderBy: 'SLAResponseHours DESC', ResultType: 'entity_object' },
-      ],
-      md.CurrentUser,
-    );
-    if (results[0]?.Success) this.PracticeAreas = results[0].Results as PracticeAreaEntity[];
-    if (results[1]?.Success) this.Jurisdictions = results[1].Results as JurisdictionEntity[];
-    if (results[2]?.Success) {
-      this.ReferralTiers = results[2].Results as ReferralTierEntity[];
-      if (!this.SelectedTierID && this.ReferralTiers.length > 0) {
-        this.SelectedTierID = this.ReferralTiers[0].ID;
-      }
+    await ReferralsEngineBase.Instance.Config(false, md.CurrentUser);
+    this.PracticeAreas = [...ReferralsEngineBase.Instance.ActivePracticeAreas];
+    this.Jurisdictions = [...ReferralsEngineBase.Instance.ActiveJurisdictions];
+    this.ReferralTiers = [...ReferralsEngineBase.Instance.ActiveReferralTiers];
+    if (!this.SelectedTierID && this.ReferralTiers.length > 0) {
+      this.SelectedTierID = this.ReferralTiers[0].ID;
     }
     await this.LoadSeekerFeedbackAssignments();
   }
@@ -573,13 +596,16 @@ export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implem
     if (!seekerEmail) {
       return;
     }
-    const rv = new RunView();
     const md = new Metadata();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const seekerRequests = await rv.RunView<ReferralRequestEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Referral Requests',
         ExtraFilter: `SeekerEmail = '${seekerEmail.replace(/'/g, "''")}'`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );
@@ -592,7 +618,7 @@ export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implem
         EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
         ExtraFilter: `Status = 'Accepted' AND ReferralRequestID IN (${requestIds.join(', ')})`,
         OrderBy: '__mj_UpdatedAt DESC',
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );
@@ -611,7 +637,7 @@ export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implem
       {
         EntityName: 'MJ_BizApps_Referrals: Professional Profiles',
         ExtraFilter: `ID IN (${professionalIds.join(', ')})`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );
@@ -683,13 +709,16 @@ export class ReferralsSeekerIntakeComponent extends BaseResourceComponent implem
     if (this.Candidates.length === 0) {
       return;
     }
-    const rv = new RunView();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const profileIds = [...new Set(this.Candidates.map((c) => `'${c.ProfessionalProfileID}'`))];
     const result = await rv.RunView<ProfessionalProfileEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Professional Profiles',
         ExtraFilter: `ID IN (${profileIds.join(', ')})`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );

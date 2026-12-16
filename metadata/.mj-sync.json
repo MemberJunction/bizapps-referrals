@@ -4,6 +4,10 @@
     "autoCreateMissingRecords": true
   },
   "directoryOrder": [
+    "entities",
+    "entity-access-policies",
+    "row-level-security-filters",
+    "entity-permissions",
     "practice-areas",
     "jurisdictions",
     "referral-tiers",
@@ -11,7 +15,8 @@
     "actions",
     "prompts",
     "agents",
-    "applications"
+    "applications",
+    "chief-of-staff-skills"
   ],
   "emitSyncNotes": false,
   "sqlLogging": {

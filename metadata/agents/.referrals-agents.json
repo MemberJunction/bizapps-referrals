@@ -12,7 +12,7 @@
         {
           "fields": {
             "AgentID": "@parent:ID",
-            "PromptID": "@lookup:MJ: AI Prompts.Name=Referrals Triage & Concierge System Prompt",
+            "PromptID": "@lookup:MJ: AI Prompts.ID=A4000001-0000-0000-0000-000000000001",
             "ExecutionOrder": 0,
             "Status": "Active"
           },

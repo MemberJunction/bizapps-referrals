@@ -79,11 +79,20 @@ const HERO_PANEL_STYLES = `
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    min-width: 0;
   }
   .metric-label { font-size: 0.72rem; color: var(--mj-text-secondary); }
   .metric-val { font-size: 0.92rem; font-weight: 700; color: var(--mj-text-primary); }
   .metric-tile--wide { grid-column: span 3; }
   .metric-val--comment { font-weight: 400; font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .mj-referrals-hero { padding: 0.85rem; }
+    .hero-header > div { min-width: 0; overflow-wrap: anywhere; }
+    .hero-actions { flex-wrap: wrap; }
+    .hero-metrics { grid-template-columns: minmax(0, 1fr); }
+    .metric-tile { overflow-wrap: anywhere; }
+    .metric-tile--wide { grid-column: span 1; }
+  }
 `;
 
 @RegisterClassEx(BaseFormPanel, {
@@ -176,13 +185,16 @@ export class ReferralRequestHeroPanel extends BaseFormPanel implements OnInit {
     } catch {
       return;
     }
-    const rv = new RunView();
     const md = new Metadata();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const res = await rv.RunView<ReferralAssignmentEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
         ExtraFilter: `ReferralRequestID = '${rec.ID}'`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );
@@ -884,19 +896,22 @@ export class PersonReferralsOverviewPanel extends BaseFormPanel implements OnIni
     } catch {
       return;
     }
-    const rv = new RunView();
     const md = new Metadata();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const [proRes, reqRes] = await rv.RunViews(
       [
         {
           EntityName: 'MJ_BizApps_Referrals: Professional Profiles',
           ExtraFilter: `PersonID = '${recId}'`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
         {
           EntityName: 'MJ_BizApps_Referrals: Referral Requests',
           ExtraFilter: `SeekerPersonID = '${recId}'`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
       ],
       md.CurrentUser,
@@ -975,13 +990,16 @@ export class OrganizationReferralsOverviewPanel extends BaseFormPanel implements
     } catch {
       return;
     }
-    const rv = new RunView();
     const md = new Metadata();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const proRes = await rv.RunView<ProfessionalProfileEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Professional Profiles',
         ExtraFilter: `OrganizationID = '${recId}'`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );
@@ -1060,13 +1078,16 @@ export class UserReferralsOverviewPanel extends BaseFormPanel implements OnInit 
     } catch {
       return;
     }
-    const rv = new RunView();
     const md = new Metadata();
+    const rv =
+      Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+        ? RunView.FromMetadataProvider(Metadata.Provider)
+        : new RunView();
     const res = await rv.RunView<ProfessionalProfileEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Professional Profiles',
         ExtraFilter: `UserID = '${recId}'`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       md.CurrentUser,
     );

@@ -1,7 +1,7 @@
 {
   "name": "bizapps-referrals",
   "private": true,
-  "version": "1.0.0",
+  "version": "6.3.0-edge.1",
   "license": "BUSL-1.1",
   "description": "BizApps Referrals - Professional Referral & Verified Directory Open App for MemberJunction",
   "workspaces": [
@@ -17,8 +17,12 @@
     "mj:migrate": "mj migrate --schema __mj_BizAppsReferrals --dir ./migrations",
     "mj:migrate:convert": "mj migrate convert --source-dir ./migrations --output-dir ./migrations-pg --schema __mj_BizAppsReferrals",
     "mj:codegen": "mj codegen",
+    "seed:showcase": "node scripts/seed-more-cheese-referrals.mjs",
+    "test:integration:live": "node test-harnesses/integration-live.mjs",
+    "screenshots:refresh": "node scripts/capture-readme-screenshots.mjs",
     "change": "changeset",
-    "version": "changeset version"
+    "version": "changeset version",
+    "version:prepare": "changeset version && node ci/sync-mj-app-version.mjs && pnpm install --lockfile-only"
   },
   "repository": {
     "type": "git",
@@ -27,7 +31,7 @@
   "packageManager": "pnpm@10.33.0",
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
-    "@memberjunction/cli": "^6.2.1",
+    "@memberjunction/cli": "6.3.0-edge.4",
     "tsc-alias": "^1.8.16",
     "turbo": "^2.9.3",
     "typescript": "^5.9.3",
@@ -40,9 +44,9 @@
   },
   "pnpm": {
     "overrides": {
-      "@memberjunction/core": "6.2.1",
-      "@memberjunction/core-entities": "6.2.1",
-      "@memberjunction/global": "6.2.1"
+      "@memberjunction/core": "6.3.0-edge.4",
+      "@memberjunction/core-entities": "6.3.0-edge.4",
+      "@memberjunction/global": "6.3.0-edge.4"
     }
   }
 }

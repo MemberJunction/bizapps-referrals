@@ -779,3 +779,4450 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spDeleteReciprocitySnapshot" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+
+
+-- ===================== Data (INSERT/UPDATE/DELETE) =====================
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."Entity" WHERE "ID" = 'A3000001-1111-4111-8111-000000000001'
+    ) THEN
+        INSERT INTO ${mjSchema}."Entity" (
+        "ID",
+        "Name",
+        "DisplayName",
+        "Description",
+        "NameSuffix",
+        "BaseTable",
+        "BaseView",
+        "SchemaName",
+        "IncludeInAPI",
+        "AllowUserSearchAPI",
+        "AllowCaching",
+        "TrackRecordChanges",
+        "AuditRecordAccess",
+        "AuditViewRuns",
+        "AllowAllRowsAPI",
+        "AllowCreateAPI",
+        "AllowUpdateAPI",
+        "AllowDeleteAPI",
+        "UserViewMaxRows"
+        , "__mj_CreatedAt"
+        , "__mj_UpdatedAt"
+        )
+        VALUES (
+        'A3000001-1111-4111-8111-000000000001',
+        'MJ_BizApps_Referrals: Referral Escalations',
+        'Referral Escalations',
+        'SLA warning/breach escalation events raised against a ReferralRequest or ReferralAssignment.',
+        NULL,
+        'ReferralEscalation',
+        'vwReferralEscalations',
+        '__mj_BizAppsReferrals',
+        TRUE,
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        TRUE,
+        1000
+        , NOW()
+        , NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '7e645a03-4b8c-4d0a-baf5-2769ca44994a' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'ID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '7e645a03-4b8c-4d0a-baf5-2769ca44994a',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'ID',
+        'ID',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        'gen_random_uuid()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '57789683-9b4d-4b00-a441-56e683d1b2bf' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'ReferralRequestID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '57789683-9b4d-4b00-a441-56e683d1b2bf',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'ReferralRequestID',
+        'Referral Request',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '8c1a4d34-fc57-488f-b5c6-c40d58ab4fc7' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'ReferralAssignmentID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '8c1a4d34-fc57-488f-b5c6-c40d58ab4fc7',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'ReferralAssignmentID',
+        'Referral Assignment',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '4525650a-1f92-4db9-9c3a-f3b040133e83' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'EscalationLevel')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '4525650a-1f92-4db9-9c3a-f3b040133e83',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'EscalationLevel',
+        'Escalation Level',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '1',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '5145c38f-47b5-4b27-83a4-b36d86fa4ba9' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'TriggerType')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '5145c38f-47b5-4b27-83a4-b36d86fa4ba9',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'TriggerType',
+        'Trigger Type',
+        NULL,
+        'nvarchar',
+        60,
+        0,
+        0,
+        FALSE,
+        'SLAWarning',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '5229ae3f-76b1-428d-a8c9-3a87c0c1337e' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'Status')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '5229ae3f-76b1-428d-a8c9-3a87c0c1337e',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'Status',
+        'Status',
+        NULL,
+        'nvarchar',
+        40,
+        0,
+        0,
+        FALSE,
+        'Open',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'a75011fd-a5d5-4217-b3f8-ce38ad87c1a2' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'RecommendedAction')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'a75011fd-a5d5-4217-b3f8-ce38ad87c1a2',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'RecommendedAction',
+        'Recommended Action',
+        NULL,
+        'nvarchar',
+        60,
+        0,
+        0,
+        FALSE,
+        'Notify',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '2e8c1bd7-1c86-4c5a-bcb9-ed4522a463e5' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'Notes')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '2e8c1bd7-1c86-4c5a-bcb9-ed4522a463e5',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'Notes',
+        'Notes',
+        NULL,
+        'nvarchar',
+        -1,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '9aec714d-42d2-4dd7-baaf-382f53664082' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'TriggeredAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '9aec714d-42d2-4dd7-baaf-382f53664082',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'TriggeredAt',
+        'Triggered At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '9c331af6-fe45-439b-92d8-afdc17667077' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'AcknowledgedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '9c331af6-fe45-439b-92d8-afdc17667077',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'AcknowledgedAt',
+        'Acknowledged At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '493b772c-e2c8-40c1-af6a-eff30016a5dc' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = 'ResolvedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '493b772c-e2c8-40c1-af6a-eff30016a5dc',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        'ResolvedAt',
+        'Resolved At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '845fca47-f067-4a91-8215-6acd98866725' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = '__mj_CreatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '845fca47-f067-4a91-8215-6acd98866725',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        '__mj_CreatedAt',
+        'Created At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'd06a1cf0-d8c7-4a36-a4d3-eb8661feb5bc' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000001' AND "Name" = '__mj_UpdatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'd06a1cf0-d8c7-4a36-a4d3-eb8661feb5bc',
+        'A3000001-1111-4111-8111-000000000001', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Escalations"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000001'),
+        '__mj_UpdatedAt',
+        'Updated At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000001' AS UUID), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, FALSE, FALSE, FALSE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000001' AS UUID) AND "RoleID" = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Escalations for role Developer */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000001' AS UUID), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000001' AS UUID) AND "RoleID" = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Escalations for role Integration */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000001' AS UUID), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000001' AS UUID) AND "RoleID" = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to create new entity MJ_BizApps_Referrals: Referral Outcomes */
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."Entity" WHERE "ID" = 'A3000001-1111-4111-8111-000000000002'
+    ) THEN
+        INSERT INTO ${mjSchema}."Entity" (
+        "ID",
+        "Name",
+        "DisplayName",
+        "Description",
+        "NameSuffix",
+        "BaseTable",
+        "BaseView",
+        "SchemaName",
+        "IncludeInAPI",
+        "AllowUserSearchAPI",
+        "AllowCaching",
+        "TrackRecordChanges",
+        "AuditRecordAccess",
+        "AuditViewRuns",
+        "AllowAllRowsAPI",
+        "AllowCreateAPI",
+        "AllowUpdateAPI",
+        "AllowDeleteAPI",
+        "UserViewMaxRows"
+        , "__mj_CreatedAt"
+        , "__mj_UpdatedAt"
+        )
+        VALUES (
+        'A3000001-1111-4111-8111-000000000002',
+        'MJ_BizApps_Referrals: Referral Outcomes',
+        'Referral Outcomes',
+        'Terminal outcome recorded when a ReferralAssignment is marked complete.',
+        NULL,
+        'ReferralOutcome',
+        'vwReferralOutcomes',
+        '__mj_BizAppsReferrals',
+        TRUE,
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        TRUE,
+        1000
+        , NOW()
+        , NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '8bb6d491-4b20-42df-8009-3a040862c6b2' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'ID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '8bb6d491-4b20-42df-8009-3a040862c6b2',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'ID',
+        'ID',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        'gen_random_uuid()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '4b16e59f-0b28-44d4-a2df-217ba1194016' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'ReferralRequestID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '4b16e59f-0b28-44d4-a2df-217ba1194016',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'ReferralRequestID',
+        'Referral Request',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '7cc388d0-ed80-461a-b42a-1049ba30c956' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'ReferralAssignmentID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '7cc388d0-ed80-461a-b42a-1049ba30c956',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'ReferralAssignmentID',
+        'Referral Assignment',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '967dcc95-2c9d-439f-99ca-06b83db25f5e' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'ProfessionalProfileID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '967dcc95-2c9d-439f-99ca-06b83db25f5e',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'ProfessionalProfileID',
+        'Professional Profile',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '852291c8-f813-4672-9b2b-66c38cdf45f4' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'OutcomeStatus')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '852291c8-f813-4672-9b2b-66c38cdf45f4',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'OutcomeStatus',
+        'Outcome Status',
+        NULL,
+        'nvarchar',
+        60,
+        0,
+        0,
+        FALSE,
+        'Completed',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '4d7adaf6-bf77-4409-a9be-1d2a05065de6' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'ResponseHours')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '4d7adaf6-bf77-4409-a9be-1d2a05065de6',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'ResponseHours',
+        'Response Hours',
+        NULL,
+        'decimal',
+        9,
+        6,
+        2,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '48dcf16e-f6d8-4f9c-bd9d-5809d84a319a' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'CompletionNotes')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '48dcf16e-f6d8-4f9c-bd9d-5809d84a319a',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'CompletionNotes',
+        'Completion Notes',
+        NULL,
+        'nvarchar',
+        -1,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '55265823-f83c-4c2e-97ce-3b84a5f18806' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = 'CompletedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '55265823-f83c-4c2e-97ce-3b84a5f18806',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        'CompletedAt',
+        'Completed At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '1bee1d1a-6a9e-4075-869c-aca2e38693d2' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = '__mj_CreatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '1bee1d1a-6a9e-4075-869c-aca2e38693d2',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        '__mj_CreatedAt',
+        'Created At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'e26c28cf-7739-419e-869a-0bce7d1e25f8' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000002' AND "Name" = '__mj_UpdatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'e26c28cf-7739-419e-869a-0bce7d1e25f8',
+        'A3000001-1111-4111-8111-000000000002', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Outcomes"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000002'),
+        '__mj_UpdatedAt',
+        'Updated At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000002' AS UUID), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, FALSE, FALSE, FALSE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000002' AS UUID) AND "RoleID" = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Outcomes for role Developer */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000002' AS UUID), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000002' AS UUID) AND "RoleID" = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Referral Outcomes for role Integration */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000002' AS UUID), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000002' AS UUID) AND "RoleID" = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to create new entity MJ_BizApps_Referrals: Professional Availability Windows */
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."Entity" WHERE "ID" = 'A3000001-1111-4111-8111-000000000003'
+    ) THEN
+        INSERT INTO ${mjSchema}."Entity" (
+        "ID",
+        "Name",
+        "DisplayName",
+        "Description",
+        "NameSuffix",
+        "BaseTable",
+        "BaseView",
+        "SchemaName",
+        "IncludeInAPI",
+        "AllowUserSearchAPI",
+        "AllowCaching",
+        "TrackRecordChanges",
+        "AuditRecordAccess",
+        "AuditViewRuns",
+        "AllowAllRowsAPI",
+        "AllowCreateAPI",
+        "AllowUpdateAPI",
+        "AllowDeleteAPI",
+        "UserViewMaxRows"
+        , "__mj_CreatedAt"
+        , "__mj_UpdatedAt"
+        )
+        VALUES (
+        'A3000001-1111-4111-8111-000000000003',
+        'MJ_BizApps_Referrals: Professional Availability Windows',
+        'Professional Availability Windows',
+        'Recurring, date-range, or blackout availability windows for a ProfessionalProfile.',
+        NULL,
+        'ProfessionalAvailabilityWindow',
+        'vwProfessionalAvailabilityWindows',
+        '__mj_BizAppsReferrals',
+        TRUE,
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        TRUE,
+        1000
+        , NOW()
+        , NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '20bcf218-0e54-4a4c-9e0e-3ed36f0249ad' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'ID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '20bcf218-0e54-4a4c-9e0e-3ed36f0249ad',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'ID',
+        'ID',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        'gen_random_uuid()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'a1727e2a-2c91-47f4-9cac-52d1165edb8c' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'ProfessionalProfileID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'a1727e2a-2c91-47f4-9cac-52d1165edb8c',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'ProfessionalProfileID',
+        'Professional Profile',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'bae2cebd-839d-4c88-b16e-c94a9b2eb995' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'WindowType')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'bae2cebd-839d-4c88-b16e-c94a9b2eb995',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'WindowType',
+        'Window Type',
+        NULL,
+        'nvarchar',
+        40,
+        0,
+        0,
+        FALSE,
+        'Recurring',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'bcb509fc-461a-4fd5-a0fa-f014e92e84f4' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'DayOfWeek')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'bcb509fc-461a-4fd5-a0fa-f014e92e84f4',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'DayOfWeek',
+        'Day Of Week',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '71f3122b-4a4a-4319-b206-3551cc32b8f8' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'StartTimeMinutes')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '71f3122b-4a4a-4319-b206-3551cc32b8f8',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'StartTimeMinutes',
+        'Start Time Minutes',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'db5bc5e6-e8af-4183-b44f-751900490c22' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'EndTimeMinutes')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'db5bc5e6-e8af-4183-b44f-751900490c22',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'EndTimeMinutes',
+        'End Time Minutes',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'b06e7236-6f53-4cfe-956c-2ffc3e8191c0' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'StartDate')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'b06e7236-6f53-4cfe-956c-2ffc3e8191c0',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'StartDate',
+        'Start Date',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'd29b95d9-e0cd-44ce-b59f-789a6bf0d22b' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'EndDate')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'd29b95d9-e0cd-44ce-b59f-789a6bf0d22b',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'EndDate',
+        'End Date',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'c8ebb260-5b10-4a7c-ae0b-cd53dc706cc9' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'IsAvailable')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'c8ebb260-5b10-4a7c-ae0b-cd53dc706cc9',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'IsAvailable',
+        'Is Available',
+        NULL,
+        'BOOLEAN',
+        1,
+        0,
+        0,
+        FALSE,
+        '1',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '5f5477a5-4869-4d69-a4f3-db0166401b01' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'TimeZone')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '5f5477a5-4869-4d69-a4f3-db0166401b01',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'TimeZone',
+        'Time Zone',
+        NULL,
+        'nvarchar',
+        100,
+        0,
+        0,
+        FALSE,
+        'UTC',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '40ae074a-b4fa-46cd-8df6-07a48293fe8f' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = 'Notes')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '40ae074a-b4fa-46cd-8df6-07a48293fe8f',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        'Notes',
+        'Notes',
+        NULL,
+        'nvarchar',
+        510,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '2407bc3e-6b7c-40eb-abb7-0c79a1e99bf2' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = '__mj_CreatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '2407bc3e-6b7c-40eb-abb7-0c79a1e99bf2',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        '__mj_CreatedAt',
+        'Created At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '1c1eee09-2faf-4da9-9dd4-1702b7a5c8bc' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000003' AND "Name" = '__mj_UpdatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '1c1eee09-2faf-4da9-9dd4-1702b7a5c8bc',
+        'A3000001-1111-4111-8111-000000000003', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Availability" "Windows"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000003'),
+        '__mj_UpdatedAt',
+        'Updated At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000003' AS UUID), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, FALSE, FALSE, FALSE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000003' AS UUID) AND "RoleID" = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Availability Windows for role Developer */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000003' AS UUID), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000003' AS UUID) AND "RoleID" = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Professional Availability Windows for role Integration */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000003' AS UUID), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000003' AS UUID) AND "RoleID" = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to create new entity MJ_BizApps_Referrals: Reciprocity Snapshots */
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."Entity" WHERE "ID" = 'A3000001-1111-4111-8111-000000000004'
+    ) THEN
+        INSERT INTO ${mjSchema}."Entity" (
+        "ID",
+        "Name",
+        "DisplayName",
+        "Description",
+        "NameSuffix",
+        "BaseTable",
+        "BaseView",
+        "SchemaName",
+        "IncludeInAPI",
+        "AllowUserSearchAPI",
+        "AllowCaching",
+        "TrackRecordChanges",
+        "AuditRecordAccess",
+        "AuditViewRuns",
+        "AllowAllRowsAPI",
+        "AllowCreateAPI",
+        "AllowUpdateAPI",
+        "AllowDeleteAPI",
+        "UserViewMaxRows"
+        , "__mj_CreatedAt"
+        , "__mj_UpdatedAt"
+        )
+        VALUES (
+        'A3000001-1111-4111-8111-000000000004',
+        'MJ_BizApps_Referrals: Reciprocity Snapshots',
+        'Reciprocity Snapshots',
+        'Periodic snapshot of a ProfessionalProfile referral give/receive balance used to compute ReciprocityIndex.',
+        NULL,
+        'ReciprocitySnapshot',
+        'vwReciprocitySnapshots',
+        '__mj_BizAppsReferrals',
+        TRUE,
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        TRUE,
+        1000
+        , NOW()
+        , NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'e4dfa1e1-6909-41c1-88b6-a54f3667a5aa' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'ID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'e4dfa1e1-6909-41c1-88b6-a54f3667a5aa',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'ID',
+        'ID',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        'gen_random_uuid()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        TRUE,
+        TRUE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '372de663-cb5d-445a-b5c6-4162d9bf51f2' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'ProfessionalProfileID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '372de663-cb5d-445a-b5c6-4162d9bf51f2',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'ProfessionalProfileID',
+        'Professional Profile',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'e1bec03a-3262-4187-970b-619c2b442786' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'SnapshotDate')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'e1bec03a-3262-4187-970b-619c2b442786',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'SnapshotDate',
+        'Snapshot Date',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'b14487be-27c3-4aac-8b2b-8b4f869687aa' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'PeriodStartDate')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'b14487be-27c3-4aac-8b2b-8b4f869687aa',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'PeriodStartDate',
+        'Period Start Date',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '2ff9f9e2-93ec-4c6e-9075-196090283872' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'PeriodEndDate')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '2ff9f9e2-93ec-4c6e-9075-196090283872',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'PeriodEndDate',
+        'Period End Date',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '6d797779-919d-48a7-9f7f-944945df4c0c' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'ReferralsGivenCount')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '6d797779-919d-48a7-9f7f-944945df4c0c',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'ReferralsGivenCount',
+        'Referrals Given Count',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '0',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '277b7fa9-599e-499e-844e-3836593c8765' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'ReferralsReceivedCount')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '277b7fa9-599e-499e-844e-3836593c8765',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'ReferralsReceivedCount',
+        'Referrals Received Count',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '0',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'fcc171c3-0090-46d9-9cf0-cc9687ca87d7' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = 'ReciprocityIndex')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'fcc171c3-0090-46d9-9cf0-cc9687ca87d7',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        'ReciprocityIndex',
+        'Reciprocity Index',
+        NULL,
+        'decimal',
+        9,
+        5,
+        2,
+        FALSE,
+        '0.00',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '2d74dff1-3ea8-4c61-a42d-dc5597394f91' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = '__mj_CreatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '2d74dff1-3ea8-4c61-a42d-dc5597394f91',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        '__mj_CreatedAt',
+        'Created At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '6310f3e7-115c-4e66-a130-9c2f6a08044a' OR ("EntityID" = 'A3000001-1111-4111-8111-000000000004' AND "Name" = '__mj_UpdatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '6310f3e7-115c-4e66-a130-9c2f6a08044a',
+        'A3000001-1111-4111-8111-000000000004', -- "Entity": "MJ_BizApps_Referrals": "Reciprocity" "Snapshots"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'A3000001-1111-4111-8111-000000000004'),
+        '__mj_UpdatedAt',
+        'Updated At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        FALSE,
+        'NOW()',
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000004' AS UUID), CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, FALSE, FALSE, FALSE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000004' AS UUID) AND "RoleID" = CAST('E0AFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Reciprocity Snapshots for role Developer */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000004' AS UUID), CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000004' AS UUID) AND "RoleID" = CAST('DEAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+/* SQL generated to add new permission for entity MJ_BizApps_Referrals: Reciprocity Snapshots for role Integration */
+
+INSERT INTO ${mjSchema}."EntityPermission"
+                ("EntityID", "RoleID", "Type", "CanRead", "CanCreate", "CanUpdate", "CanDelete", "__mj_CreatedAt", "__mj_UpdatedAt")
+              SELECT CAST('A3000001-1111-4111-8111-000000000004' AS UUID), CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID), 'Allow', TRUE, TRUE, TRUE, TRUE, NOW(), NOW()
+              WHERE NOT EXISTS (
+                SELECT 1 FROM ${mjSchema}."EntityPermission"
+                WHERE "EntityID" = CAST('A3000001-1111-4111-8111-000000000004' AS UUID) AND "RoleID" = CAST('DFAFCCEC-6A37-EF11-86D4-000D3A4E707E' AS UUID) AND "Type" = 'Allow'
+              );
+
+
+/* Additive EntityField metadata for Wave 3 Slice 1 schema changes on existing entities */
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'cfd12a61-eb66-481a-9a3d-3914795960b9' OR ("EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND "Name" = 'EscalationWarningPercent')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'cfd12a61-eb66-481a-9a3d-3914795960b9',
+        '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Tiers"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+        'EscalationWarningPercent',
+        'Escalation Warning Percent',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '75',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'a2ee6b61-984f-494c-8e6b-5e85564a7de8' OR ("EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND "Name" = 'MaxEscalationLevel')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'a2ee6b61-984f-494c-8e6b-5e85564a7de8',
+        '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Tiers"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+        'MaxEscalationLevel',
+        'Max Escalation Level',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '3',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'bc453166-a5fa-482c-8033-94bd6aec6eee' OR ("EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND "Name" = 'UrgentSLAMultiplier')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'bc453166-a5fa-482c-8033-94bd6aec6eee',
+        '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Tiers"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+        'UrgentSLAMultiplier',
+        'Urgent SLA Multiplier',
+        NULL,
+        'decimal',
+        9,
+        4,
+        2,
+        FALSE,
+        '0.50',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '73afa172-c775-4842-9d8c-18b692d84f9d' OR ("EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6' AND "Name" = 'EscalationActionType')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '73afa172-c775-4842-9d8c-18b692d84f9d',
+        '48BAF761-CB15-47B8-BE87-C6D1B54F25F6', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Tiers"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '48BAF761-CB15-47B8-BE87-C6D1B54F25F6'),
+        'EscalationActionType',
+        'Escalation Action Type',
+        NULL,
+        'nvarchar',
+        60,
+        0,
+        0,
+        FALSE,
+        'Notify',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'b2e89257-885d-430d-8b33-6384a5bb8c62' OR ("EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND "Name" = 'SourceChannel')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'b2e89257-885d-430d-8b33-6384a5bb8c62',
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Requests"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+        'SourceChannel',
+        'Source Channel',
+        NULL,
+        'nvarchar',
+        60,
+        0,
+        0,
+        FALSE,
+        'Web',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'f1185550-333f-4ce0-bea3-315543dd5fa7' OR ("EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND "Name" = 'ReferringProfessionalID')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'f1185550-333f-4ce0-bea3-315543dd5fa7',
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Requests"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+        'ReferringProfessionalID',
+        'Referring Professional',
+        NULL,
+        'UUID',
+        16,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1',
+        'ID',
+        FALSE,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'c769835d-8add-48c1-8665-7ab683d20b9f' OR ("EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND "Name" = 'EscalationLevel')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'c769835d-8add-48c1-8665-7ab683d20b9f',
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Requests"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+        'EscalationLevel',
+        'Escalation Level',
+        NULL,
+        'int',
+        4,
+        0,
+        0,
+        FALSE,
+        '0',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'd21d49da-9fc6-461f-ae35-45c8b5081c9d' OR ("EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65' AND "Name" = 'LastEscalatedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'd21d49da-9fc6-461f-ae35-45c8b5081c9d',
+        'C1CEBBE7-15E6-4134-B303-96F38D585F65', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Requests"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = 'C1CEBBE7-15E6-4134-B303-96F38D585F65'),
+        'LastEscalatedAt',
+        'Last Escalated At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'ce3eada0-34e2-4f91-a0da-caf96870e99a' OR ("EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND "Name" = 'SLAWarningSentAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'ce3eada0-34e2-4f91-a0da-caf96870e99a',
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Assignments"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+        'SLAWarningSentAt',
+        'SLA Warning Sent At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'f6a3629f-1df8-4331-982c-171cac96e659' OR ("EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND "Name" = 'ResponseHours')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'f6a3629f-1df8-4331-982c-171cac96e659',
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Assignments"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+        'ResponseHours',
+        'Response Hours',
+        NULL,
+        'decimal',
+        9,
+        6,
+        2,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '16daf1a3-db73-4be1-a154-2e9366b1f68d' OR ("EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND "Name" = 'CompletedAt')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '16daf1a3-db73-4be1-a154-2e9366b1f68d',
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Assignments"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+        'CompletedAt',
+        'Completed At',
+        NULL,
+        'TIMESTAMPTZ',
+        10,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = '7a04b0e3-4432-420f-ae27-580c395fa556' OR ("EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182' AND "Name" = 'AIRationaleJSON')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        '7a04b0e3-4432-420f-ae27-580c395fa556',
+        '7EB379C8-6C97-4640-B0AA-94F0874F4182', -- "Entity": "MJ_BizApps_Referrals": "Referral" "Assignments"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7EB379C8-6C97-4640-B0AA-94F0874F4182'),
+        'AIRationaleJSON',
+        'AI Rationale JSON',
+        NULL,
+        'nvarchar',
+        -1,
+        0,
+        0,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'ec367c58-6b32-4909-a0d9-44481d731fe2' OR ("EntityID" = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND "Name" = 'ReadinessScore')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'ec367c58-6b32-4909-a0d9-44481d731fe2',
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Profiles"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+        'ReadinessScore',
+        'Readiness Score',
+        NULL,
+        'decimal',
+        9,
+        5,
+        2,
+        FALSE,
+        '100.00',
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM ${mjSchema}."EntityField" WHERE "ID" = 'bb80a15c-60ee-4a3b-968a-edb7e0686cbf' OR ("EntityID" = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1' AND "Name" = 'ReciprocityIndex')
+    ) THEN
+        INSERT INTO ${mjSchema}."EntityField"
+        (
+        "ID",
+        "EntityID",
+        "Sequence",
+        "Name",
+        "DisplayName",
+        "Description",
+        "Type",
+        "Length",
+        "Precision",
+        "Scale",
+        "AllowsNull",
+        "DefaultValue",
+        "AutoIncrement",
+        "AllowUpdateAPI",
+        "IsVirtual",
+        "IsComputed",
+        "RelatedEntityID",
+        "RelatedEntityFieldName",
+        "IsNameField",
+        "IncludeInUserSearchAPI",
+        "IncludeRelatedEntityNameFieldInBaseView",
+        "DefaultInView",
+        "IsPrimaryKey",
+        "IsUnique",
+        "RelatedEntityDisplayType",
+        "__mj_CreatedAt",
+        "__mj_UpdatedAt"
+        )
+        VALUES
+        (
+        'bb80a15c-60ee-4a3b-968a-edb7e0686cbf',
+        '7492A921-FFCF-4A3E-B59A-56C88D16DDE1', -- "Entity": "MJ_BizApps_Referrals": "Professional" "Profiles"
+        (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM ${mjSchema}."EntityField" WHERE "EntityID" = '7492A921-FFCF-4A3E-B59A-56C88D16DDE1'),
+        'ReciprocityIndex',
+        'Reciprocity Index',
+        NULL,
+        'decimal',
+        9,
+        5,
+        2,
+        TRUE,
+        NULL,
+        FALSE,
+        TRUE,
+        FALSE,
+        FALSE,
+        NULL,
+        NULL,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        FALSE,
+        'Search',
+        NOW(),
+        NOW()
+        );
+    END IF;
+END $$;
+
+
+-- ===================== Grants =====================
+
+DO $$ BEGIN GRANT SELECT ON __mj_BizAppsReferrals."vwReferralEscalations" TO "cdp_UI", "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spCreateReferralEscalation" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spUpdateReferralEscalation" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spDeleteReferralEscalation" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT SELECT ON __mj_BizAppsReferrals."vwReferralOutcomes" TO "cdp_UI", "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spCreateReferralOutcome" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spUpdateReferralOutcome" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spDeleteReferralOutcome" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT SELECT ON __mj_BizAppsReferrals."vwProfessionalAvailabilityWindows" TO "cdp_UI", "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spCreateProfessionalAvailabilityWindow" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spUpdateProfessionalAvailabilityWindow" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spDeleteProfessionalAvailabilityWindow" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT SELECT ON __mj_BizAppsReferrals."vwReciprocitySnapshots" TO "cdp_UI", "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spCreateReciprocitySnapshot" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spUpdateReciprocitySnapshot" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+DO $$ BEGIN GRANT EXECUTE ON FUNCTION __mj_BizAppsReferrals."spDeleteReciprocitySnapshot" TO "cdp_Developer", "cdp_Integration"; EXCEPTION WHEN others THEN NULL; END $$;
+-- ===================== Other =====================
+
+-- =============================================================================
+-- GENERATED BY MemberJunction CodeGen -- DO NOT EDIT BY HAND
+-- =============================================================================
+
+/* SQL generated to create new entity MJ_BizApps_Referrals: Referral Escalations */
