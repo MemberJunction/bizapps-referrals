@@ -1,5 +1,11 @@
 # @mj-biz-apps/referrals-core
 
+## 7.1.0
+
+### Patch Changes
+
+- @mj-biz-apps/referrals-entities@7.1.0
+
 ## 7.0.0
 
 ### Major Changes
