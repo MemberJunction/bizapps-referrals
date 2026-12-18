@@ -38,10 +38,10 @@ importers:
   packages/Actions:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/actions':
@@ -75,10 +75,10 @@ importers:
   packages/Angular:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       rxjs:
         specifier: ^7.8.2
@@ -126,12 +126,18 @@ importers:
       '@memberjunction/graphql-dataprovider':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(ws@8.23.0)
+      '@memberjunction/interactive-component-types':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4
       '@memberjunction/ng-base-forms':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(3d744ede86a8dc52773f4e10ea64823a)
       '@memberjunction/ng-base-types':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-dashboard-viewer':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(42aac5f73543656bb4711a97f8249eac)
       '@memberjunction/ng-entity-viewer':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(ccbd76bb2ad1de69a73a7651ba7fade0)
@@ -147,6 +153,9 @@ importers:
       '@memberjunction/ng-ui-components':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      '@memberjunction/ui-primitives-core':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       esbuild:
         specifier: ^0.25.0
         version: 0.25.12
@@ -166,7 +175,7 @@ importers:
   packages/Core:
     dependencies:
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/core':
@@ -210,10 +219,10 @@ importers:
   packages/EntitiesServer:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/core':
@@ -235,19 +244,19 @@ importers:
   packages/IntegrationTests:
     dependencies:
       '@mj-biz-apps/referrals-actions':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Actions
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       '@mj-biz-apps/referrals-entities-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../EntitiesServer
       '@mj-biz-apps/referrals-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Server
     devDependencies:
       '@memberjunction/actions':
@@ -284,16 +293,16 @@ importers:
   packages/Server:
     dependencies:
       '@mj-biz-apps/referrals-actions':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Actions
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       '@mj-biz-apps/referrals-entities-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../EntitiesServer
       class-validator:
         specifier: ^0.14.3
@@ -2630,6 +2639,18 @@ packages:
     resolution: {integrity: sha512-utEguuZJdTk5RpnxJQlprLyrNxR7Ok50c5nwlFZ8WMsv01rSMdktueBUOqpJtOkl+RG8H7CndfyiEk/NQkhcuA==}
     engines: {node: '>=18.0.0'}
 
+  '@memberjunction/ng-artifacts@6.3.0-edge.4':
+    resolution: {integrity: sha512-l66iJCdA4GAxVbgxVInATQN0r7g1wniD91rplRKC7IfXAP9+6BNzMNVsNzyMXuBNmh515t277gGyBixKXkQDBQ==}
+    peerDependencies:
+      '@angular/animations': ^21.2.22
+      '@angular/cdk': ^21.2.14
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+      '@angular/forms': ^21.2.22
+      '@angular/platform-browser': ^21.2.22
+      ag-grid-angular: ^35.0.1
+      ag-grid-community: ^35.0.1
+
   '@memberjunction/ng-base-application@6.3.0-edge.4':
     resolution: {integrity: sha512-npnNn2/wSEGGyHCu1ZUAM5BZaAboMXt4iYBkHNnz7U0CjsQe6tdf6CttRBKdaIL5wvYrUzRPYzTJgsBL4FsZLA==}
     peerDependencies:
@@ -2666,6 +2687,13 @@ packages:
       '@angular/forms': ^21.2.22
       '@angular/platform-browser': ^21.2.22
 
+  '@memberjunction/ng-composer@6.3.0-edge.4':
+    resolution: {integrity: sha512-ZGgFN6UuEbgdqHF/JC6yxQ06Ij9GEub1iNyjLJHhrftqybAIUffeq/2N5jioIA1wbRqrRdW4kyYvScdbNJjliw==}
+    peerDependencies:
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+      '@angular/forms': ^21.2.22
+
   '@memberjunction/ng-container-directives@6.3.0-edge.4':
     resolution: {integrity: sha512-l+bIkRs/BpT5p31LLiAEpMKBehEehTFQ8a8BGgQKMvvevtOBHxnesXdLXVb+Wy6lSjVuPd2FNhIZgBDpn2jVyA==}
     peerDependencies:
@@ -2678,6 +2706,16 @@ packages:
       '@angular/common': ^21.2.22
       '@angular/core': ^21.2.22
       '@angular/forms': ^21.2.22
+
+  '@memberjunction/ng-dashboard-viewer@6.3.0-edge.4':
+    resolution: {integrity: sha512-EdcmC1IKd5H2lhqHAMZ2m1VLRX1/p7/MUyAL7JecJR919sibKUOkR/mKjEFRSzQ2Ir2aB/hLBTLEaOm0MvJwmw==}
+    peerDependencies:
+      '@angular/animations': ^21.2.22
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+      '@angular/forms': ^21.2.22
+      '@angular/platform-browser': ^21.2.22
+      golden-layout: ^2.6.0
 
   '@memberjunction/ng-entity-action-ux@6.3.0-edge.4':
     resolution: {integrity: sha512-DGncCg6Tbhozcq5tIA+rrqz9js7lgI1HJjg1AhpWF+D0oKjXAC/iseYWTWuAI4u75aqUaZsn7VDnw8Fb+GU9kw==}
@@ -2756,6 +2794,12 @@ packages:
       '@angular/core': ^21.2.22
       '@angular/platform-browser': ^21.2.22
 
+  '@memberjunction/ng-media-player@6.3.0-edge.4':
+    resolution: {integrity: sha512-agpiYUFxle4Ofaumbj34ymbXUzOutJAlkbP5Ub/DR7ILAy7O9U0IUkQRWsL+GRIcUylunlrtYy1OsT2JtqpiDQ==}
+    peerDependencies:
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+
   '@memberjunction/ng-notifications@6.3.0-edge.4':
     resolution: {integrity: sha512-vm9yyJ5i7zN9LABigX2Z9EWt+SRjqaMj2mCEEsfkeHhDQ4c92QKbbtRRFKVSEHkcvOaG9J4sZ0V6Cb7J1hPyAg==}
     peerDependencies:
@@ -2767,6 +2811,16 @@ packages:
     peerDependencies:
       '@angular/common': ^21.2.22
       '@angular/core': ^21.2.22
+
+  '@memberjunction/ng-query-viewer@6.3.0-edge.4':
+    resolution: {integrity: sha512-TSKpKxRv0zR7mqXyiCQHFlADvdQtc8NZ2G3ckMJyq2UCaFrh6PXFsSaVLrxxb2ia2buk3DWzt95t6+4fjqmpuQ==}
+    peerDependencies:
+      '@angular/animations': ^21.2.22
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+      '@angular/forms': ^21.2.22
+      ag-grid-angular: ^35.0.1
+      ag-grid-community: ^35.0.1
 
   '@memberjunction/ng-react@6.3.0-edge.4':
     resolution: {integrity: sha512-EPPYvZLK+LkkBDpUkGbKaJCAE9IWPTm+HpMRwk62bcU/FVqt+ID4hpCcZLrSPEt/YcwPn4ninxF9USZaHIrMRw==}
@@ -2824,6 +2878,13 @@ packages:
     peerDependencies:
       '@angular/common': ^21.2.22
       '@angular/core': ^21.2.22
+
+  '@memberjunction/ng-trees@6.3.0-edge.4':
+    resolution: {integrity: sha512-uZ0V0L47gAhARTj8dKzffOPbK20E5qxoYhJu+xTnH9UzJTNK5bUCgkT8yiyqhRUCn5TmEFLYqpLdDBjffetvHw==}
+    peerDependencies:
+      '@angular/common': ^21.2.22
+      '@angular/core': ^21.2.22
+      '@angular/forms': ^21.2.22
 
   '@memberjunction/ng-ui-components@6.3.0-edge.4':
     resolution: {integrity: sha512-7ItnBQIS+Onza5CHZxOFrTAcrMGXY1eM/5VS8VF25o71Vno2/OjfZuhZ+xtd5Elu2OlC2S7FgtZEOgFHtR0ULg==}
@@ -3025,6 +3086,26 @@ packages:
 
   '@memberjunction/theme-engine@6.3.0-edge.4':
     resolution: {integrity: sha512-q/qosYfytcN95rWuAlcxXzUQHDjZ20fga21h00hngkNVWG5/8/K2bguQfq9ndDGFx/nEQrJGqKyD8i6XSKbZsg==}
+
+  '@memberjunction/ui-primitives-core@6.3.0-edge.4':
+    resolution: {integrity: sha512-pMewpEJillTM+dOqgVaUzXBjlnUajr9pPBdT2n0M0KM1cP0A2J78tU4K5cdJ352dxWWMMCDQJhyk8z8q17NNIQ==}
+    peerDependencies:
+      '@angular/core': 21.2.22
+      react: ^19.1.0
+      react-aria: ^3.53.1
+      react-dom: ^19.1.0
+      react-native: 0.81.5
+    peerDependenciesMeta:
+      '@angular/core':
+        optional: true
+      react:
+        optional: true
+      react-aria:
+        optional: true
+      react-dom:
+        optional: true
+      react-native:
+        optional: true
 
   '@memberjunction/version-history@6.3.0-edge.4':
     resolution: {integrity: sha512-OOb+aCeoCD473dQx7XDaD4TNXMwyg9ptOI81wwcIp1NqEIaXYN0njI5rOWs9opvfAssZikf+iZe3Pz9KeVwnYA==}
@@ -8781,6 +8862,12 @@ packages:
   wsl-utils@1.0.1:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
+
+  xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz:
+    resolution: {integrity: sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==, tarball: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz}
+    version: 0.20.3
+    engines: {node: '>=0.8'}
+    hasBin: true
 
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
@@ -17731,6 +17818,59 @@ snapshots:
 
   '@memberjunction/network-utils@6.3.0-edge.4': {}
 
+  '@memberjunction/ng-artifacts@6.3.0-edge.4(3d744ede86a8dc52773f4e10ea64823a)':
+    dependencies:
+      '@angular/animations': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@angular/cdk': 21.2.14(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/forms': 21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@angular/platform-browser': 21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/actions-base': 6.3.0-edge.4
+      '@memberjunction/ai-core-plus': 6.3.0-edge.4
+      '@memberjunction/ai-diagrams': 6.3.0-edge.4
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/core-entities': 6.3.0-edge.4
+      '@memberjunction/excel-addin': 6.3.0-edge.4
+      '@memberjunction/global': 6.3.0-edge.4
+      '@memberjunction/graphql-dataprovider': 6.3.0-edge.4(ws@8.23.0)
+      '@memberjunction/interactive-component-types': 6.3.0-edge.4
+      '@memberjunction/ng-base-forms': 6.3.0-edge.4(3d744ede86a8dc52773f4e10ea64823a)
+      '@memberjunction/ng-base-types': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-code-editor': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/forms@21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2))
+      '@memberjunction/ng-composer': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      '@memberjunction/ng-export-service': 6.3.0-edge.4(82a35ee018011c2887a9ae11fdf52846)
+      '@memberjunction/ng-markdown': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))
+      '@memberjunction/ng-media-player': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)
+      '@memberjunction/ng-notifications': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)
+      '@memberjunction/ng-pagination': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-query-viewer': 6.3.0-edge.4(ccbd76bb2ad1de69a73a7651ba7fade0)
+      '@memberjunction/ng-react': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(ws@8.23.0)
+      '@memberjunction/ng-shared-generic': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)(ws@8.23.0)
+      '@memberjunction/ng-trees': 6.3.0-edge.4(bdc3e3bd77abf5c852e63303392fb8c6)
+      '@memberjunction/ng-ui-components': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      '@memberjunction/video-studio-core': 6.3.0-edge.4
+      ag-grid-angular: 35.3.1(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      ag-grid-community: 35.3.1
+      docx: 9.16.0
+      dompurify: 3.4.18
+      html-to-image: 1.11.13
+      lib0: 0.2.120
+      mammoth: 1.13.0
+      pdfjs-dist: 4.10.38
+      rxjs: 7.8.2
+      tslib: 2.9.1
+      turndown: 7.2.5
+      xlsx: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+      y-protocols: 1.0.7(yjs@13.6.33)
+      yjs: 13.6.33
+    transitivePeerDependencies:
+      - '@angular/router'
+      - '@fastify/websocket'
+      - crossws
+      - supports-color
+      - ws
+
   '@memberjunction/ng-base-application@6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))':
     dependencies:
       '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
@@ -17828,6 +17968,21 @@ snapshots:
       '@angular/platform-browser': 21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
       tslib: 2.9.1
 
+  '@memberjunction/ng-composer@6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)':
+    dependencies:
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/forms': 21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/global': 6.3.0-edge.4
+      '@memberjunction/ng-ui-components': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      '@memberjunction/theme-engine': 6.3.0-edge.4
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@angular/cdk'
+      - rxjs
+      - supports-color
+
   '@memberjunction/ng-container-directives@6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))':
     dependencies:
       '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
@@ -17858,6 +18013,44 @@ snapshots:
       - '@angular/platform-browser'
       - '@fastify/websocket'
       - crossws
+      - supports-color
+      - ws
+
+  '@memberjunction/ng-dashboard-viewer@6.3.0-edge.4(42aac5f73543656bb4711a97f8249eac)':
+    dependencies:
+      '@angular/animations': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/forms': 21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@angular/platform-browser': 21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/core-entities': 6.3.0-edge.4
+      '@memberjunction/global': 6.3.0-edge.4
+      '@memberjunction/interactive-component-types': 6.3.0-edge.4
+      '@memberjunction/ng-artifacts': 6.3.0-edge.4(3d744ede86a8dc52773f4e10ea64823a)
+      '@memberjunction/ng-base-types': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-entity-viewer': 6.3.0-edge.4(ccbd76bb2ad1de69a73a7651ba7fade0)
+      '@memberjunction/ng-map-view': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(ws@8.23.0)
+      '@memberjunction/ng-query-viewer': 6.3.0-edge.4(ccbd76bb2ad1de69a73a7651ba7fade0)
+      '@memberjunction/ng-react': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(ws@8.23.0)
+      '@memberjunction/ng-shared-generic': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)(ws@8.23.0)
+      '@memberjunction/ng-trees': 6.3.0-edge.4(bdc3e3bd77abf5c852e63303392fb8c6)
+      '@memberjunction/ng-ui-components': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      '@memberjunction/ui-primitives-core': 6.3.0-edge.4(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      golden-layout: 2.6.0
+      rxjs: 7.8.2
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@angular/cdk'
+      - '@angular/router'
+      - '@fastify/websocket'
+      - ag-grid-angular
+      - ag-grid-community
+      - crossws
+      - react
+      - react-aria
+      - react-dom
+      - react-native
       - supports-color
       - ws
 
@@ -18073,6 +18266,20 @@ snapshots:
       prismjs: 1.30.0
       tslib: 2.9.1
 
+  '@memberjunction/ng-media-player@6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)':
+    dependencies:
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/graphql-dataprovider': 6.3.0-edge.4(ws@8.23.0)
+      '@memberjunction/ng-base-types': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@fastify/websocket'
+      - crossws
+      - supports-color
+      - ws
+
   '@memberjunction/ng-notifications@6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)':
     dependencies:
       '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
@@ -18095,6 +18302,37 @@ snapshots:
       '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
       tslib: 2.9.1
+
+  '@memberjunction/ng-query-viewer@6.3.0-edge.4(ccbd76bb2ad1de69a73a7651ba7fade0)':
+    dependencies:
+      '@angular/animations': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/forms': 21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/core-entities': 6.3.0-edge.4
+      '@memberjunction/excel-addin': 6.3.0-edge.4
+      '@memberjunction/export-engine': 6.3.0-edge.4
+      '@memberjunction/global': 6.3.0-edge.4
+      '@memberjunction/ng-base-types': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-code-editor': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/forms@21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2))
+      '@memberjunction/ng-export-service': 6.3.0-edge.4(82a35ee018011c2887a9ae11fdf52846)
+      '@memberjunction/ng-markdown': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))
+      '@memberjunction/ng-notifications': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)
+      '@memberjunction/ng-pagination': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-shared-generic': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)(ws@8.23.0)
+      '@memberjunction/ng-ui-components': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      ag-grid-angular: 35.3.1(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      ag-grid-community: 35.3.1
+      rxjs: 7.8.2
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@angular/cdk'
+      - '@angular/platform-browser'
+      - '@fastify/websocket'
+      - crossws
+      - supports-color
+      - ws
 
   '@memberjunction/ng-react@6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(ws@8.23.0)':
     dependencies:
@@ -18270,6 +18508,22 @@ snapshots:
     transitivePeerDependencies:
       - '@angular/cdk'
       - '@angular/forms'
+      - supports-color
+
+  '@memberjunction/ng-trees@6.3.0-edge.4(bdc3e3bd77abf5c852e63303392fb8c6)':
+    dependencies:
+      '@angular/common': 21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/forms': 21.1.3(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.1.3(@angular/animations@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@memberjunction/core': 6.3.0-edge.4
+      '@memberjunction/core-entities': 6.3.0-edge.4
+      '@memberjunction/global': 6.3.0-edge.4
+      '@memberjunction/ng-base-types': 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@memberjunction/ng-ui-components': 6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)
+      rxjs: 7.8.2
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@angular/cdk'
       - supports-color
 
   '@memberjunction/ng-ui-components@6.3.0-edge.4(d9cf7cd96f7a61c1549d77f570686fb4)':
@@ -21910,6 +22164,16 @@ snapshots:
       - zod
 
   '@memberjunction/theme-engine@6.3.0-edge.4': {}
+
+  '@memberjunction/ui-primitives-core@6.3.0-edge.4(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      ajv: 8.20.0
+      css-tree: 3.2.1
+      tslib: 2.9.1
+    optionalDependencies:
+      '@angular/core': 21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@memberjunction/version-history@6.3.0-edge.4':
     dependencies:
@@ -29025,6 +29289,8 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
+
+  xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz: {}
 
   xml-name-validator@5.0.0: {}
 
