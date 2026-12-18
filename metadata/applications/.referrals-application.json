@@ -214,6 +214,300 @@
             "ID": "E1000001-0000-0000-0000-000000000012"
           }
         }
+      ],
+      "MJ: Components": [
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "PendingOffers",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Pending referral offers",
+            "Description": "View pending SLA referral offers assigned to you with countdowns and match scores.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.PendingOffersWidget",
+            "Icon": "fa-solid fa-inbox",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard,tray,desktop-widget,companion",
+            "Specification": {
+              "name": "PendingOffers",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Pending referral offers",
+              "description": "View pending SLA referral offers assigned to you with countdowns and match scores.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.PendingOffersWidget",
+              "defaultColSpan": 6,
+              "supportedSurfaces": [
+                "home",
+                "dashboard",
+                "tray",
+                "desktop-widget",
+                "companion"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "64655E14-CE2E-4228-87DE-BC750323178A"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "OpsKpis",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Referral ops KPIs",
+            "Description": "Track referral volume, SLA offers, acceptance rate, cascade depth, conflicts, and open escalations.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.OpsKpiWidget",
+            "Icon": "fa-solid fa-chart-line",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard,tray,desktop-widget,companion",
+            "Specification": {
+              "name": "OpsKpis",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Referral ops KPIs",
+              "description": "Track referral volume, SLA offers, acceptance rate, cascade depth, conflicts, and open escalations.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.OpsKpiWidget",
+              "defaultColSpan": 6,
+              "supportedSurfaces": [
+                "home",
+                "dashboard",
+                "tray",
+                "desktop-widget",
+                "companion"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "3208F663-23B9-4F4E-B97E-14A8A0477C8C"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "SupplyDemandGaps",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Supply-demand gaps",
+            "Description": "Compare verified professional supply against open and exhausted referral demand by practice area and jurisdiction.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.SupplyDemandGapsWidget",
+            "Icon": "fa-solid fa-scale-unbalanced",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard",
+            "Specification": {
+              "name": "SupplyDemandGaps",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Supply-demand gaps",
+              "description": "Compare verified professional supply against open and exhausted referral demand by practice area and jurisdiction.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.SupplyDemandGapsWidget",
+              "defaultColSpan": 12,
+              "supportedSurfaces": [
+                "home",
+                "dashboard"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "59395ECB-6E7E-4B14-BFC0-B299DAB29002"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "EscalationQueue",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Open escalations",
+            "Description": "Monitor open and acknowledged SLA escalations, recent breaches, and exhausted requests.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.EscalationQueueWidget",
+            "Icon": "fa-solid fa-triangle-exclamation",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard,tray,desktop-widget,companion",
+            "Specification": {
+              "name": "EscalationQueue",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Open escalations",
+              "description": "Monitor open and acknowledged SLA escalations, recent breaches, and exhausted requests.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.EscalationQueueWidget",
+              "defaultColSpan": 6,
+              "supportedSurfaces": [
+                "home",
+                "dashboard",
+                "tray",
+                "desktop-widget",
+                "companion"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "03A2990A-6881-465B-BD68-229AC5B54AF6"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "ReciprocityLeaderboard",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Reciprocity scorecard",
+            "Description": "Quarter-to-date give/receive balance ranking across verified professionals.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.ReciprocityLeaderboardWidget",
+            "Icon": "fa-solid fa-arrows-rotate",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard",
+            "Specification": {
+              "name": "ReciprocityLeaderboard",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Reciprocity scorecard",
+              "description": "Quarter-to-date give/receive balance ranking across verified professionals.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.ReciprocityLeaderboardWidget",
+              "defaultColSpan": 12,
+              "supportedSurfaces": [
+                "home",
+                "dashboard"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "145E6A15-2AE8-46AF-96EA-0B8170986381"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "AnalyticsSnapshot",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Referral analytics snapshot",
+            "Description": "Executive KPI summary and cascade funnel with 30d, 90d, and all-time period filters.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.AnalyticsSnapshotWidget",
+            "Icon": "fa-solid fa-chart-pie",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard",
+            "Specification": {
+              "name": "AnalyticsSnapshot",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Referral analytics snapshot",
+              "description": "Executive KPI summary and cascade funnel with 30d, 90d, and all-time period filters.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.AnalyticsSnapshotWidget",
+              "defaultColSpan": 12,
+              "supportedSurfaces": [
+                "home",
+                "dashboard"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "543F509B-60EB-4724-B2BF-BEA5B1B69F06"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "CredentialVerificationQueue",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Pending credential checks",
+            "Description": "Review professional credentials awaiting verification and jump directly to each profile.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.CredentialVerificationQueueWidget",
+            "Icon": "fa-solid fa-certificate",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard,tray,desktop-widget,companion",
+            "Specification": {
+              "name": "CredentialVerificationQueue",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Pending credential checks",
+              "description": "Review professional credentials awaiting verification and jump directly to each profile.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.CredentialVerificationQueueWidget",
+              "defaultColSpan": 6,
+              "supportedSurfaces": [
+                "home",
+                "dashboard",
+                "tray",
+                "desktop-widget",
+                "companion"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "1AC5E57C-9BBD-4741-9D53-7FD61444AD5C"
+          }
+        },
+        {
+          "fields": {
+            "ApplicationID": "@parent:ID",
+            "Name": "ReferralsFinder",
+            "Namespace": "Referrals/Widgets",
+            "Version": "1.0.0",
+            "Title": "Find a verified professional",
+            "Description": "Search verified professionals by practice area and jurisdiction and submit a referral intake.",
+            "Type": "Widget",
+            "Status": "Published",
+            "ApprovalStatus": "Approved",
+            "ExecutionMode": "Compiled",
+            "DriverClass": "BizAppsReferrals.ReferralsFinderWidget",
+            "Icon": "fa-solid fa-magnifying-glass",
+            "Category": "Referrals",
+            "SupportedSurfaces": "home,dashboard",
+            "Specification": {
+              "name": "ReferralsFinder",
+              "namespace": "Referrals/Widgets",
+              "version": "1.0.0",
+              "title": "Find a verified professional",
+              "description": "Search verified professionals by practice area and jurisdiction and submit a referral intake.",
+              "type": "widget",
+              "driverClass": "BizAppsReferrals.ReferralsFinderWidget",
+              "defaultColSpan": 12,
+              "supportedSurfaces": [
+                "home",
+                "dashboard"
+              ]
+            }
+          },
+          "primaryKey": {
+            "ID": "9D432A0E-8A14-4F04-A2E3-F5D5429F9529"
+          }
+        }
       ]
     },
     "primaryKey": {
