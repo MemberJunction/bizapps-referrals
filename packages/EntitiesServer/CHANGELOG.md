@@ -1,5 +1,13 @@
 # @mj-biz-apps/referrals-entities-server
 
+## 7.1.0
+
+### Patch Changes
+
+- Updated dependencies [5db2c8e]
+  - @mj-biz-apps/referrals-entities@7.1.0
+  - @mj-biz-apps/referrals-core@7.1.0
+
 ## 7.0.0
 
 ### Major Changes

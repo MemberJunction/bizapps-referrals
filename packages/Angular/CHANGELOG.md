@@ -1,5 +1,26 @@
 # @mj-biz-apps/referrals-ng
 
+## 7.1.0
+
+### Minor Changes
+
+- 8602781: Expose 8 compiled Referrals dashboard and Home widgets (`BaseDashboardPart` subclasses with `WidgetDiscoveryMetadata`, `MJ: Components` metadata entries, `LoadReferralsDashboardWidgetParts()` retention helper, and unit tests):
+
+  - `PendingOffers` (`BizAppsReferrals.PendingOffersWidget`) — signed-in professional's pending SLA offers
+  - `OpsKpis` (`BizAppsReferrals.OpsKpiWidget`) — referral ops KPI strip
+  - `SupplyDemandGaps` (`BizAppsReferrals.SupplyDemandGapsWidget`) — practice area × jurisdiction coverage gaps
+  - `EscalationQueue` (`BizAppsReferrals.EscalationQueueWidget`) — open & acknowledged SLA escalations
+  - `ReciprocityLeaderboard` (`BizAppsReferrals.ReciprocityLeaderboardWidget`) — quarterly reciprocity scorecard
+  - `AnalyticsSnapshot` (`BizAppsReferrals.AnalyticsSnapshotWidget`) — period-filtered KPIs and cascade funnel
+  - `CredentialVerificationQueue` (`BizAppsReferrals.CredentialVerificationQueueWidget`) — pending professional credential checks
+  - `ReferralsFinder` (`BizAppsReferrals.ReferralsFinderWidget`) — embedded verified professional finder
+
+### Patch Changes
+
+- Updated dependencies [5db2c8e]
+  - @mj-biz-apps/referrals-entities@7.1.0
+  - @mj-biz-apps/referrals-core@7.1.0
+
 ## 7.0.0
 
 ### Major Changes
