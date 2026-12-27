@@ -253,7 +253,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
   async ngOnInit(): Promise<void> {
     super.ngOnInit();
     queueMicrotask(() => this.NotifyLoadStarted());
-    this.BuildAvailableQuarters();
+    this.buildAvailableQuarters();
     const prefs = ReferralsUiStateHelper.LoadReciprocityScorecardPreferences();
     const matching = this.AvailableQuarters.find((q) => periodKey(q.Period) === prefs.SelectedPeriodStartIso);
     this.SelectedQuarterKey = matching ? this.GetQuarterKey(matching) : this.GetQuarterKey(this.AvailableQuarters[0]);
@@ -267,7 +267,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
     this.cdr.markForCheck();
   }
 
-  private BuildAvailableQuarters(): void {
+  private buildAvailableQuarters(): void {
     const now = new Date();
     const quarters: QuarterOption[] = [];
     for (let i = 0; i < 6; i++) {
@@ -283,7 +283,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
     return periodKey(q.Period);
   }
 
-  private GetSelectedPeriod(): ReciprocityPeriod {
+  private getSelectedPeriod(): ReciprocityPeriod {
     const found = this.AvailableQuarters.find((q) => this.GetQuarterKey(q) === this.SelectedQuarterKey);
     return found ? found.Period : CurrentUtcQuarter();
   }
@@ -295,7 +295,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
   }
 
   public async Refresh(): Promise<void> {
-    const period = this.GetSelectedPeriod();
+    const period = this.getSelectedPeriod();
     const md = new Metadata();
     const rv =
       Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
@@ -376,7 +376,7 @@ export class ReferralsReciprocityScorecardComponent extends BaseResourceComponen
     try {
       const md = new Metadata();
       const provider = Metadata.Provider as IMetadataProvider & IRunViewProvider;
-      const period = this.GetSelectedPeriod();
+      const period = this.getSelectedPeriod();
       const result = await ReciprocityScorecardService.RecomputeSnapshots(md.CurrentUser, provider, period);
       this.RecomputeSummary = `Recomputed ${result.ProcessedCount} professional scorecard(s) for the selected period.`;
       await this.Refresh();

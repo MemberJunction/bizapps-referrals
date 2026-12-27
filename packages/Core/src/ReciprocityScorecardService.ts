@@ -46,6 +46,7 @@ type ScorecardOutcome = Pick<
   | 'EstimatedFeeAmount'
 >;
 
+// case-violation-ok-legacy-back-compat: Legacy exported type contract (>14d) — renaming breaks consumers
 export interface ReciprocityScorecardData {
   requests: ReadonlyArray<ScorecardRequest>;
   assignments: ReadonlyArray<ScorecardAssignment>;

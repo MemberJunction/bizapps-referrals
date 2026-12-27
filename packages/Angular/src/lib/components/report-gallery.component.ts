@@ -654,13 +654,13 @@ export class ReferralsReportGalleryComponent extends BaseResourceComponent imple
     } else {
       this.Vocab = VocabularyService.Instance.Current;
     }
-    this.ComputeMetricsFromCache();
+    this.computeMetricsFromCache();
     this.cdr.markForCheck();
   }
 
   public SetPeriod(p: '30d' | '90d' | 'all'): void {
     this.SelectedPeriod = p;
-    this.ComputeMetricsFromCache();
+    this.computeMetricsFromCache();
     this.cdr.markForCheck();
   }
 
@@ -714,13 +714,13 @@ export class ReferralsReportGalleryComponent extends BaseResourceComponent imple
       if (ppaRes?.Success) this._cachedProPracticeAreas = ppaRes.Results as ProfessionalPracticeAreaEntity[];
       if (pjurRes?.Success) this._cachedProJurisdictions = pjurRes.Results as ProfessionalJurisdictionEntity[];
 
-      this.ComputeMetricsFromCache();
+      this.computeMetricsFromCache();
     } catch {
       // Graceful telemetry fallback
     }
   }
 
-  private MatchesDomainCategory(category: string | null): boolean {
+  private matchesDomainCategory(category: string | null): boolean {
     if (this.SelectedDomain === 'All') return true;
     const cat = (category ?? '').toLowerCase();
     switch (this.SelectedDomain) {
@@ -737,7 +737,7 @@ export class ReferralsReportGalleryComponent extends BaseResourceComponent imple
     }
   }
 
-  private ComputeMetricsFromCache(): void {
+  private computeMetricsFromCache(): void {
     const now = Date.now();
     const periodDays = this.SelectedPeriod === '30d' ? 30 : this.SelectedPeriod === '90d' ? 90 : Infinity;
     const cutoff = periodDays === Infinity ? 0 : now - periodDays * 24 * 60 * 60 * 1000;
@@ -751,7 +751,7 @@ export class ReferralsReportGalleryComponent extends BaseResourceComponent imple
       jurById.set(j.ID.toLowerCase(), j);
     }
 
-    const filteredPracticeAreas = this._cachedPracticeAreas.filter((pa) => this.MatchesDomainCategory(pa.Category));
+    const filteredPracticeAreas = this._cachedPracticeAreas.filter((pa) => this.matchesDomainCategory(pa.Category));
     const allowedPaIds = new Set(filteredPracticeAreas.map((pa) => pa.ID.toLowerCase()));
 
     const filteredRequests = this._cachedRequests.filter((r) => {
