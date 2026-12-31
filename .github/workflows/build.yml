@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Verify integration harness parity & workflow DAG guard
+        run: node --test test-harnesses/integration.spec.mjs
+
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 

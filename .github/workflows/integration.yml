@@ -1,0 +1,241 @@
+name: Integration Suite (SQL Server + PostgreSQL)
+
+# Dependency-ordered dual-DBMS integration suite for BizApps Referrals (Layer 2).
+#
+# Strict OpenApp DAG order:
+#   Layer 0: MemberJunction Core
+#   Layer 1: BizApps Common
+#   Layer 2: BizApps Tasks
+#   Layer 3: BizApps Referrals (+ RLS reconcile)
+#   Run:     `node test-harnesses/integration.mjs` (referrals-world RW1-RW5)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 8 * * *'
+  push:
+    branches: [next]
+  pull_request:
+    branches: [next]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integration-sqlserver:
+    name: Integration Suite (SQL Server)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DB_PLATFORM: sqlserver
+      DB_HOST: localhost
+      DB_PORT: '1433'
+      DB_DATABASE: bizapps_referrals_it
+      DB_USERNAME: sa
+      DB_PASSWORD: 'VeryStr0ngP@ssw0rd'
+      CODEGEN_DB_USERNAME: sa
+      CODEGEN_DB_PASSWORD: 'VeryStr0ngP@ssw0rd'
+      DB_TRUST_SERVER_CERTIFICATE: 'true'
+      MJ_CORE_SCHEMA: __mj
+      MJ_MIGRATION_REQUEST_TIMEOUT: '120000'
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: 'VeryStr0ngP@ssw0rd'
+        ports:
+          - 1433:1433
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
+
+      - name: Install joined workspace (MJ next + common + tasks + referrals)
+        uses: ./.github/actions/ci-install
+        with:
+          mode: next
+
+      - name: Build BizApps Referrals packages
+        run: pnpm exec turbo build --filter=@mj-biz-apps/referrals-integration-tests...
+
+      - name: Wait for SQL Server and create database
+        run: |
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const cfg = { server: 'localhost', port: 1433, user: 'sa', password: process.env.DB_PASSWORD, options: { encrypt: true, trustServerCertificate: true }, connectionTimeout: 5000 };
+            for (let attempt = 1; ; attempt += 1) {
+              try {
+                const pool = await new sql.ConnectionPool({ ...cfg, database: 'master' }).connect();
+                await pool.request().query('CREATE DATABASE [bizapps_referrals_it]');
+                await pool.request().query('ALTER DATABASE [bizapps_referrals_it] SET READ_COMMITTED_SNAPSHOT ON');
+                await pool.close();
+                break;
+              } catch (err) {
+                if (attempt >= 40) throw err;
+                await new Promise((r) => setTimeout(r, 3000));
+              }
+            }"
+
+      - name: Generate throwaway CI encryption key
+        run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+
+      - name: Apply MJ Core migrations and metadata (DAG Layer 0)
+        run: |
+          (cd ../MJ && node packages/MJCLI/bin/run.js migrate)
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const pool = await new sql.ConnectionPool({
+              server: 'localhost', port: 1433, database: 'master',
+              user: 'sa', password: process.env.DB_PASSWORD,
+              options: { encrypt: true, trustServerCertificate: true },
+            }).connect();
+            await pool.request().query(\`
+              IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'mj_rls_codegen')
+                CREATE LOGIN [mj_rls_codegen] WITH PASSWORD = N'MjCodegen!Str0ngP@ss1', CHECK_POLICY = OFF;
+              USE [bizapps_referrals_it];
+              IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'mj_rls_codegen')
+                CREATE USER [mj_rls_codegen] FOR LOGIN [mj_rls_codegen];
+              ALTER ROLE [db_owner] ADD MEMBER [mj_rls_codegen];
+              IF DATABASE_PRINCIPAL_ID(N'mj_rls_bypass') IS NOT NULL
+                ALTER ROLE [mj_rls_bypass] ADD MEMBER [mj_rls_codegen];
+            \`);
+            await pool.close();
+          "
+          echo "DB_USERNAME=mj_rls_codegen" >> "$GITHUB_ENV"
+          echo "DB_PASSWORD=MjCodegen!Str0ngP@ss1" >> "$GITHUB_ENV"
+          echo "CODEGEN_DB_USERNAME=mj_rls_codegen" >> "$GITHUB_ENV"
+          echo "CODEGEN_DB_PASSWORD=MjCodegen!Str0ngP@ss1" >> "$GITHUB_ENV"
+          (cd ../MJ && DB_USERNAME=mj_rls_codegen DB_PASSWORD='MjCodegen!Str0ngP@ss1' CODEGEN_DB_USERNAME=mj_rls_codegen CODEGEN_DB_PASSWORD='MjCodegen!Str0ngP@ss1' \
+            node packages/MJCLI/bin/run.js sync push --dir=metadata --ci)
+
+      - name: Apply BizApps Common migrations and metadata (DAG Layer 1)
+        working-directory: ../bizapps-common
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsCommon --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Tasks migrations and metadata (DAG Layer 2)
+        working-directory: ../bizapps-tasks
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsTasks --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Referrals migrations, metadata, and RLS reconcile (DAG Layer 3)
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsReferrals --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+
+      - name: Run BizApps Referrals integration suite (SQL Server)
+        run: node test-harnesses/integration.mjs
+
+  integration-postgres:
+    name: Integration Suite (PostgreSQL)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DB_PLATFORM: postgresql
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_DATABASE: bizapps_referrals_it
+      DB_USERNAME: postgres
+      DB_PASSWORD: testpass
+      PG_HOST: localhost
+      PG_PORT: '5432'
+      PG_DATABASE: bizapps_referrals_it
+      PG_USERNAME: postgres
+      PG_PASSWORD: testpass
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: testpass
+      PGDATABASE: bizapps_referrals_it
+      CODEGEN_DB_USERNAME: postgres
+      CODEGEN_DB_PASSWORD: testpass
+      MJ_CORE_SCHEMA: __mj
+      MJ_MIGRATION_REQUEST_TIMEOUT: '120000'
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: bizapps_referrals_it
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
+
+      - name: Install joined workspace (MJ next + common + tasks + referrals)
+        uses: ./.github/actions/ci-install
+        with:
+          mode: next
+
+      - name: Build BizApps Referrals packages
+        run: pnpm exec turbo build --filter=@mj-biz-apps/referrals-integration-tests...
+
+      - name: Generate throwaway CI encryption key
+        run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+
+      - name: Bootstrap PostgreSQL roles and extensions
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$ BEGIN CREATE ROLE "cdp_UI" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE "cdp_Developer" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE "cdp_Integration" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+          SQL
+
+      - name: Apply MJ Core PG migrations and metadata (DAG Layer 0)
+        run: |
+          (cd ../MJ && node packages/MJCLI/bin/run.js migrate)
+          (cd ../MJ && node packages/MJCLI/bin/run.js sync push --dir=metadata --ci)
+
+      - name: Apply BizApps Common PG migrations and metadata (DAG Layer 1)
+        working-directory: ../bizapps-common
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappscommon --dir ./migrations-pg
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Tasks PG migrations and metadata (DAG Layer 2)
+        working-directory: ../bizapps-tasks
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappstasks --dir ./migrations-pg
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Referrals PG migrations, metadata, and RLS reconcile (DAG Layer 3)
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappsreferrals --dir ./migrations-pg
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+
+      - name: Run BizApps Referrals integration suite (PostgreSQL)
+        run: node test-harnesses/integration.mjs
