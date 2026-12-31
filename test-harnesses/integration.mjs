@@ -2,8 +2,10 @@
 /**
  * Standalone dual-DBMS integration suite runner for BizApps Referrals.
  *
- * Executes registered `@mj-biz-apps/referrals-integration-tests` check bundles against either
- * SQL Server (`DB_PLATFORM=sqlserver`, default) or PostgreSQL (`DB_PLATFORM=postgresql`).
+ * Uses `@memberjunction/testing-integration`'s real `BootstrapIntegrationServer`,
+ * `IntegrationCheckRegistry` (`GetBundle`, `GetBundleNames`, `GetLifecycle`, `GetAllowedSkip`),
+ * and `IsCheckSkip` APIs on both SQL Server (`DB_PLATFORM=sqlserver`) and PostgreSQL
+ * (`DB_PLATFORM=postgresql`).
  *
  * Usage:
  *   node test-harnesses/integration.mjs                 # run all bundles (referrals-world)
@@ -70,6 +72,12 @@ export function ParseArgs(argv) {
   if (worldOnly && shard) {
     return { error: 'Cannot combine --world-only and --shard=K/N.' };
   }
+  if (filters.length > 0 && shard) {
+    return { error: 'Cannot combine explicit bundle/check filters with --shard=K/N.' };
+  }
+  if (filters.length > 0 && worldOnly) {
+    return { error: 'Cannot combine explicit bundle/check filters with --world-only.' };
+  }
 
   let selected;
   if (filters.length > 0) {
@@ -84,6 +92,29 @@ export function ParseArgs(argv) {
   }
 
   return { filters, worldOnly, listOnly, shard, selected };
+}
+
+/**
+ * Pure check resolver against the real IntegrationCheckRegistry API (`GetBundle`, `GetBundleNames`).
+ * Fails closed (returns `{ error }`) if ANY individual filter matches zero checks.
+ */
+export function ResolveRequests(registry, selected) {
+  if (typeof registry?.GetBundle !== 'function' || typeof registry?.GetBundleNames !== 'function') {
+    throw new Error('IntegrationCheckRegistry must expose GetBundle and GetBundleNames.');
+  }
+  const plan = [];
+  for (const request of selected) {
+    const [bundle, localId] = request.includes('.') ? request.split('.') : [request, null];
+    const bundleChecks = registry.GetBundle(bundle);
+    const checks = localId ? bundleChecks.filter((c) => c.Id === request) : bundleChecks;
+    if (checks.length === 0) {
+      return {
+        error: `Filter '${request}' matched 0 registered checks. Known bundles: ${registry.GetBundleNames().join(', ')}`,
+      };
+    }
+    plan.push({ request, bundle, checks });
+  }
+  return { plan };
 }
 
 function loadEnvIfNeeded() {
@@ -125,7 +156,7 @@ function resolvePkg(name) {
       /* try next */
     }
   }
-  throw new Error(`Unable to resolve package '${name}'. Run pnpm build in the joined workspace first.`);
+  throw new Error(`Unable to resolve package '${name}'. Build the joined workspace first.`);
 }
 
 async function importPkg(name) {
@@ -163,125 +194,87 @@ async function main() {
   loadEnvIfNeeded();
 
   const platform = (process.env.DB_PLATFORM || 'sqlserver').toLowerCase();
-  const coreSchema = process.env.MJ_CORE_SCHEMA || '__mj';
+  const isPostgres = platform === 'postgresql' || platform === 'postgres' || platform === 'pg';
+  if (isPostgres) {
+    process.env.DB_HOST ??= process.env.PG_HOST ?? 'localhost';
+    process.env.DB_PORT ??= process.env.PG_PORT ?? '5432';
+    process.env.DB_DATABASE ??= process.env.PG_DATABASE;
+    process.env.DB_USERNAME ??= process.env.PG_USERNAME ?? 'postgres';
+    process.env.DB_PASSWORD ??= process.env.PG_PASSWORD ?? '';
+  }
 
-  // Import entity/server/integration packages so ClassFactory & IntegrationCheckRegistry populate.
+  const testingMod = await importPkg('@memberjunction/testing-integration');
+  const { BootstrapIntegrationServer, IntegrationCheckRegistry, IsCheckSkip } = testingMod;
+  if (typeof BootstrapIntegrationServer !== 'function') {
+    throw new Error('@memberjunction/testing-integration does not export BootstrapIntegrationServer.');
+  }
+
+  // Bootstrap provider, UserCache, StartupManager, and Storage via MJ's canonical server bootstrap.
+  const ctx = await BootstrapIntegrationServer();
+
+  // Load Common, Tasks, and Referrals server/entity registrations and check bundles.
   await importPkg('@mj-biz-apps/referrals-entities');
   await importPkg('@mj-biz-apps/referrals-entities-server');
-  await importPkg('@mj-biz-apps/referrals-server');
+  await importPkg('@mj-biz-apps/referrals-server').then((m) => m.LoadBizAppsReferralsServer?.());
   await importPkg('@mj-biz-apps/referrals-actions');
   await importPkg('@mj-biz-apps/referrals-integration-tests');
 
-  const { IntegrationCheckRegistry, RunIntegrationChecks } = await importPkg('@memberjunction/testing-integration');
-  const { Metadata } = await importPkg('@memberjunction/core');
-
-  let provider;
-  let closeDb;
-  let systemUser;
-
-  if (platform === 'postgresql' || platform === 'postgres' || platform === 'pg') {
-    const pgMod = await importPkg('pg');
-    const Pool = pgMod.Pool ?? pgMod.default?.Pool;
-    const pool = new Pool({
-      host: process.env.PG_HOST ?? process.env.DB_HOST ?? 'localhost',
-      port: Number(process.env.PG_PORT ?? process.env.DB_PORT ?? 5432),
-      database: process.env.PG_DATABASE ?? process.env.DB_DATABASE,
-      user: process.env.PG_USERNAME ?? process.env.DB_USERNAME ?? 'postgres',
-      password: process.env.PG_PASSWORD ?? process.env.DB_PASSWORD,
-      max: 10,
-    });
-    const { setupPostgreSQLClient, PostgreSQLProviderConfigData, UserCache } = await importPkg(
-      '@memberjunction/postgresql-dataprovider',
-    );
-    provider = await setupPostgreSQLClient(new PostgreSQLProviderConfigData(pool, coreSchema));
-    await UserCache.Instance.Refresh(provider);
-    systemUser =
-      UserCache.Users.find((u) => u?.Name?.trim().toLowerCase() === 'system') ??
-      UserCache.Users.find((u) => u?.Type?.trim().toLowerCase() === 'owner');
-    closeDb = () => pool.end();
-  } else {
-    const sqlProviderEntry = resolvePkg('@memberjunction/sqlserver-dataprovider');
-    const sql = createRequire(sqlProviderEntry)('mssql');
-    const pool = await new sql.ConnectionPool({
-      server: process.env.DB_HOST ?? 'localhost',
-      port: Number(process.env.DB_PORT ?? 1433),
-      database: process.env.DB_DATABASE,
-      user: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      options: {
-        encrypt: process.env.DB_ENCRYPT !== 'false',
-        trustServerCertificate: process.env.DB_TRUST_SERVER_CERTIFICATE !== 'false',
-      },
-      pool: { max: 10, min: 1 },
-      requestTimeout: 120_000,
-    }).connect();
-    const { setupSQLServerClient, SQLServerProviderConfigData, UserCache } = await importPkg(
-      '@memberjunction/sqlserver-dataprovider',
-    );
-    provider = await setupSQLServerClient(new SQLServerProviderConfigData(pool, coreSchema));
-    await UserCache.Instance.Refresh(provider);
-    systemUser =
-      UserCache.Users.find((u) => u?.Name?.trim().toLowerCase() === 'system') ??
-      UserCache.Users.find((u) => u?.Type?.trim().toLowerCase() === 'owner');
-    closeDb = () => pool.close();
+  const registry = IntegrationCheckRegistry.Instance;
+  const resolved = ResolveRequests(registry, parsed.selected);
+  if (resolved.error) {
+    console.error(`[referrals-integration] ${resolved.error}`);
+    await ctx.Provider?.Dispose?.();
+    process.exit(2);
   }
 
-  if (!systemUser) {
-    await closeDb();
-    throw new Error('System/Owner user not found in UserCache.');
-  }
-
-  Metadata.Provider = provider;
+  let passed = 0;
+  let skipped = 0;
+  let failed = 0;
 
   try {
-    const registered = IntegrationCheckRegistry.Instance.ListChecks
-      ? IntegrationCheckRegistry.Instance.ListChecks()
-      : [];
-    const selectedChecks = registered.filter((c) =>
-      parsed.selected.some((f) => c.Id === f || c.Id.startsWith(`${f}.`)),
-    );
-    if (selectedChecks.length === 0) {
-      throw new Error(
-        `Non-vacuity failure: 0 checks matched filters [${parsed.selected.join(', ')}] out of ${registered.length} registered checks.`,
-      );
-    }
-
-    console.log(
-      `\n=== BizApps Referrals Integration Suite (${platform}) — running ${selectedChecks.length} check(s) ===\n`,
-    );
-
-    let passed = 0;
-    let failed = 0;
-    if (typeof RunIntegrationChecks === 'function') {
-      const summary = await RunIntegrationChecks({
-        Provider: provider,
-        User: systemUser,
-        CheckIds: selectedChecks.map((c) => c.Id),
-      });
-      passed = summary?.Passed ?? 0;
-      failed = summary?.Failed ?? 0;
-    } else {
-      const ctx = { Provider: provider, User: systemUser };
-      for (const chk of selectedChecks) {
-        const t0 = Date.now();
-        try {
-          await chk.Fn(ctx);
-          passed += 1;
-          console.log(`  PASS [${chk.Id}] ${chk.Name} (${Date.now() - t0}ms)`);
-        } catch (err) {
-          failed += 1;
-          console.error(`  FAIL [${chk.Id}] ${chk.Name} (${Date.now() - t0}ms): ${err?.message ?? err}`);
+    for (const { bundle, checks } of resolved.plan) {
+      const lifecycle = registry.GetLifecycle(bundle);
+      console.log(`\n=== ${bundle} (${platform}, ${checks.length} check(s)) ===`);
+      if (lifecycle?.Setup) {
+        await lifecycle.Setup(ctx);
+      }
+      try {
+        for (const check of checks) {
+          const t0 = Date.now();
+          try {
+            await check.Fn(ctx);
+            passed += 1;
+            console.log(`  PASS [${check.Id}] ${check.Name} (${Date.now() - t0}ms)`);
+          } catch (err) {
+            if (typeof IsCheckSkip === 'function' && IsCheckSkip(err)) {
+              const allowed = registry.GetAllowedSkip(check.Id);
+              if (allowed) {
+                skipped += 1;
+                console.log(`  SKIP [${check.Id}] ${check.Name} — ${err.message} (allowed: ${allowed})`);
+              } else {
+                failed += 1;
+                console.error(`  FAIL [${check.Id}] ${check.Name} — unallowed skip: ${err.message}`);
+              }
+            } else {
+              failed += 1;
+              console.error(`  FAIL [${check.Id}] ${check.Name} (${Date.now() - t0}ms): ${err?.message ?? err}`);
+            }
+          }
+        }
+      } finally {
+        if (lifecycle?.Teardown) {
+          await lifecycle.Teardown(ctx);
         }
       }
     }
 
     if (passed + failed === 0) {
-      throw new Error('Non-vacuity failure: 0 checks executed.');
+      throw new Error(`Non-vacuity failure: 0 checks ran (skipped=${skipped}).`);
     }
-    console.log(`\nSummary (${platform}): ${passed} passed, ${failed} failed\n`);
+    console.log(`\nSummary (${platform}): ${passed} passed, ${skipped} skipped, ${failed} failed\n`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {
-    await closeDb();
+    await ctx.Provider?.Dispose?.();
   }
 }
 

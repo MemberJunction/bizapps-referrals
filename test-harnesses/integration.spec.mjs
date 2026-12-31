@@ -4,12 +4,13 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ResolveRequests } from './integration.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, '..');
 const HARNESS = join(HERE, 'integration.mjs');
 
-test('bizapps-referrals integration.mjs: covers EVERY bundle declared in packages/IntegrationTests/src/checks', () => {
+test('bizapps-referrals integration.mjs: bidirectional parity with packages/IntegrationTests/src/checks', () => {
   const checksDir = join(REPO_ROOT, 'packages', 'IntegrationTests', 'src', 'checks');
   const declared = new Set();
   for (const file of readdirSync(checksDir).filter((f) => f.endsWith('.checks.ts'))) {
@@ -22,37 +23,101 @@ test('bizapps-referrals integration.mjs: covers EVERY bundle declared in package
   const res = spawnSync(process.execPath, [HARNESS, '--list'], { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stderr);
   const plan = JSON.parse(res.stdout);
-  const wired = new Set(plan.allBundles);
-  for (const b of declared) {
-    assert.ok(wired.has(b), `Bundle '${b}' declared on disk is missing from test-harnesses/integration.mjs`);
-  }
+  assert.deepEqual([...plan.allBundles].sort(), [...declared].sort(), 'Harness ALL_BUNDLES must match on-disk bundles in both directions');
 });
 
-test('bizapps-referrals integration.mjs: invalid --shard args exit 2 cleanly', () => {
-  for (const args of [['--shard'], ['--shard=0/1'], ['--shard=2/1'], ['--world-only', '--shard=1/1']]) {
+test('bizapps-referrals integration.mjs: ResolveRequests uses real GetBundle/GetBundleNames API and rejects unknown filters', () => {
+  const fakeRegistry = {
+    GetBundleNames: () => ['referrals-world'],
+    GetBundle: (name) =>
+      name === 'referrals-world'
+        ? [
+            { Id: 'referrals-world.RW1', Name: 'RW1', Fn: async () => {} },
+            { Id: 'referrals-world.RW2', Name: 'RW2', Fn: async () => {} },
+          ]
+        : [],
+  };
+
+  const whole = ResolveRequests(fakeRegistry, ['referrals-world']);
+  assert.equal(whole.error, undefined);
+  assert.equal(whole.plan.length, 1);
+  assert.equal(whole.plan[0].checks.length, 2);
+
+  const single = ResolveRequests(fakeRegistry, ['referrals-world.RW2']);
+  assert.equal(single.error, undefined);
+  assert.deepEqual(
+    single.plan[0].checks.map((c) => c.Id),
+    ['referrals-world.RW2'],
+  );
+
+  const withTypo = ResolveRequests(fakeRegistry, ['referrals-world', 'typo-bundle']);
+  assert.match(withTypo.error ?? '', /typo-bundle/, 'Any unknown filter must fail closed even when another filter matches');
+
+  const src = readFileSync(HARNESS, 'utf8');
+  assert.doesNotMatch(src, /ListChecks|RunIntegrationChecks|setupPostgreSQLClient/, 'Harness must only call real @memberjunction/testing-integration APIs');
+  assert.match(src, /BootstrapIntegrationServer/);
+  assert.match(src, /GetLifecycle/);
+  assert.match(src, /IsCheckSkip/);
+});
+
+test('bizapps-referrals integration.mjs: invalid --shard and conflicting args exit 2 cleanly', () => {
+  for (const args of [
+    ['--shard'],
+    ['--shard=0/1'],
+    ['--shard=2/1'],
+    ['--world-only', '--shard=1/1'],
+    ['--shard=1/1', 'referrals-world'],
+    ['--world-only', 'referrals-world'],
+  ]) {
     const res = spawnSync(process.execPath, [HARNESS, ...args], { encoding: 'utf8' });
     assert.equal(res.status, 2, `expected exit 2 for ${args.join(' ')}, got ${res.status}`);
     assert.doesNotMatch(res.stderr, /\n\s+at /);
   }
 });
 
-test('integration.yml: preserves 4-layer OpenApp DAG order on SQL Server and PostgreSQL', () => {
+test('integration.yml: preserves 4-layer OpenApp DAG order, working-directories, schemas, and migration dirs on SQL + PG', () => {
   const yml = readFileSync(join(REPO_ROOT, '.github', 'workflows', 'integration.yml'), 'utf8');
-  const sqlBlock = yml.split('\n  integration-sqlserver:\n')[1].split('\n  integration-postgres:\n')[0];
-  const pgBlock = yml.split('\n  integration-postgres:\n')[1];
+  const sqlSplit = yml.split('\n  integration-sqlserver:\n');
+  assert.equal(sqlSplit.length, 2);
+  const pgSplit = sqlSplit[1].split('\n  integration-postgres:\n');
+  assert.equal(pgSplit.length, 2);
+  const [sqlBlock, pgBlock] = pgSplit;
 
-  for (const [label, block] of [
-    ['SQL Server', sqlBlock],
-    ['PostgreSQL', pgBlock],
+  for (const [label, block, layers] of [
+    [
+      'SQL Server',
+      sqlBlock,
+      [
+        { step: 'Apply MJ Core', cmd: 'packages/MJCLI/bin/run.js migrate' },
+        { step: 'Apply BizApps Common', dir: '../bizapps-common', cmd: 'migrate --schema __mj_BizAppsCommon --dir ./migrations' },
+        { step: 'Apply BizApps Tasks', dir: '../bizapps-tasks', cmd: 'migrate --schema __mj_BizAppsTasks --dir ./migrations' },
+        { step: 'Apply BizApps Referrals', cmd: 'migrate --schema __mj_BizAppsReferrals --dir ./migrations' },
+      ],
+    ],
+    [
+      'PostgreSQL',
+      pgBlock,
+      [
+        { step: 'Apply MJ Core', cmd: 'packages/MJCLI/bin/run.js migrate' },
+        { step: 'Apply BizApps Common', dir: '../bizapps-common', cmd: 'migrate --schema __mj_bizappscommon --dir ./migrations-pg' },
+        { step: 'Apply BizApps Tasks', dir: '../bizapps-tasks', cmd: 'migrate --schema __mj_bizappstasks --dir ./migrations-pg' },
+        { step: 'Apply BizApps Referrals', cmd: 'migrate --schema __mj_bizappsreferrals --dir ./migrations-pg' },
+      ],
+    ],
   ]) {
-    const mjIdx = block.indexOf('Apply MJ Core');
-    const commonIdx = block.indexOf('Apply BizApps Common');
-    const tasksIdx = block.indexOf('Apply BizApps Tasks');
-    const refIdx = block.indexOf('Apply BizApps Referrals');
+    let prev = -1;
+    for (const layer of layers) {
+      const idx = block.indexOf(layer.step);
+      assert.ok(idx > prev, `${label}: step '${layer.step}' must appear after previous layer`);
+      const nextStepIdx = block.indexOf('\n      - name:', idx + 1);
+      const section = nextStepIdx === -1 ? block.slice(idx) : block.slice(idx, nextStepIdx);
+      assert.ok(section.includes(layer.cmd), `${label}: step '${layer.step}' missing '${layer.cmd}'`);
+      if (layer.dir) {
+        assert.ok(section.includes(`working-directory: ${layer.dir}`), `${label}: step '${layer.step}' missing working-directory: ${layer.dir}`);
+      }
+      prev = idx;
+    }
     const runIdx = block.indexOf('node test-harnesses/integration.mjs');
-    assert.ok(
-      mjIdx > 0 && commonIdx > mjIdx && tasksIdx > commonIdx && refIdx > tasksIdx && runIdx > refIdx,
-      `${label} job must strictly preserve MJ -> common -> tasks -> referrals -> integration.mjs ordering`,
-    );
+    assert.ok(runIdx > prev, `${label}: integration.mjs must run after Layer 3 Referrals`);
   }
 });

@@ -67,7 +67,7 @@ jobs:
           mode: next
 
       - name: Build BizApps Referrals packages
-        run: pnpm exec turbo build --filter=@mj-biz-apps/referrals-integration-tests...
+        run: pnpm run build:packages
 
       - name: Wait for SQL Server and create database
         run: |
@@ -199,7 +199,7 @@ jobs:
           mode: next
 
       - name: Build BizApps Referrals packages
-        run: pnpm exec turbo build --filter=@mj-biz-apps/referrals-integration-tests...
+        run: pnpm run build:packages
 
       - name: Generate throwaway CI encryption key
         run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
