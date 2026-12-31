@@ -41,12 +41,13 @@ jobs:
         run: pnpm run build:packages
 
       - name: Verify built IntegrationCheckRegistry matches integration.mjs
+        working-directory: packages/IntegrationTests
         run: |
           node --input-type=module -e "
             import assert from 'node:assert/strict';
             import { IntegrationCheckRegistry } from '@memberjunction/testing-integration';
-            import '@mj-biz-apps/referrals-integration-tests';
-            import { ALL_BUNDLES, ResolveRequests } from './test-harnesses/integration.mjs';
+            import './dist/index.js';
+            import { ALL_BUNDLES, ResolveRequests } from '../../test-harnesses/integration.mjs';
             const reg = IntegrationCheckRegistry.Instance;
             assert.deepEqual([...reg.GetBundleNames()].sort(), [...ALL_BUNDLES].sort());
             const resolved = ResolveRequests(reg, ALL_BUNDLES);

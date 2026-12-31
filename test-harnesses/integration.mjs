@@ -223,7 +223,7 @@ async function main() {
   const resolved = ResolveRequests(registry, parsed.selected);
   if (resolved.error) {
     console.error(`[referrals-integration] ${resolved.error}`);
-    await ctx.Provider?.Dispose?.();
+    await (ctx.ClosePool ? ctx.ClosePool() : ctx.Provider?.Dispose?.());
     process.exit(2);
   }
 
@@ -274,7 +274,7 @@ async function main() {
     console.log(`\nSummary (${platform}): ${passed} passed, ${skipped} skipped, ${failed} failed\n`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {
-    await ctx.Provider?.Dispose?.();
+    await (ctx.ClosePool ? ctx.ClosePool() : ctx.Provider?.Dispose?.());
   }
 }
 
