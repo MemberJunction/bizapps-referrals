@@ -22,6 +22,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the PracticeArea to match against."
+          },
+          "primaryKey": {
+            "ID": "38c93b51-99fd-4051-bfdd-6e49ab260a7d"
           }
         },
         {
@@ -33,6 +36,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Jurisdiction to match against."
+          },
+          "primaryKey": {
+            "ID": "e8fbdb7b-2399-4de3-a9db-99e783054c1f"
           }
         },
         {
@@ -44,6 +50,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Whether the referral requires a pro bono-accepting professional."
+          },
+          "primaryKey": {
+            "ID": "f9b85a55-8de2-44ee-b869-086cbc570658"
           }
         },
         {
@@ -55,6 +64,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional preferred spoken language for the match."
+          },
+          "primaryKey": {
+            "ID": "a0d590c8-e0e9-43f9-9128-164e41ea44dd"
           }
         },
         {
@@ -66,6 +78,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional target SLA response window in hours used for responsiveness scoring."
+          },
+          "primaryKey": {
+            "ID": "4315dc1c-3932-40ea-99bc-36cedfef9cf8"
           }
         },
         {
@@ -77,6 +92,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Maximum number of ranked candidates to return (default 20)."
+          },
+          "primaryKey": {
+            "ID": "9c5f4bb0-b3b7-4767-a351-c4ddd45244c6"
           }
         },
         {
@@ -88,6 +106,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional existing ReferralRequest UUID for conflict-screening context."
+          },
+          "primaryKey": {
+            "ID": "db87b9d2-2f6a-4e8c-bf41-1cb16543e759"
           }
         }
       ]
@@ -120,6 +141,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ReferralRequest to route."
+          },
+          "primaryKey": {
+            "ID": "96285c6f-30cb-41a6-b657-2bd8a91872c7"
           }
         }
       ]
@@ -152,6 +176,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ReferralAssignment being responded to."
+          },
+          "primaryKey": {
+            "ID": "cd825b1c-3885-48b9-ad8d-bc813afb6f33"
           }
         },
         {
@@ -163,6 +190,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "Response action: Accept, Decline, or ConflictReject."
+          },
+          "primaryKey": {
+            "ID": "3746b270-0f58-450a-b08c-5e2f042fd3de"
           }
         },
         {
@@ -174,6 +204,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text notes about the response."
+          },
+          "primaryKey": {
+            "ID": "9ac967c0-e21b-4f89-bd58-a552dfd4aa84"
           }
         },
         {
@@ -185,6 +218,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional structured reason when declining or conflict-rejecting."
+          },
+          "primaryKey": {
+            "ID": "99ebf7e6-515d-4181-b538-b413130f77de"
           }
         },
         {
@@ -196,6 +232,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Boolean attestation confirming the professional reviewed conflict check parties before accepting."
+          },
+          "primaryKey": {
+            "ID": "f2000003-0000-4000-8000-000000000005"
           }
         }
       ]
@@ -228,6 +267,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 timestamp to sweep as-of (defaults to now)."
+          },
+          "primaryKey": {
+            "ID": "f8b301b9-2733-4f88-9fff-5d8934f21514"
           }
         }
       ]
@@ -260,6 +302,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ProfessionalProfile owning the credential."
+          },
+          "primaryKey": {
+            "ID": "8b19db00-e1b1-4f57-833d-c02009c7b0e8"
           }
         },
         {
@@ -271,6 +316,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional UUID of an existing ProfessionalCredential record to verify."
+          },
+          "primaryKey": {
+            "ID": "dd376b99-ba3f-4c80-ad4a-67ac5f5cd330"
           }
         },
         {
@@ -282,6 +330,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "License or credential code (e.g., NY-BAR-441021)."
+          },
+          "primaryKey": {
+            "ID": "3e2d1662-bd8d-4d30-9cea-3e98b3d1b4de"
           }
         },
         {
@@ -293,6 +344,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Human-readable credential title."
+          },
+          "primaryKey": {
+            "ID": "f8e2435a-1b98-4fdb-97e5-bf52dc6a35ca"
           }
         },
         {
@@ -304,6 +358,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional license number associated with the credential."
+          },
+          "primaryKey": {
+            "ID": "65576dd9-5d46-40c7-ba9b-ecbc94c3a8bf"
           }
         },
         {
@@ -315,6 +372,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Name of the licensing board or issuing authority."
+          },
+          "primaryKey": {
+            "ID": "6746e62f-d327-4416-8a6a-d5a44b1fa9c6"
           }
         },
         {
@@ -327,6 +387,9 @@
             "IsRequired": false,
             "DefaultValue": "Manual",
             "Description": "Credential provider key: Manual, ExternalAction, or BizAppsCredentialingBridge."
+          },
+          "primaryKey": {
+            "ID": "e17f5850-85a5-4de9-b537-857ef76936d7"
           }
         },
         {
@@ -338,6 +401,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional Jurisdiction UUID associated with the credential."
+          },
+          "primaryKey": {
+            "ID": "43c20961-64d2-4244-a4f7-61cdfd07bf0c"
           }
         },
         {
@@ -349,6 +415,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "External registry reference identifier."
+          },
+          "primaryKey": {
+            "ID": "2eb8c341-7e06-4f64-9a96-00a28ee7e2d1"
           }
         },
         {
@@ -360,6 +429,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "URL to verification evidence or registry record."
+          },
+          "primaryKey": {
+            "ID": "f163e968-503c-472a-b59c-785a56a0f6f2"
           }
         },
         {
@@ -371,6 +443,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional coordinator status decision (Pending, Verified, Rejected, Expired, Revoked) for Manual provider."
+          },
+          "primaryKey": {
+            "ID": "d7f0b716-a8af-4c3c-ab30-7bae9b1f7613"
           }
         }
       ]
@@ -399,6 +474,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ProfessionalProfile whose credentials are synchronized."
+          },
+          "primaryKey": {
+            "ID": "0fc72dfb-aba8-4338-bdac-f6d43135826a"
           }
         },
         {
@@ -411,6 +489,9 @@
             "IsRequired": false,
             "DefaultValue": "Manual",
             "Description": "Credential provider key to synchronize from."
+          },
+          "primaryKey": {
+            "ID": "624faab5-d61b-4840-bbaa-e2ad2465df00"
           }
         }
       ]
@@ -439,6 +520,9 @@
             "IsArray": true,
             "IsRequired": false,
             "Description": "Array of registered CredentialProviderDescriptor objects."
+          },
+          "primaryKey": {
+            "ID": "3535f0b1-a882-4efb-948f-537dc67779a1"
           }
         }
       ]
@@ -467,6 +551,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "Name of the referral seeker."
+          },
+          "primaryKey": {
+            "ID": "3ffdd5cd-5ab1-4262-9bc2-cca5fc47101e"
           }
         },
         {
@@ -478,6 +565,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "Email address of the referral seeker."
+          },
+          "primaryKey": {
+            "ID": "92f3f434-ca32-44a8-9655-72aa1b0fb67a"
           }
         },
         {
@@ -489,6 +579,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the requested PracticeArea."
+          },
+          "primaryKey": {
+            "ID": "b4bb1d6c-533b-4a68-9d1e-5f95c72ba68a"
           }
         },
         {
@@ -500,6 +593,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the requested Jurisdiction."
+          },
+          "primaryKey": {
+            "ID": "6bc05c4d-533c-4736-8fc1-6e5436db0445"
           }
         },
         {
@@ -511,6 +607,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ReferralTier governing SLA and cascade policy."
+          },
+          "primaryKey": {
+            "ID": "22e89d06-1d99-4eb4-be2b-287d87819ae4"
           }
         },
         {
@@ -522,6 +621,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "Short title of the matter."
+          },
+          "primaryKey": {
+            "ID": "d5fe0c30-adc1-42c3-958f-4a02234feff5"
           }
         },
         {
@@ -533,6 +635,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "Full-text summary of the matter."
+          },
+          "primaryKey": {
+            "ID": "a4d66252-24f7-43e8-a820-e710b69fd50e"
           }
         },
         {
@@ -544,6 +649,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Whether the matter requires a pro bono-accepting professional."
+          },
+          "primaryKey": {
+            "ID": "c1d6994d-86a7-4097-a837-7bcf0a3c8389"
           }
         },
         {
@@ -555,6 +663,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional preferred spoken language."
+          },
+          "primaryKey": {
+            "ID": "13a4713d-d4ae-4223-a221-8230ddfb0ec7"
           }
         },
         {
@@ -566,6 +677,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional JSON array of ConflictPartyInput records to screen."
+          },
+          "primaryKey": {
+            "ID": "fc9f215e-1e74-478f-b550-9a4dbfe4f722"
           }
         },
         {
@@ -577,6 +691,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "When true, immediately routes the referral after submission."
+          },
+          "primaryKey": {
+            "ID": "08bfc88a-a8fc-4123-9ace-66b0e0cb8f64"
           }
         }
       ]
@@ -605,6 +722,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Accepted ReferralAssignment to mark InProgress."
+          },
+          "primaryKey": {
+            "ID": "dcaa3881-304e-4b36-8c93-889d20a3e4ef"
           }
         }
       ]
@@ -633,6 +753,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Accepted or InProgress ReferralAssignment to complete."
+          },
+          "primaryKey": {
+            "ID": "d7b0165c-1d4e-4e33-b66c-526a172fc126"
           }
         },
         {
@@ -645,6 +768,9 @@
             "IsRequired": false,
             "DefaultValue": "Completed",
             "Description": "Outcome status: Completed, Cancelled, or NoEngagement."
+          },
+          "primaryKey": {
+            "ID": "df6a72c9-eed5-4386-aaf9-246508258223"
           }
         },
         {
@@ -656,6 +782,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text completion notes."
+          },
+          "primaryKey": {
+            "ID": "42d6ca78-6b52-4465-8108-e66b74ab414b"
           }
         }
       ]
@@ -684,6 +813,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional UUID of an existing window to update; omit to create a new one."
+          },
+          "primaryKey": {
+            "ID": "ad23e52a-f809-4c94-a076-77abda555932"
           }
         },
         {
@@ -695,6 +827,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ProfessionalProfile the window applies to."
+          },
+          "primaryKey": {
+            "ID": "3f1a9b80-6f8a-418d-8291-bbb08dc0780a"
           }
         },
         {
@@ -706,6 +841,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "OnLeave, Paused, or ReducedCapacity."
+          },
+          "primaryKey": {
+            "ID": "04c2d607-4b67-40d2-8322-bf32a1b237b9"
           }
         },
         {
@@ -717,6 +855,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "ISO-8601 start timestamp for the window."
+          },
+          "primaryKey": {
+            "ID": "ff52d02a-8641-41f7-9f5f-bba3f9058303"
           }
         },
         {
@@ -728,6 +869,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "ISO-8601 end timestamp for the window; must be strictly after StartsAt."
+          },
+          "primaryKey": {
+            "ID": "d8cb3901-419b-4125-8e9d-f031c6b8d307"
           }
         },
         {
@@ -739,6 +883,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Non-negative concurrent-referral cap override; required for ReducedCapacity windows."
+          },
+          "primaryKey": {
+            "ID": "519576f4-53a2-439e-9afc-508827a93bbc"
           }
         },
         {
@@ -750,6 +897,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text reason for the window."
+          },
+          "primaryKey": {
+            "ID": "f8bd23e6-c5ce-4b5c-9eb1-6bcae9d1e471"
           }
         },
         {
@@ -762,6 +912,9 @@
             "IsRequired": false,
             "DefaultValue": "true",
             "Description": "Whether the window is active; defaults to true."
+          },
+          "primaryKey": {
+            "ID": "cd4583f1-c2a1-460d-8a86-26831e324b47"
           }
         }
       ]
@@ -790,6 +943,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 timestamp to evaluate as-of (defaults to now)."
+          },
+          "primaryKey": {
+            "ID": "ceb537be-daba-4c16-ae84-ed435f53276a"
           }
         },
         {
@@ -802,6 +958,9 @@
             "IsRequired": false,
             "DefaultValue": "NotificationEngine",
             "Description": "Escalation notifier to invoke: NotificationEngine, None, or BizAppsTasks (legacy alias routing through NotificationEngine)."
+          },
+          "primaryKey": {
+            "ID": "5aea1a9f-a0ca-48e3-b5ad-329fc8814082"
           }
         }
       ]
@@ -830,6 +989,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Open ReferralEscalation to acknowledge."
+          },
+          "primaryKey": {
+            "ID": "7f5c91b9-1959-4985-a0da-83da2c66c606"
           }
         },
         {
@@ -841,6 +1003,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text acknowledgement notes."
+          },
+          "primaryKey": {
+            "ID": "d435f8ce-0d04-4b3e-b0c2-5a85c2c4db0a"
           }
         }
       ]
@@ -869,6 +1034,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Open or Acknowledged ReferralEscalation to resolve."
+          },
+          "primaryKey": {
+            "ID": "cc1b8583-b39f-4ad0-848e-23ecbf0cdbce"
           }
         },
         {
@@ -880,6 +1048,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text resolution notes."
+          },
+          "primaryKey": {
+            "ID": "2072f391-9226-4abb-87ce-ba84457035f8"
           }
         }
       ]
@@ -908,6 +1079,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Open or Acknowledged ReferralEscalation to dismiss."
+          },
+          "primaryKey": {
+            "ID": "be11e27e-4663-436f-969f-c9ae905cd7a7"
           }
         },
         {
@@ -919,6 +1093,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional free-text dismissal notes."
+          },
+          "primaryKey": {
+            "ID": "a31fbb77-09bc-4414-b625-f0aac240c185"
           }
         }
       ]
@@ -947,6 +1124,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the Exhausted ReferralRequest to reopen."
+          },
+          "primaryKey": {
+            "ID": "819d8dab-9536-47cc-89f5-bf959283e6de"
           }
         },
         {
@@ -958,6 +1138,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "When true, expands matching to the parent PracticeArea if one exists."
+          },
+          "primaryKey": {
+            "ID": "9a93b8ce-96f5-43b5-86ce-7e463c088cea"
           }
         }
       ]
@@ -986,6 +1169,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 period start (defaults to the current UTC calendar quarter)."
+          },
+          "primaryKey": {
+            "ID": "71c006ea-6c75-4917-96cd-3f0f5f05f049"
           }
         },
         {
@@ -997,6 +1183,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 period end (defaults to the current UTC calendar quarter)."
+          },
+          "primaryKey": {
+            "ID": "ff7f7a0e-90d9-455c-9c71-ad3da23e1a55"
           }
         }
       ]
@@ -1025,6 +1214,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ProfessionalProfile to compute the scorecard for."
+          },
+          "primaryKey": {
+            "ID": "19f5520a-bc34-4fee-bdde-4f8796307199"
           }
         },
         {
@@ -1036,6 +1228,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 period start (defaults to the current UTC calendar quarter)."
+          },
+          "primaryKey": {
+            "ID": "b9ee3915-4c69-4243-8ce3-4d7d66f2eb4a"
           }
         },
         {
@@ -1047,6 +1242,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "Optional ISO-8601 period end (defaults to the current UTC calendar quarter)."
+          },
+          "primaryKey": {
+            "ID": "79e54c06-c745-4249-a2b2-10446307534a"
           }
         }
       ]
@@ -1075,6 +1273,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ReferralRequest whose Offered/Queued candidates should receive a match rationale."
+          },
+          "primaryKey": {
+            "ID": "80c2837c-3e4a-46f4-b7b9-5f090c4c729c"
           }
         }
       ]
@@ -1103,6 +1304,9 @@
             "IsArray": false,
             "IsRequired": true,
             "Description": "UUID of the ReferralEscalation to recommend an action for."
+          },
+          "primaryKey": {
+            "ID": "9168eec7-9e8c-44ce-a640-4100ee0a90e4"
           }
         },
         {
@@ -1114,6 +1318,9 @@
             "IsArray": false,
             "IsRequired": false,
             "Description": "When true, re-runs the AI advisor even if an AIRationaleJSON already exists."
+          },
+          "primaryKey": {
+            "ID": "e9fc5ac8-83c3-453f-ad33-33291f2794a6"
           }
         }
       ]

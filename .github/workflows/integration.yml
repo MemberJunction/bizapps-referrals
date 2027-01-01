@@ -66,8 +66,8 @@ jobs:
         with:
           mode: next
 
-      - name: Build BizApps Referrals packages
-        run: pnpm run build:packages
+      - name: Build BizApps Referrals server & integration-test packages
+        run: pnpm exec turbo --log-order=stream build --filter="@mj-biz-apps/referrals-integration-tests..."
 
       - name: Wait for SQL Server and create database
         run: |
@@ -198,8 +198,8 @@ jobs:
         with:
           mode: next
 
-      - name: Build BizApps Referrals packages
-        run: pnpm run build:packages
+      - name: Build BizApps Referrals server & integration-test packages
+        run: pnpm exec turbo --log-order=stream build --filter="@mj-biz-apps/referrals-integration-tests..."
 
       - name: Generate throwaway CI encryption key
         run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
@@ -223,17 +223,221 @@ jobs:
         working-directory: ../bizapps-common
         run: |
           node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappscommon --dir ./migrations-pg
+          # Heal virtual EntityField rows omitted in bizapps-common/migrations-pg/ so common metadata
+          # syncs cleanly on PostgreSQL (matching bizapps-common & bizapps-tasks CI).
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            rec RECORD;
+            v_entity_id uuid;
+          BEGIN
+            FOR rec IN
+              SELECT * FROM (VALUES
+                ('MJ_BizApps_Common: Activities',               'ActivitySyncConnection',  'Activity Sync Connection',  'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activities',               'ActivityType',            'Activity Type',             'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activities',               'ParentActivity',          'Parent Activity',           'nvarchar',        1000,  0, 0),
+                ('MJ_BizApps_Common: Activities',               '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Activities',               '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Activity Files',           'File',                    'File',                      'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Links',           'Entity',                  'Entity',                    'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Connections','OwnerUser',               'Owner User',                'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Rules',      'ActivitySyncConnection',  'Activity Sync Connection',  'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Run Details','ActivitySyncExclusion',   'Activity Sync Exclusion',   'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'Parent',                  'Parent',                    'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'RootParentID',            'Root Parent ID',            'uniqueidentifier',  16,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDChildCount',      'Parent ID Child Count',     'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDDepth',           'Parent ID Depth',           'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDIsLeaf',          'Parent ID Is Leaf',         'bit',                1,  1, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDPath',            'Parent ID Path',            'nvarchar',        4000,  0, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDChildCount',      'Parent ID Child Count',     'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDDepth',           'Parent ID Depth',           'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDIsLeaf',          'Parent ID Is Leaf',         'bit',                1,  1, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDPath',            'Parent ID Path',            'nvarchar',        4000,  0, 0),
+                ('MJ_BizApps_Common: Organizations',            'PrimaryAddressLatitude',  'Primary Address Latitude',  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            'PrimaryAddressLongitude', 'Primary Address Longitude', 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: People',                   '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: People',                   '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Relationships',            'JobFunction',             'Job Function',              'nvarchar',         200,  0, 0),
+                ('MJ_BizApps_Common: Relationships',            'SeniorityLevel',          'Seniority Level',           'nvarchar',         200,  0, 0)
+              ) AS t(entity_name, name, display_name, ftype, flen, fprec, fscale)
+            LOOP
+              SELECT "ID" INTO v_entity_id FROM "__mj"."Entity" WHERE "Name" = rec.entity_name;
+              IF v_entity_id IS NOT NULL AND NOT EXISTS (
+                SELECT 1 FROM "__mj"."EntityField"
+                WHERE "EntityID" = v_entity_id AND "Name" = rec.name
+              ) THEN
+                INSERT INTO "__mj"."EntityField" (
+                  "ID", "EntityID", "Sequence", "Name", "DisplayName", "Type", "Length", "Precision", "Scale",
+                  "AllowsNull", "AutoIncrement", "AllowUpdateAPI", "IsVirtual", "IsComputed", "IsNameField",
+                  "IncludeInUserSearchAPI", "IncludeRelatedEntityNameFieldInBaseView", "DefaultInView",
+                  "IsPrimaryKey", "IsUnique", "RelatedEntityDisplayType", "__mj_CreatedAt", "__mj_UpdatedAt"
+                ) VALUES (
+                  gen_random_uuid(), v_entity_id,
+                  (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM "__mj"."EntityField" WHERE "EntityID" = v_entity_id),
+                  rec.name, rec.display_name, rec.ftype, rec.flen, rec.fprec, rec.fscale,
+                  TRUE, FALSE, FALSE, TRUE, FALSE, FALSE,
+                  FALSE, FALSE, FALSE,
+                  FALSE, FALSE, 'Search', NOW(), NOW()
+                );
+              END IF;
+            END LOOP;
+          END $$;
+          SQL
           node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          # Prune healed virtual EntityField rows absent from PG base views and normalize
+          # __mj_bizappscommon schema casing so PostgreSQLDataProvider resolves quoted schemas.
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DELETE FROM "__mj"."EntityFieldPermission" efp
+          USING "__mj"."EntityField" ef
+          JOIN "__mj"."Entity" e ON ef."EntityID" = e."ID"
+          WHERE efp."EntityFieldID" = ef."ID"
+            AND LOWER(e."SchemaName") = '__mj_bizappscommon'
+            AND ef."IsVirtual" = TRUE
+            AND NOT EXISTS (
+              SELECT 1 FROM information_schema.columns c
+              WHERE c.table_schema = LOWER(e."SchemaName")
+                AND c.table_name = e."BaseView"
+                AND c.column_name = ef."Name"
+            );
+          DELETE FROM "__mj"."EntityField" ef
+          USING "__mj"."Entity" e
+          WHERE ef."EntityID" = e."ID"
+            AND LOWER(e."SchemaName") = '__mj_bizappscommon'
+            AND ef."IsVirtual" = TRUE
+            AND NOT EXISTS (
+              SELECT 1 FROM information_schema.columns c
+              WHERE c.table_schema = LOWER(e."SchemaName")
+                AND c.table_name = e."BaseView"
+                AND c.column_name = ef."Name"
+            );
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappscommon',
+                 "CanonicalSchemaName" = '__mj_BizAppsCommon'
+           WHERE LOWER("SchemaName") = '__mj_bizappscommon';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappscommon'
+           WHERE LOWER("SchemaName") = '__mj_bizappscommon';
+          SQL
 
       - name: Apply BizApps Tasks PG migrations and metadata (DAG Layer 2)
         working-directory: ../bizapps-tasks
         run: |
           node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappstasks --dir ./migrations-pg
           node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappstasks',
+                 "CanonicalSchemaName" = '__mj_BizAppsTasks'
+           WHERE LOWER("SchemaName") = '__mj_bizappstasks';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappstasks'
+           WHERE LOWER("SchemaName") = '__mj_bizappstasks';
+          -- Fix datestamps_only spCreateTaskActivity and spCreateTaskNotificationLog from V202612180201
+          -- (declared RETURNS SETOF RECORD without RETURN QUERY, causing PG "a column definition list is required").
+          DO $$ DECLARE r record;
+          BEGIN
+            FOR r IN SELECT oid::regprocedure AS sig FROM pg_proc
+                     WHERE proname IN ('spCreateTaskActivity', 'spCreateTaskNotificationLog')
+                       AND pronamespace = '__mj_bizappstasks'::regnamespace
+            LOOP EXECUTE 'DROP FUNCTION IF EXISTS ' || r.sig || ' CASCADE';
+            END LOOP;
+          END $$;
+          CREATE OR REPLACE FUNCTION __mj_bizappstasks."spCreateTaskActivity"(
+              IN p_ID UUID DEFAULT NULL,
+              IN p_TaskID UUID DEFAULT NULL,
+              IN p_PersonID_Clear BOOLEAN DEFAULT FALSE,
+              IN p_PersonID UUID DEFAULT NULL,
+              IN p_ActivityType VARCHAR(50) DEFAULT NULL,
+              IN p_PreviousValue_Clear BOOLEAN DEFAULT FALSE,
+              IN p_PreviousValue VARCHAR(500) DEFAULT NULL,
+              IN p_NewValue_Clear BOOLEAN DEFAULT FALSE,
+              IN p_NewValue VARCHAR(500) DEFAULT NULL,
+              IN p_Description_Clear BOOLEAN DEFAULT FALSE,
+              IN p_Description TEXT DEFAULT NULL
+          )
+          RETURNS TABLE("ID" UUID, "__mj_CreatedAt" TIMESTAMPTZ, "__mj_UpdatedAt" TIMESTAMPTZ) AS
+          $$
+          #variable_conflict use_column
+          DECLARE
+              p___mj_InsertedID UUID;
+          BEGIN
+              IF p_ID IS NOT NULL THEN
+                  INSERT INTO __mj_bizappstasks."TaskActivity"
+                      ("ID", "TaskID", "PersonID", "ActivityType", "PreviousValue", "NewValue", "Description")
+                  VALUES
+                      (p_ID, p_TaskID,
+                       CASE WHEN p_PersonID_Clear = TRUE THEN NULL ELSE COALESCE(p_PersonID, NULL) END,
+                       p_ActivityType,
+                       CASE WHEN p_PreviousValue_Clear = TRUE THEN NULL ELSE COALESCE(p_PreviousValue, NULL) END,
+                       CASE WHEN p_NewValue_Clear = TRUE THEN NULL ELSE COALESCE(p_NewValue, NULL) END,
+                       CASE WHEN p_Description_Clear = TRUE THEN NULL ELSE COALESCE(p_Description, NULL) END)
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              ELSE
+                  INSERT INTO __mj_bizappstasks."TaskActivity"
+                      ("TaskID", "PersonID", "ActivityType", "PreviousValue", "NewValue", "Description")
+                  VALUES
+                      (p_TaskID,
+                       CASE WHEN p_PersonID_Clear = TRUE THEN NULL ELSE COALESCE(p_PersonID, NULL) END,
+                       p_ActivityType,
+                       CASE WHEN p_PreviousValue_Clear = TRUE THEN NULL ELSE COALESCE(p_PreviousValue, NULL) END,
+                       CASE WHEN p_NewValue_Clear = TRUE THEN NULL ELSE COALESCE(p_NewValue, NULL) END,
+                       CASE WHEN p_Description_Clear = TRUE THEN NULL ELSE COALESCE(p_Description, NULL) END)
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              END IF;
+              RETURN QUERY SELECT a."ID", a."__mj_CreatedAt", a."__mj_UpdatedAt"
+              FROM __mj_bizappstasks."TaskActivity" AS a
+              WHERE a."ID" = p___mj_InsertedID;
+          END;
+          $$ LANGUAGE plpgsql;
+          CREATE OR REPLACE FUNCTION __mj_bizappstasks."spCreateTaskNotificationLog"(
+              IN p_ID UUID DEFAULT NULL,
+              IN p_TaskID UUID DEFAULT NULL,
+              IN p_NotificationType VARCHAR(50) DEFAULT NULL,
+              IN p_NotifiedUserID UUID DEFAULT NULL,
+              IN p_NotifiedAt TIMESTAMPTZ DEFAULT NULL
+          )
+          RETURNS TABLE("ID" UUID, "__mj_CreatedAt" TIMESTAMPTZ, "__mj_UpdatedAt" TIMESTAMPTZ) AS
+          $$
+          #variable_conflict use_column
+          DECLARE
+              p___mj_InsertedID UUID;
+          BEGIN
+              IF p_ID IS NOT NULL THEN
+                  INSERT INTO __mj_bizappstasks."TaskNotificationLog"
+                      ("ID", "TaskID", "NotificationType", "NotifiedUserID", "NotifiedAt")
+                  VALUES
+                      (p_ID, p_TaskID, p_NotificationType, p_NotifiedUserID, COALESCE(p_NotifiedAt, NOW()))
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              ELSE
+                  INSERT INTO __mj_bizappstasks."TaskNotificationLog"
+                      ("TaskID", "NotificationType", "NotifiedUserID", "NotifiedAt")
+                  VALUES
+                      (p_TaskID, p_NotificationType, p_NotifiedUserID, COALESCE(p_NotifiedAt, NOW()))
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              END IF;
+              RETURN QUERY SELECT l."ID", l."__mj_CreatedAt", l."__mj_UpdatedAt"
+              FROM __mj_bizappstasks."TaskNotificationLog" AS l
+              WHERE l."ID" = p___mj_InsertedID;
+          END;
+          $$ LANGUAGE plpgsql;
+          GRANT EXECUTE ON FUNCTION __mj_bizappstasks."spCreateTaskActivity" TO "cdp_UI", "cdp_Developer", "cdp_Integration";
+          GRANT EXECUTE ON FUNCTION __mj_bizappstasks."spCreateTaskNotificationLog" TO "cdp_UI", "cdp_Developer", "cdp_Integration";
+          SQL
 
       - name: Apply BizApps Referrals PG migrations, metadata, and RLS reconcile (DAG Layer 3)
         run: |
           node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappsreferrals --dir ./migrations-pg
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappsreferrals',
+                 "CanonicalSchemaName" = '__mj_BizAppsReferrals'
+           WHERE LOWER("SchemaName") = '__mj_bizappsreferrals';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappsreferrals'
+           WHERE LOWER("SchemaName") = '__mj_bizappsreferrals';
+          SQL
           node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
           (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
 

@@ -119,5 +119,54 @@ test('integration.yml: preserves 4-layer OpenApp DAG order, working-directories,
     }
     const runIdx = block.indexOf('node test-harnesses/integration.mjs');
     assert.ok(runIdx > prev, `${label}: integration.mjs must run after Layer 3 Referrals`);
+    assert.ok(
+      block.includes('--filter="@mj-biz-apps/referrals-integration-tests..."'),
+      `${label}: must build only the server/integration-test closure (excluding referrals-ng)`,
+    );
+  }
+
+  assert.ok(
+    pgBlock.includes("'MJ_BizApps_Common: Activity Links'"),
+    'PostgreSQL Layer 1 must heal omitted bizapps-common virtual EntityField rows before sync push',
+  );
+  assert.ok(
+    pgBlock.includes('spCreateTaskActivity'),
+    'PostgreSQL Layer 2 must fix spCreateTaskActivity RETURNS TABLE',
+  );
+  assert.ok(
+    pgBlock.includes("SET \"SchemaName\" = '__mj_bizappsreferrals'"),
+    'PostgreSQL Layer 3 must normalize Entity.SchemaName to lowercase __mj_bizappsreferrals',
+  );
+});
+
+test('build.yml: provides placeholder DB env vars for post-build IntegrationCheckRegistry verification', () => {
+  const buildYml = readFileSync(join(REPO_ROOT, '.github', 'workflows', 'build.yml'), 'utf8');
+  const stepIdx = buildYml.indexOf('Verify built IntegrationCheckRegistry matches integration.mjs');
+  assert.ok(stepIdx > 0, 'Expected post-build IntegrationCheckRegistry verification step in build.yml');
+  const nextStepIdx = buildYml.indexOf('\n      - name:', stepIdx + 1);
+  const stepBlock = nextStepIdx === -1 ? buildYml.slice(stepIdx) : buildYml.slice(stepIdx, nextStepIdx);
+  for (const envVar of ['DB_DATABASE:', 'DB_USERNAME:', 'DB_PASSWORD:']) {
+    assert.ok(stepBlock.includes(envVar), `build.yml registry verification step missing ${envVar}`);
+  }
+});
+
+test('metadata: catalog and action-param records declare explicit primaryKey.ID for idempotent sync push', () => {
+  const files = [
+    'metadata/practice-areas/.referrals-practice-areas.json',
+    'metadata/jurisdictions/.referrals-jurisdictions.json',
+    'metadata/referral-tiers/.referrals-tiers.json',
+    'metadata/actions/.referrals-actions.json',
+  ];
+  for (const rel of files) {
+    const records = JSON.parse(readFileSync(join(REPO_ROOT, rel), 'utf8'));
+    assert.ok(Array.isArray(records) && records.length > 0, `${rel} must contain records`);
+    for (const [idx, rec] of records.entries()) {
+      assert.ok(rec.primaryKey?.ID, `${rel}[${idx}] missing primaryKey.ID`);
+      for (const [relEntity, children] of Object.entries(rec.relatedEntities ?? {})) {
+        for (const [cIdx, child] of children.entries()) {
+          assert.ok(child.primaryKey?.ID, `${rel}[${idx}].${relEntity}[${cIdx}] missing primaryKey.ID`);
+        }
+      }
+    }
   }
 });

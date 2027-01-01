@@ -196,11 +196,14 @@ async function main() {
   const platform = (process.env.DB_PLATFORM || 'sqlserver').toLowerCase();
   const isPostgres = platform === 'postgresql' || platform === 'postgres' || platform === 'pg';
   if (isPostgres) {
-    process.env.DB_HOST ??= process.env.PG_HOST ?? 'localhost';
-    process.env.DB_PORT ??= process.env.PG_PORT ?? '5432';
-    process.env.DB_DATABASE ??= process.env.PG_DATABASE;
-    process.env.DB_USERNAME ??= process.env.PG_USERNAME ?? 'postgres';
-    process.env.DB_PASSWORD ??= process.env.PG_PASSWORD ?? '';
+    process.env.DB_PLATFORM = 'postgresql';
+    process.env.DB_HOST = process.env.PG_HOST ?? process.env.DB_HOST ?? 'localhost';
+    process.env.DB_PORT = process.env.PG_PORT ?? process.env.DB_PORT ?? '5432';
+    process.env.DB_DATABASE = process.env.PG_DATABASE ?? process.env.DB_DATABASE;
+    process.env.DB_USERNAME = process.env.PG_USERNAME ?? process.env.DB_USERNAME ?? 'postgres';
+    process.env.DB_PASSWORD = process.env.PG_PASSWORD ?? process.env.DB_PASSWORD ?? '';
+  } else {
+    process.env.DB_PLATFORM = 'sqlserver';
   }
 
   const testingMod = await importPkg('@memberjunction/testing-integration');
@@ -215,7 +218,9 @@ async function main() {
   // Load Common, Tasks, and Referrals server/entity registrations and check bundles.
   await importPkg('@mj-biz-apps/referrals-entities');
   await importPkg('@mj-biz-apps/referrals-entities-server');
-  await importPkg('@mj-biz-apps/referrals-server').then((m) => m.LoadBizAppsReferralsServer?.());
+  await importPkg('@mj-biz-apps/referrals-server').then((m) =>
+    m.LoadBizAppsReferralsServer?.({ disableAutoSweep: true, disableAutoReciprocity: true }),
+  );
   await importPkg('@mj-biz-apps/referrals-actions');
   await importPkg('@mj-biz-apps/referrals-integration-tests');
 

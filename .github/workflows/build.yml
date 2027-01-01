@@ -42,14 +42,21 @@ jobs:
 
       - name: Verify built IntegrationCheckRegistry matches integration.mjs
         working-directory: packages/IntegrationTests
+        env:
+          DB_HOST: localhost
+          DB_DATABASE: verify_registry_noop
+          DB_USERNAME: verify_registry_noop
+          DB_PASSWORD: verify_registry_noop
         run: |
           node --input-type=module -e "
             import assert from 'node:assert/strict';
             import { IntegrationCheckRegistry } from '@memberjunction/testing-integration';
-            import './dist/index.js';
             import { ALL_BUNDLES, ResolveRequests } from '../../test-harnesses/integration.mjs';
             const reg = IntegrationCheckRegistry.Instance;
-            assert.deepEqual([...reg.GetBundleNames()].sort(), [...ALL_BUNDLES].sort());
+            const preExisting = new Set(reg.GetBundleNames());
+            await import('./dist/index.js');
+            const registered = reg.GetBundleNames().filter((b) => !preExisting.has(b));
+            assert.deepEqual([...registered].sort(), [...ALL_BUNDLES].sort());
             const resolved = ResolveRequests(reg, ALL_BUNDLES);
             assert.equal(resolved.error, undefined);
             assert.ok(resolved.plan[0].checks.length >= 5, 'Expected >= 5 RW checks registered');
