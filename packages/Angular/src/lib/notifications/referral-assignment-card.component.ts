@@ -462,9 +462,48 @@ export class ReferralAssignmentCardComponent
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly driver = new ReferralAssignmentCardDriver();
 
-  @Input() public Notification!: NotificationFeedRecord;
-  @Input() public ResolvedBanner: NotificationResolvedBanner | null = null;
-  @Input() public Busy = false;
+  private _notification!: NotificationFeedRecord;
+  private _resolvedBanner: NotificationResolvedBanner | null = null;
+  private _busy = false;
+  private lastNotificationId: string | null = null;
+
+  @Input()
+  public get Notification(): NotificationFeedRecord {
+    return this._notification;
+  }
+  public set Notification(value: NotificationFeedRecord) {
+    const prevId = this.lastNotificationId;
+    const nextId = value?.ID ?? null;
+    this._notification = value;
+    this.lastNotificationId = nextId;
+    if (prevId && nextId && prevId !== nextId) {
+      this.ConflictCheckAttested = false;
+      this.ShowDeclineForm = false;
+      this.DeclineReason = '';
+      this.FlagAsConflict = false;
+      this.ErrorMessage = null;
+      this.LocalResolvedBanner = null;
+    }
+    this.RebuildModel();
+  }
+
+  @Input()
+  public get ResolvedBanner(): NotificationResolvedBanner | null {
+    return this._resolvedBanner;
+  }
+  public set ResolvedBanner(value: NotificationResolvedBanner | null) {
+    this._resolvedBanner = value;
+    this.cdr.markForCheck();
+  }
+
+  @Input()
+  public get Busy(): boolean {
+    return this._busy;
+  }
+  public set Busy(value: boolean) {
+    this._busy = value;
+    this.cdr.markForCheck();
+  }
   /** Optional custom executor override (useful for host wiring or tests). */
   @Input() public ExecuteResponse?: ReferralAssignmentResponseExecutor;
 
