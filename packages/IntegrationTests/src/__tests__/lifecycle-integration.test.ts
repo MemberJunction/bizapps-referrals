@@ -417,7 +417,7 @@ describe('@mj-biz-apps/referrals-integration-tests', () => {
 
     // 3. Pro-3 accepts the cascaded offer
     const acceptOutcome = await CascadeRoutingService.RespondToAssignment(
-      { ReferralAssignmentID: pro3Offer!.ID, Action: 'Accept', Notes: 'Ready to engage.' },
+      { ReferralAssignmentID: pro3Offer!.ID, Action: 'Accept', Notes: 'Ready to engage.', ConflictCheckAttested: true },
       pro3User,
       provider,
     );
@@ -582,7 +582,7 @@ describe('@mj-biz-apps/referrals-integration-tests', () => {
 
     await expect(
       CascadeRoutingService.RespondToAssignment(
-        { ReferralAssignmentID: activeOffer.ID, Action: 'Accept' },
+        { ReferralAssignmentID: activeOffer.ID, Action: 'Accept', ConflictCheckAttested: true },
         pro2Admin,
         provider,
       ),

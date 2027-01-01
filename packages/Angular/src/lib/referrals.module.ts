@@ -18,6 +18,10 @@ import { ReferralsReportGalleryComponent } from './components/report-gallery.com
 import { ReferralsSeekerIntakeComponent } from './components/seeker-intake.component.js';
 import { ReferralsFinderWidgetComponent } from './finder-widget/referrals-finder-widget.component.js';
 import {
+  ReferralAssignmentCardComponent,
+  RegisterReferralAssignmentNotificationCard,
+} from './notifications/referral-assignment-card.component.js';
+import {
   LoadReferralsDashboardWidgetParts,
   ReferralsAnalyticsSnapshotWidgetPartComponent,
   ReferralsCredentialVerificationQueueWidgetPartComponent,
@@ -79,6 +83,7 @@ import {
     ReferralsReportGalleryComponent,
     ReferralsCredentialDirectoryComponent,
     ReferralsFinderWidgetComponent,
+    ReferralAssignmentCardComponent,
     ReferralsPendingOffersWidgetPartComponent,
     ReferralsOpsKpiWidgetPartComponent,
     ReferralsSupplyDemandGapsWidgetPartComponent,
@@ -117,6 +122,7 @@ import {
     ReferralsReportGalleryComponent,
     ReferralsCredentialDirectoryComponent,
     ReferralsFinderWidgetComponent,
+    ReferralAssignmentCardComponent,
     ReferralsPendingOffersWidgetPartComponent,
     ReferralsOpsKpiWidgetPartComponent,
     ReferralsSupplyDemandGapsWidgetPartComponent,
@@ -156,6 +162,8 @@ export function LoadBizAppsReferralsClient(): void {
 
   // Ensures client workspace resources, form panels, and left-rail form components are preserved
   LoadReferralsDashboardWidgetParts();
+  RegisterReferralAssignmentNotificationCard();
+  void ReferralAssignmentCardComponent;
   void ReferralsSeekerIntakeComponent;
   void ReferralsProInboxComponent;
   void ReferralsOpsTelemetryComponent;

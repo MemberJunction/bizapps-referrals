@@ -5,7 +5,7 @@
 
 ![BizApps Referrals Ops Telemetry — International Cheese Federation Showcase](docs/images/readme/01-referrals-ops-telemetry.png)
 
-> **Looking for the full functional & architectural walkthrough?** Read the public **[International Cheese Federation (More Cheese) Showcase Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — covering end-to-end seeker/specialist/ops journeys, conflict-rejection cascades, AI Chief of Staff prompts, GraphQL wire permissions, and the live integration test matrix.
+> **Looking for the full functional & architectural walkthrough?** Read the public **[International Cheese Federation (More Cheese) Showcase Guide (`docs/SHOWCASE_GUIDE.md`)](docs/SHOWCASE_GUIDE.md)** — covering end-to-end seeker/specialist/ops journeys, conflict-rejection cascades, AI Chief of Staff prompts, GraphQL wire permissions, and the live integration test matrix. For Unified Inbox notification types, custom card behavior, and SLA escalation routing, see **[`docs/NOTIFICATIONS.md`](docs/NOTIFICATIONS.md)**.
 
 ---
 

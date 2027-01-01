@@ -42,7 +42,7 @@ export class ReferralsSlaSweepScheduler {
   private static _lastReciprocityRun: ReciprocityRunRecord | null = null;
   private static readonly DEFAULT_INTERVAL_MS = 5 * 60 * 1000;
   private static readonly DEFAULT_RECIPROCITY_INTERVAL_MS = 24 * 60 * 60 * 1000;
-  private static _escalationNotifierKey = 'None';
+  private static _escalationNotifierKey = 'NotificationEngine';
 
   public static get IsRunning(): boolean {
     return this._timer !== null;
@@ -66,7 +66,7 @@ export class ReferralsSlaSweepScheduler {
     intervalMs: number = this.DEFAULT_INTERVAL_MS,
     options?: { escalationNotifierKey?: string; disableAutoReciprocity?: boolean; reciprocityIntervalMs?: number },
   ): void {
-    this._escalationNotifierKey = options?.escalationNotifierKey ?? 'None';
+    this._escalationNotifierKey = options?.escalationNotifierKey ?? 'NotificationEngine';
 
     if (!this._timer) {
       const safeInterval = Math.max(1000, intervalMs);
