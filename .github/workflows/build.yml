@@ -31,11 +31,37 @@ jobs:
         with:
           node-version: 24
 
+      - name: Verify integration harness parity & workflow DAG guard
+        run: node --test test-harnesses/integration.spec.mjs
+
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
       - name: Build all packages
         run: pnpm run build:packages
+
+      - name: Verify built IntegrationCheckRegistry matches integration.mjs
+        working-directory: packages/IntegrationTests
+        env:
+          DB_HOST: localhost
+          DB_DATABASE: verify_registry_noop
+          DB_USERNAME: verify_registry_noop
+          DB_PASSWORD: verify_registry_noop
+        run: |
+          node --input-type=module -e "
+            import assert from 'node:assert/strict';
+            import { IntegrationCheckRegistry } from '@memberjunction/testing-integration';
+            import { ALL_BUNDLES, ResolveRequests } from '../../test-harnesses/integration.mjs';
+            const reg = IntegrationCheckRegistry.Instance;
+            const preExisting = new Set(reg.GetBundleNames());
+            await import('./dist/index.js');
+            const registered = reg.GetBundleNames().filter((b) => !preExisting.has(b));
+            assert.deepEqual([...registered].sort(), [...ALL_BUNDLES].sort());
+            const resolved = ResolveRequests(reg, ALL_BUNDLES);
+            assert.equal(resolved.error, undefined);
+            assert.ok(resolved.plan[0].checks.length >= 5, 'Expected >= 5 RW checks registered');
+            console.log('Verified IntegrationCheckRegistry:', resolved.plan[0].checks.length, 'checks');
+          "
 
       - name: Run tests
         if: ${{ !cancelled() }}
