@@ -53,6 +53,12 @@ jobs:
         ports:
           - 1433:1433
     steps:
+      - name: Free disk space on runner
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/lib/node_modules
+          df -h /
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -140,6 +146,32 @@ jobs:
           node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsReferrals --dir ./migrations
           node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
           (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+          # Ensure the Owner context user holds the Administrator role so coordinator-gated
+          # escalation lifecycle checks (RW4) pass cleanly on a fresh CI database.
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const pool = await new sql.ConnectionPool({
+              server: 'localhost', port: 1433, database: 'bizapps_referrals_it',
+              user: 'sa', password: 'VeryStr0ngP@ssw0rd',
+              options: { encrypt: true, trustServerCertificate: true },
+            }).connect();
+            await pool.request().query(\`
+              DECLARE @roleId UNIQUEIDENTIFIER = (SELECT TOP 1 ID FROM __mj.[Role] WHERE Name = N'Administrator');
+              IF @roleId IS NULL
+              BEGIN
+                SET @roleId = NEWID();
+                INSERT INTO __mj.[Role] (ID, Name, Description) VALUES (@roleId, N'Administrator', N'System Administrator');
+              END
+              INSERT INTO __mj.[UserRole] (ID, UserID, RoleID)
+              SELECT NEWID(), u.ID, @roleId
+              FROM __mj.[User] u
+              WHERE LOWER(LTRIM(RTRIM(u.Type))) = N'owner'
+                AND NOT EXISTS (SELECT 1 FROM __mj.[UserRole] ur WHERE ur.UserID = u.ID AND ur.RoleID = @roleId);
+            \`);
+            await pool.close();
+          "
 
       - name: Run BizApps Referrals integration suite (SQL Server)
         run: node test-harnesses/integration.mjs
@@ -185,6 +217,12 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
+      - name: Free disk space on runner
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/lib/node_modules
+          df -h /
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -440,6 +478,25 @@ jobs:
           SQL
           node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
           (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+          # Ensure the Owner context user holds the Administrator role so coordinator-gated
+          # escalation lifecycle checks (RW4) pass cleanly on a fresh CI database.
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            v_role_id uuid;
+          BEGIN
+            SELECT "ID" INTO v_role_id FROM "__mj"."Role" WHERE "Name" = 'Administrator' LIMIT 1;
+            IF v_role_id IS NULL THEN
+              v_role_id := gen_random_uuid();
+              INSERT INTO "__mj"."Role" ("ID", "Name", "Description") VALUES (v_role_id, 'Administrator', 'System Administrator');
+            END IF;
+            INSERT INTO "__mj"."UserRole" ("ID", "UserID", "RoleID")
+            SELECT gen_random_uuid(), u."ID", v_role_id
+            FROM "__mj"."User" u
+            WHERE LOWER(TRIM(u."Type")) = 'owner'
+              AND NOT EXISTS (SELECT 1 FROM "__mj"."UserRole" ur WHERE ur."UserID" = u."ID" AND ur."RoleID" = v_role_id);
+          END $$;
+          SQL
 
       - name: Run BizApps Referrals integration suite (PostgreSQL)
         run: node test-harnesses/integration.mjs

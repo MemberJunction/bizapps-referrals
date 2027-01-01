@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ResolveRequests } from './integration.mjs';
+import { ResolveRequests, ResolveWorkspacePackage } from './integration.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, '..');
@@ -58,6 +58,12 @@ test('bizapps-referrals integration.mjs: ResolveRequests uses real GetBundle/Get
   assert.match(src, /BootstrapIntegrationServer/);
   assert.match(src, /GetLifecycle/);
   assert.match(src, /IsCheckSkip/);
+});
+
+test('bizapps-referrals integration.mjs: ResolveWorkspacePackage locates private integration-tests package without node_modules symlink', () => {
+  const entry = ResolveWorkspacePackage('@mj-biz-apps/referrals-integration-tests', REPO_ROOT);
+  assert.equal(entry, join(REPO_ROOT, 'packages', 'IntegrationTests', 'dist', 'index.js'));
+  assert.equal(ResolveWorkspacePackage('@mj-biz-apps/does-not-exist', REPO_ROOT), null);
 });
 
 test('bizapps-referrals integration.mjs: invalid --shard and conflicting args exit 2 cleanly', () => {

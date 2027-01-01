@@ -14,7 +14,7 @@
  *   node test-harnesses/integration.mjs --list          # emit JSON execution plan (zero external deps)
  *   node test-harnesses/integration.mjs referrals-world.RW1
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -140,6 +140,54 @@ function loadEnvIfNeeded() {
   }
 }
 
+function resolvePackageEntry(pkgDir, pkgJson) {
+  const dotExport = typeof pkgJson.exports === 'string'
+    ? pkgJson.exports
+    : pkgJson.exports?.['.'];
+  const relEntry = typeof dotExport === 'string'
+    ? dotExport
+    : (dotExport?.import ?? dotExport?.default ?? pkgJson.main ?? 'dist/index.js');
+  return path.resolve(pkgDir, relEntry);
+}
+
+/**
+ * Resolves a workspace package (such as private `@mj-biz-apps/referrals-integration-tests`
+ * or sibling `@mj-biz-apps/*` packages) directly from `packages/<dir>/package.json` when
+ * pnpm's strict `node_modules` tree does not link a leaf package into another package.
+ */
+export function ResolveWorkspacePackage(name, repoRoot = REPO_ROOT) {
+  const workspaceRoots = [
+    path.join(repoRoot, 'packages'),
+    path.resolve(repoRoot, '..', 'bizapps-common', 'packages'),
+    path.resolve(repoRoot, '..', 'bizapps-tasks', 'packages'),
+    path.resolve(repoRoot, '..', 'MJ', 'packages'),
+  ];
+  for (const packagesDir of workspaceRoots) {
+    if (!existsSync(packagesDir)) continue;
+    let entries;
+    try {
+      entries = readdirSync(packagesDir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const pkgDir = path.join(packagesDir, entry.name);
+      const pkgJsonPath = path.join(pkgDir, 'package.json');
+      if (!existsSync(pkgJsonPath)) continue;
+      try {
+        const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf8'));
+        if (pkgJson.name === name) {
+          return resolvePackageEntry(pkgDir, pkgJson);
+        }
+      } catch {
+        /* ignore malformed package.json */
+      }
+    }
+  }
+  return null;
+}
+
 function resolvePkg(name) {
   const req = createRequire(import.meta.url);
   for (const base of [
@@ -155,6 +203,10 @@ function resolvePkg(name) {
     } catch {
       /* try next */
     }
+  }
+  const workspaceEntry = ResolveWorkspacePackage(name);
+  if (workspaceEntry && existsSync(workspaceEntry)) {
+    return workspaceEntry;
   }
   throw new Error(`Unable to resolve package '${name}'. Build the joined workspace first.`);
 }
