@@ -186,6 +186,17 @@
             "IsRequired": false,
             "Description": "Optional structured reason when declining or conflict-rejecting."
           }
+        },
+        {
+          "fields": {
+            "ActionID": "@parent:ID",
+            "Name": "ConflictCheckAttested",
+            "Type": "Input",
+            "ValueType": "Scalar",
+            "IsArray": false,
+            "IsRequired": false,
+            "Description": "Boolean attestation confirming the professional reviewed conflict check parties before accepting."
+          }
         }
       ]
     },
@@ -789,8 +800,8 @@
             "ValueType": "Scalar",
             "IsArray": false,
             "IsRequired": false,
-            "DefaultValue": "None",
-            "Description": "Escalation notifier to invoke: None or BizAppsTasks."
+            "DefaultValue": "NotificationEngine",
+            "Description": "Escalation notifier to invoke: NotificationEngine, None, or BizAppsTasks (legacy alias routing through NotificationEngine)."
           }
         }
       ]

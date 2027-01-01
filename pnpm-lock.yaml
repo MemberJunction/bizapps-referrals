@@ -144,6 +144,9 @@ importers:
       '@memberjunction/ng-link-directives':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(d88ad025219a5823cf884ade634be225)
+      '@memberjunction/ng-notifications':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(@angular/common@21.1.3(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.1.3(@angular/compiler@21.1.3)(rxjs@7.8.2)(zone.js@0.16.3))(ws@8.23.0)
       '@memberjunction/ng-shared':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(d88ad025219a5823cf884ade634be225)
@@ -187,6 +190,9 @@ importers:
       '@memberjunction/global':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4
+      '@memberjunction/notifications':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(@aws-sdk/credential-provider-node@3.973.1)(@modelcontextprotocol/sdk@1.32.2(zod@3.25.76))(@smithy/signature-v4@5.7.6)(@types/node@26.6.6)(axios@1.21.1)(chokidar@3.6.0)(encoding@0.1.14)(typescript@5.9.3)(ws@8.23.0)(zod@3.25.76)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -234,6 +240,9 @@ importers:
       '@memberjunction/global':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4
+      '@memberjunction/notifications':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(@aws-sdk/credential-provider-node@3.973.1)(@modelcontextprotocol/sdk@1.32.2(zod@3.25.76))(@smithy/signature-v4@5.7.6)(@types/node@26.6.6)(axios@1.21.1)(chokidar@3.6.0)(encoding@0.1.14)(typescript@5.9.3)(ws@8.23.0)(zod@3.25.76)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -320,6 +329,9 @@ importers:
       '@memberjunction/global':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4
+      '@memberjunction/notifications':
+        specifier: 6.3.0-edge.4
+        version: 6.3.0-edge.4(@aws-sdk/credential-provider-node@3.973.1)(@modelcontextprotocol/sdk@1.32.2(zod@3.25.76))(@smithy/signature-v4@5.7.6)(@types/node@22.20.5)(axios@1.21.1)(chokidar@3.6.0)(encoding@0.1.14)(typescript@5.9.3)(ws@8.23.0)(zod@3.25.76)
       '@memberjunction/server':
         specifier: 6.3.0-edge.4
         version: 6.3.0-edge.4(cde3c7d342165179621bd98dde1e6996)
@@ -9264,13 +9276,13 @@ snapshots:
 
   '@aws-sdk/client-kms@3.1173.0':
     dependencies:
-      '@aws-sdk/core': 3.981.0
-      '@aws-sdk/credential-provider-node': 3.972.97
-      '@aws-sdk/types': 3.975.1
-      '@smithy/core': 3.41.0
+      '@aws-sdk/core': 3.982.1
+      '@aws-sdk/credential-provider-node': 3.973.1
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.43.2
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.20.0
+      '@smithy/types': 4.21.0
       tslib: 2.9.1
     optional: true
 
@@ -11048,41 +11060,7 @@ snapshots:
       - canvas
     optional: true
 
-  '@hyperframes/core@0.8.134(@types/node@24.10.11)':
-    dependencies:
-      '@chenglou/pretext': 0.0.5
-      '@hyperframes/lint': 0.8.134
-      '@hyperframes/parsers': 0.8.134
-      '@hyperframes/studio-server': 0.8.134(@types/node@24.10.11)
-      bpm-detective: 2.0.5
-      linkedom: 0.18.15
-      postcss: 8.5.33
-      wawoff2: 2.0.1
-    optionalDependencies:
-      esbuild: 0.25.12
-    transitivePeerDependencies:
-      - '@types/node'
-      - canvas
-    optional: true
-
-  '@hyperframes/core@0.8.134(@types/node@26.6.6)':
-    dependencies:
-      '@chenglou/pretext': 0.0.5
-      '@hyperframes/lint': 0.8.134
-      '@hyperframes/parsers': 0.8.134
-      '@hyperframes/studio-server': 0.8.134(@types/node@26.6.6)
-      bpm-detective: 2.0.5
-      linkedom: 0.18.15
-      postcss: 8.5.33
-      wawoff2: 2.0.1
-    optionalDependencies:
-      esbuild: 0.25.12
-    transitivePeerDependencies:
-      - '@types/node'
-      - canvas
-    optional: true
-
-  '@hyperframes/engine@0.8.134(@types/node@22.20.5)':
+  '@hyperframes/engine@0.8.134':
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.19)
       '@hyperframes/core': 0.8.134(@types/node@22.20.5)
@@ -11092,43 +11070,6 @@ snapshots:
       puppeteer: 25.18.1
       puppeteer-core: 25.18.1
     transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - canvas
-      - proxy-agent
-      - utf-8-validate
-      - yauzl
-    optional: true
-
-  '@hyperframes/engine@0.8.134(@types/node@24.10.11)':
-    dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.19)
-      '@hyperframes/core': 0.8.134(@types/node@24.10.11)
-      '@hyperframes/parsers': 0.8.134
-      hono: 4.13.19
-      linkedom: 0.18.15
-      puppeteer: 25.18.1
-      puppeteer-core: 25.18.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - canvas
-      - proxy-agent
-      - utf-8-validate
-      - yauzl
-    optional: true
-
-  '@hyperframes/engine@0.8.134(@types/node@26.6.6)':
-    dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.19)
-      '@hyperframes/core': 0.8.134(@types/node@26.6.6)
-      '@hyperframes/parsers': 0.8.134
-      hono: 4.13.19
-      linkedom: 0.18.15
-      puppeteer: 25.18.1
-      puppeteer-core: 25.18.1
-    transitivePeerDependencies:
-      - '@types/node'
       - bufferutil
       - canvas
       - proxy-agent
@@ -11165,7 +11106,7 @@ snapshots:
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.19)
       '@hyperframes/core': 0.8.134(@types/node@22.20.5)
-      '@hyperframes/engine': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/studio-server': 0.8.134(@types/node@22.20.5)
@@ -11186,8 +11127,8 @@ snapshots:
   '@hyperframes/producer@0.8.134(@types/node@24.10.11)':
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.19)
-      '@hyperframes/core': 0.8.134(@types/node@24.10.11)
-      '@hyperframes/engine': 0.8.134(@types/node@24.10.11)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/studio-server': 0.8.134(@types/node@24.10.11)
@@ -11208,8 +11149,8 @@ snapshots:
   '@hyperframes/producer@0.8.134(@types/node@26.6.6)':
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.19)
-      '@hyperframes/core': 0.8.134(@types/node@26.6.6)
-      '@hyperframes/engine': 0.8.134(@types/node@26.6.6)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/studio-server': 0.8.134(@types/node@26.6.6)
@@ -11243,7 +11184,7 @@ snapshots:
 
   '@hyperframes/studio-server@0.8.134(@types/node@24.10.11)':
     dependencies:
-      '@hyperframes/core': 0.8.134(@types/node@24.10.11)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
       '@hyperframes/parsers': 0.8.134
       hono: 4.13.19
       linkedom: 0.18.15
@@ -11257,7 +11198,7 @@ snapshots:
 
   '@hyperframes/studio-server@0.8.134(@types/node@26.6.6)':
     dependencies:
-      '@hyperframes/core': 0.8.134(@types/node@26.6.6)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
       '@hyperframes/parsers': 0.8.134
       hono: 4.13.19
       linkedom: 0.18.15
@@ -20848,7 +20789,7 @@ snapshots:
   '@memberjunction/video-studio-render-worker@6.3.0-edge.4(@types/node@22.20.5)':
     dependencies:
       '@hyperframes/core': 0.8.134(@types/node@22.20.5)
-      '@hyperframes/engine': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/producer': 0.8.134(@types/node@22.20.5)
@@ -20867,8 +20808,8 @@ snapshots:
 
   '@memberjunction/video-studio-render-worker@6.3.0-edge.4(@types/node@24.10.11)':
     dependencies:
-      '@hyperframes/core': 0.8.134(@types/node@24.10.11)
-      '@hyperframes/engine': 0.8.134(@types/node@24.10.11)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/producer': 0.8.134(@types/node@24.10.11)
@@ -20887,8 +20828,8 @@ snapshots:
 
   '@memberjunction/video-studio-render-worker@6.3.0-edge.4(@types/node@26.6.6)':
     dependencies:
-      '@hyperframes/core': 0.8.134(@types/node@26.6.6)
-      '@hyperframes/engine': 0.8.134(@types/node@26.6.6)
+      '@hyperframes/core': 0.8.134(@types/node@22.20.5)
+      '@hyperframes/engine': 0.8.134
       '@hyperframes/lint': 0.8.134
       '@hyperframes/parsers': 0.8.134
       '@hyperframes/producer': 0.8.134(@types/node@26.6.6)

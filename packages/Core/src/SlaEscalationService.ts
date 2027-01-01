@@ -11,6 +11,11 @@ import { IsCoordinatorOrAdmin, ResolvePersonIdForUser } from './CredentialVerifi
 import { CapacityReadinessService } from './CapacityReadinessService.js';
 import { ReferralTelemetry } from './ReferralTelemetry.js';
 import {
+  REFERRALS_NOTIFICATION_TYPES,
+  REFERRALS_NOTIFICATION_TYPE_IDS,
+  ReferralsNotificationService,
+} from './notifications/ReferralsNotificationService.js';
+import {
   AssertValidUUID,
   AuthorizationError,
   InvalidLifecycleStateError,
@@ -54,6 +59,7 @@ export interface EscalationNotifyResult {
   Success: boolean;
   Skipped?: boolean;
   LinkedTaskID?: string | null;
+  NotifiedUserCount?: number;
   Message?: string;
 }
 
@@ -83,129 +89,96 @@ export class NoneEscalationNotifier extends BaseEscalationNotifier {
   }
 }
 
-interface TaskEntityShape {
-  SchemaName: string;
-  BaseTable: string;
-  Fields?: ReadonlyArray<{ Name: string }>;
-}
+/**
+ * Unified Inbox escalation notifier.
+ *
+ * Routes `Referrals: SLA Escalation` notifications to all active Referral Coordinators
+ * and Administrators through MemberJunction's `NotificationEngine` (never bypassing
+ * notifications with raw SQL Task inserts).
+ */
+@RegisterClass(BaseEscalationNotifier, 'NotificationEngine')
+export class NotificationEngineEscalationNotifier extends BaseEscalationNotifier {
+  public readonly NotifierKey = 'NotificationEngine';
 
-type SqlParamValue = string | number | boolean | Date | null | undefined;
+  public override async Notify(
+    escalation: ReferralEscalationEntity,
+    context: EscalationNotifyContext,
+  ): Promise<EscalationNotifyResult> {
+    if (!context.provider) {
+      return {
+        Success: false,
+        Skipped: true,
+        LinkedTaskID: null,
+        NotifiedUserCount: 0,
+        Message: 'No metadata provider available to resolve escalation notification recipients.',
+      };
+    }
 
-interface SqlCapableProvider {
-  ExecuteSQL<T = Record<string, SqlParamValue>>(
-    sql: string,
-    params?: SqlParamValue[],
-    options?: { description?: string },
-    user?: UserInfo,
-  ): Promise<T[]>;
-  PlatformKey?: string;
-}
+    try {
+      const batch = await ReferralsNotificationService.NotifySlaEscalation({
+        escalation,
+        request: context.request,
+        contextUser: context.contextUser,
+        provider: context.provider,
+      });
 
-function hasSqlSupport(provider: object | null | undefined): provider is SqlCapableProvider {
-  return (
-    typeof provider === 'object' &&
-    provider !== null &&
-    'ExecuteSQL' in provider &&
-    typeof (provider as SqlCapableProvider).ExecuteSQL === 'function'
-  );
+      if (batch.RecipientCount === 0) {
+        return {
+          Success: false,
+          Skipped: true,
+          LinkedTaskID: null,
+          NotifiedUserCount: 0,
+          Message: 'No active Referral Coordinator or Administrator recipients found for SLA escalation notification.',
+        };
+      }
+
+      if (batch.SentCount === 0) {
+        return {
+          Success: false,
+          Skipped: false,
+          LinkedTaskID: null,
+          NotifiedUserCount: 0,
+          Message: `Failed to deliver 'Referrals: SLA Escalation' notification to ${batch.RecipientCount} recipient(s).`,
+        };
+      }
+
+      return {
+        Success: true,
+        Skipped: false,
+        LinkedTaskID: null,
+        NotifiedUserCount: batch.SentCount,
+        Message: `Sent 'Referrals: SLA Escalation' via NotificationEngine to ${batch.SentCount}/${batch.RecipientCount} coordinator/admin recipient(s).`,
+      };
+    } catch (err) {
+      return {
+        Success: false,
+        Skipped: false,
+        LinkedTaskID: null,
+        NotifiedUserCount: 0,
+        Message: err instanceof Error ? err.message : String(err),
+      };
+    }
+  }
 }
 
 /**
- * Optional runtime bridge to the BizApps Tasks `MJ_BizApps_Tasks: Tasks` entity when
- * installed in the host workspace. Discovers the entity and a usable TaskType purely
- * via `provider.Entities` metadata and raw parameterized SQL (never a static or
- * dynamic import of `@mj-biz-apps/tasks-*`, and never a strongly-typed subclass we
- * don't own). Fails soft (Skipped) when the Tasks app isn't installed, the entity
- * lacks a usable shape, or the provider doesn't support direct SQL execution.
+ * Backward-compatible alias for legacy callers configured with `notifierKey = 'BizAppsTasks'`.
+ *
+ * Replaces the legacy raw-SQL unassigned Task INSERT (which bypassed `TaskNotificationHandler`
+ * and caused silent drops or duplicate alerts) by delegating directly to
+ * {@link NotificationEngineEscalationNotifier}. Zero raw SQL Task writes are performed.
  */
 @RegisterClass(BaseEscalationNotifier, 'BizAppsTasks')
 export class BizAppsTasksEscalationNotifier extends BaseEscalationNotifier {
   public readonly NotifierKey = 'BizAppsTasks';
 
-  private findTaskEntity(provider?: IMetadataProvider): TaskEntityShape | null {
-    const entities = provider?.Entities ?? [];
-    const match = entities.find((e) => e.Name === 'MJ_BizApps_Tasks: Tasks');
-    if (!match) {
-      return null;
-    }
-    return { SchemaName: match.SchemaName, BaseTable: match.BaseTable, Fields: match.Fields };
-  }
+  private readonly delegate = new NotificationEngineEscalationNotifier();
 
-  private hasField(entity: TaskEntityShape, fieldName: string): boolean {
-    return (entity.Fields ?? []).some((f) => f.Name === fieldName);
-  }
-
-  public override Notify(
+  public override async Notify(
     escalation: ReferralEscalationEntity,
     context: EscalationNotifyContext,
   ): Promise<EscalationNotifyResult> {
-    return this.NotifyInternal(escalation, context);
-  }
-
-  private async NotifyInternal(
-    escalation: ReferralEscalationEntity,
-    context: EscalationNotifyContext,
-  ): Promise<EscalationNotifyResult> {
-    const dp = context.provider;
-    const taskEntity = this.findTaskEntity(dp);
-    if (!taskEntity || !dp) {
-      return { Success: false, Skipped: true, LinkedTaskID: null, Message: 'BizApps Tasks package is not installed in this environment.' };
-    }
-
-    if (!hasSqlSupport(dp)) {
-      return { Success: false, Skipped: true, LinkedTaskID: null, Message: 'Current provider does not support direct SQL execution for Task creation.' };
-    }
-    const sqlProvider = dp;
-
-    if (!this.hasField(taskEntity, 'Name') || !this.hasField(taskEntity, 'TypeID')) {
-      return { Success: false, Skipped: true, LinkedTaskID: null, Message: `Entity '${taskEntity.SchemaName}.${taskEntity.BaseTable}' lacks required Name/TypeID fields for safe bridging.` };
-    }
-
-    const rv = new RunView(dp);
-    const typeRes = await rv.RunView<{ ID: string }>(
-      { EntityName: 'MJ_BizApps_Tasks: Task Types', ResultType: 'simple', MaxRows: 1 },
-      context.contextUser,
-    );
-    const taskTypeId = typeRes.Success && typeRes.Results.length > 0 ? typeRes.Results[0].ID : null;
-    if (!taskTypeId) {
-      return { Success: false, Skipped: true, LinkedTaskID: null, Message: 'No TaskType available to assign to the escalation Task.' };
-    }
-
-    const priority = escalation.EscalationLevel >= 2 ? 'Critical' : escalation.EscalationLevel === 1 ? 'High' : 'Medium';
-    const dueAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    const name = `Referral ${context.request.RequestNumber} escalation: ${escalation.TriggerType}`;
-    const description = escalation.Notes ?? `Escalation Level ${escalation.EscalationLevel} (${escalation.TriggerType}) raised for ReferralRequest ${context.request.RequestNumber}.`;
-
-    const isPostgres = sqlProvider.PlatformKey === 'postgresql';
-    const schema = taskEntity.SchemaName;
-    const table = taskEntity.BaseTable;
-    const insertSql = isPostgres
-      ? `INSERT INTO "${schema}"."${table}" ("Name", "Description", "TypeID", "Status", "Priority", "DueAt") VALUES ($1, $2, $3, 'Open', $4, $5) RETURNING "ID"`
-      : `DECLARE @Inserted TABLE ([ID] UNIQUEIDENTIFIER);
-         INSERT INTO [${schema}].[${table}] ([Name], [Description], [TypeID], [Status], [Priority], [DueAt])
-         OUTPUT INSERTED.[ID] INTO @Inserted ([ID])
-         VALUES (@p0, @p1, @p2, N'Open', @p3, @p4);
-         SELECT [ID] FROM @Inserted;`;
-
-    try {
-      const rows = await sqlProvider.ExecuteSQL<{ ID: string }>(
-        insertSql,
-        [name, description, taskTypeId, priority, dueAt],
-        { description: 'Create escalation notification Task (BizAppsTasksEscalationNotifier)' },
-        context.contextUser,
-      );
-      const newTaskId = rows.length > 0 ? rows[0].ID : null;
-      if (!newTaskId) {
-        return { Success: false, LinkedTaskID: null, Message: 'Task INSERT returned no ID.' };
-      }
-      return { Success: true, LinkedTaskID: newTaskId, Message: `Created Task '${newTaskId}' for escalation.` };
-    } catch (err) {
-      return {
-        Success: false,
-        LinkedTaskID: null,
-        Message: err instanceof Error ? err.message : String(err),
-      };
-    }
+    return this.delegate.Notify(escalation, context);
   }
 }
 
@@ -226,7 +199,7 @@ export class SlaEscalationService {
     asOf: Date,
     contextUser: UserInfo,
     provider?: IMetadataProvider & IRunViewProvider,
-    notifierKey: string = 'None',
+    notifierKey: string = 'NotificationEngine',
   ): Promise<EscalationEvaluationResult> {
     const dp = provider;
     if (!dp) {
@@ -373,6 +346,11 @@ export class SlaEscalationService {
    * (max across open escalations) and `LastEscalatedAt`, then invokes the configured
    * notifier *after* persistence; a notifier failure is logged and never rolls back
    * the escalation itself.
+   *
+   * Defaults `notifierKey` to `'None'` so callers running inside an uncommitted DB
+   * transaction (such as `CascadeRoutingService`) do not emit external notifications
+   * before commit; post-commit callers pass `'NotificationEngine'` or invoke
+   * {@link NotifyEscalation} after transaction commit.
    */
   public static async RaiseEscalation(
     input: RaiseEscalationInput,
@@ -554,10 +532,22 @@ export class SlaEscalationService {
     if (notes) {
       escalation.ResolutionNotes = notes;
     }
-    const saved = await escalation.Save();
+    const saved = await ReferralsNotificationService.WithManagedScope('escalation', escalation.ID, () =>
+      escalation.Save(),
+    );
     if (!saved) {
       throw new PersistenceError(`Failed to save ReferralEscalation '${validId}' transition to '${nextStatus}'.`);
     }
+
+    await ReferralsNotificationService.StampNotificationsActionCompleted(
+      {
+        resourceRecordId: escalation.ID,
+        notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.SLA_ESCALATION,
+        notificationTypeName: REFERRALS_NOTIFICATION_TYPES.SLA_ESCALATION,
+      },
+      contextUser,
+      provider,
+    );
 
     let requestEscalationLevelReset = false;
     {
@@ -590,6 +580,51 @@ export class SlaEscalationService {
     }
 
     return { ReferralEscalationID: escalation.ID, Status: escalation.Status, RequestEscalationLevelReset: requestEscalationLevelReset };
+  }
+
+  /**
+   * Post-commit notification helper for callers that raise a `ReferralEscalation` inside a
+   * database transaction (with `notifierKey = 'None'`) and dispatch Unified Inbox alerts only
+   * after the transaction commits.
+   */
+  public static async NotifyEscalation(
+    referralEscalationId: string,
+    contextUser: UserInfo,
+    provider: IMetadataProvider & IRunViewProvider,
+    notifierKey: string = 'NotificationEngine',
+  ): Promise<EscalationNotifyResult> {
+    if (notifierKey === 'None') {
+      return { Success: true, Skipped: true, LinkedTaskID: null, NotifiedUserCount: 0, Message: 'No-op notifier.' };
+    }
+    try {
+      const validEscId = AssertValidUUID(referralEscalationId, 'ReferralEscalationID');
+      const deliveryUser = ReferralsNotificationService.ResolveDeliveryUser(contextUser);
+      const escalation = await provider.GetEntityObject<ReferralEscalationEntity>(
+        'MJ_BizApps_Referrals: Referral Escalations',
+        deliveryUser,
+      );
+      if (!(await escalation.Load(validEscId))) {
+        return { Success: false, Skipped: true, LinkedTaskID: null, NotifiedUserCount: 0, Message: `ReferralEscalation '${validEscId}' not found.` };
+      }
+      const request = await provider.GetEntityObject<ReferralRequestEntity>(
+        'MJ_BizApps_Referrals: Referral Requests',
+        deliveryUser,
+      );
+      if (!(await request.Load(AssertValidUUID(escalation.ReferralRequestID, 'ReferralRequestID')))) {
+        return { Success: false, Skipped: true, LinkedTaskID: null, NotifiedUserCount: 0, Message: `ReferralRequest '${escalation.ReferralRequestID}' not found.` };
+      }
+      const notifier = resolveNotifier(notifierKey);
+      return await notifier.Notify(escalation, { request, contextUser, provider });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      ReferralTelemetry.RecordOperation({
+        Operation: 'EscalationNotifyFailed',
+        ElapsedMs: 0,
+        UserID: contextUser.ID,
+        Metrics: { notifierKey, message },
+      });
+      return { Success: false, Skipped: false, LinkedTaskID: null, NotifiedUserCount: 0, Message: message };
+    }
   }
 
   public static async AcknowledgeEscalation(

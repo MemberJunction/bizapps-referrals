@@ -118,7 +118,7 @@ export class EvaluateEscalationsOperation extends BaseRemotableOperation<
         asOf,
         user,
         requireProvider(resolveProvider(provider, context)),
-        input?.NotifierKey ?? 'None',
+        input?.NotifierKey ?? 'NotificationEngine',
       );
     } catch (error) {
       outcome = 'error';
@@ -141,7 +141,7 @@ export class EvaluateEscalationsAction extends BaseAction {
         asOf,
         params.ContextUser,
         requireProvider(resolveActionProvider()),
-        getStringParam(params, 'NotifierKey') ?? 'None',
+        getStringParam(params, 'NotifierKey') ?? 'NotificationEngine',
       );
       return { Success: true, ResultCode: 'SUCCESS', Message: JSON.stringify(result) };
     } catch (error) {

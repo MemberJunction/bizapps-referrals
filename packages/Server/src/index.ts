@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Metadata, UserInfo } from '@memberjunction/core';
 import { UserCache } from '@memberjunction/sqlserver-dataprovider';
+import { ReferralsNotificationService } from '@mj-biz-apps/referrals-core';
 import { ReferralsEngineBase } from '@mj-biz-apps/referrals-entities';
 import { LoadReferralsServerEntities } from '@mj-biz-apps/referrals-entities-server';
 import { LoadReferralsActions } from '@mj-biz-apps/referrals-actions';
@@ -34,8 +35,9 @@ export interface LoadBizAppsReferralsServerOptions {
   disableAutoSweep?: boolean;
   /**
    * Key for the `BaseEscalationNotifier` @RegisterClass implementation to notify on new
-   * escalations. Defaults to `'BizAppsTasks'`; falls back to `'None'` if that notifier
-   * is not resolvable (e.g. the sibling BizApps Tasks app isn't installed in this tenant).
+   * escalations. Defaults to `'NotificationEngine'` (routes `Referrals: SLA Escalation`
+   * through MemberJunction's Unified Inbox). Legacy `'BizAppsTasks'` also delegates to
+   * `'NotificationEngine'`.
    */
   escalationNotifierKey?: string;
   /** Disables the daily automatic ReciprocitySnapshot recompute pass. */
@@ -85,6 +87,9 @@ function registerShutdownHooks(): void {
 export function LoadBizAppsReferralsServer(options?: LoadBizAppsReferralsServerOptions): void {
   LoadReferralsServerEntities();
   LoadReferralsActions();
+  // Register server system-user resolver so cross-user recipient lookups, Unified Inbox
+  // delivery, and multi-recipient ActionCompletedAt stamping run with server privileges.
+  ReferralsNotificationService.SetSystemUserResolver(() => resolveSystemUser(options?.contextUser));
   // Preserve side-effect @RegisterClass / @RegisterForStartup registrations
   void ReferralsEngineBase;
   void ReferralLifecycleProbe;
@@ -92,7 +97,7 @@ export function LoadBizAppsReferralsServer(options?: LoadBizAppsReferralsServerO
   if (!options?.disableAutoSweep) {
     registerShutdownHooks();
     ReferralsSlaSweepScheduler.Start(() => resolveSystemUser(options?.contextUser), options?.sweepIntervalMs, {
-      escalationNotifierKey: options?.escalationNotifierKey ?? 'BizAppsTasks',
+      escalationNotifierKey: options?.escalationNotifierKey ?? 'NotificationEngine',
       disableAutoReciprocity: options?.disableAutoReciprocity,
       reciprocityIntervalMs: options?.reciprocityIntervalMs,
     });

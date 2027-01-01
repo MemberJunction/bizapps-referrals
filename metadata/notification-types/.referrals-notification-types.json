@@ -1,0 +1,63 @@
+[
+  {
+    "fields": {
+      "Name": "Referrals: Assignment Offered",
+      "Description": "Sent to a matched professional when a referral assignment is offered for conflict review and acceptance within the tier SLA window.",
+      "DefaultInApp": true,
+      "DefaultEmail": true,
+      "DefaultSMS": false,
+      "AllowUserPreference": true,
+      "Icon": "fa-user-tie",
+      "Color": "#0076B6",
+      "AutoExpireDays": 30,
+      "Priority": 5,
+      "DefaultPriority": "High",
+      "DefaultNeedsAction": true,
+      "CardDriverClass": "ReferralAssignmentCard",
+      "WrapInBrandKit": true
+    },
+    "primaryKey": {
+      "ID": "E4A10001-4B20-4C10-8A01-100000000001"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Referrals: SLA Escalation",
+      "Description": "Sent to referral coordinators and administrators when a referral assignment crosses its SLA warning threshold, breaches SLA, exhausts its cascade, or an urgent request remains unassigned.",
+      "DefaultInApp": true,
+      "DefaultEmail": true,
+      "DefaultSMS": false,
+      "AllowUserPreference": true,
+      "Icon": "fa-triangle-exclamation",
+      "Color": "#C62828",
+      "AutoExpireDays": 30,
+      "Priority": 5,
+      "DefaultPriority": "High",
+      "DefaultNeedsAction": true,
+      "WrapInBrandKit": true
+    },
+    "primaryKey": {
+      "ID": "E4A10002-4B20-4C10-8A02-100000000002"
+    }
+  },
+  {
+    "fields": {
+      "Name": "Referrals: Outcome & Feedback Recorded",
+      "Description": "Sent to the referring professional and referral coordinators when a referral outcome or participant feedback is recorded.",
+      "DefaultInApp": true,
+      "DefaultEmail": false,
+      "DefaultSMS": false,
+      "AllowUserPreference": true,
+      "Icon": "fa-star",
+      "Color": "#2E7D32",
+      "AutoExpireDays": 30,
+      "Priority": 20,
+      "DefaultPriority": "Low",
+      "DefaultNeedsAction": false,
+      "WrapInBrandKit": true
+    },
+    "primaryKey": {
+      "ID": "E4A10003-4B20-4C10-8A03-100000000003"
+    }
+  }
+]
