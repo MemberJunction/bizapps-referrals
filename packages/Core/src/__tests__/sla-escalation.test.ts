@@ -1,12 +1,22 @@
-import { describe, expect, it } from 'vitest';
-import { IMetadataProvider, IRunViewProvider, RunViewParams, RunViewResult, UserInfo } from '@memberjunction/core';
+import { afterEach, describe, expect, it } from 'vitest';
+import { BaseEntity, IMetadataProvider, IRunViewProvider, RunViewParams, RunViewResult, UserInfo } from '@memberjunction/core';
 import type {
   ReferralAssignmentEntity,
   ReferralEscalationEntity,
   ReferralRequestEntity,
   ReferralTierEntity,
 } from '@mj-biz-apps/referrals-entities';
-import { AuthorizationError, BizAppsTasksEscalationNotifier, InvalidLifecycleStateError, SlaEscalationService } from '../index.js';
+import {
+  AuthorizationError,
+  BaseReferralsNotificationTransport,
+  BizAppsTasksEscalationNotifier,
+  InvalidLifecycleStateError,
+  NotificationEngineEscalationNotifier,
+  REFERRALS_NOTIFICATION_TYPES,
+  ReferralsNotificationService,
+  SendReferralsNotificationParams,
+  SlaEscalationService,
+} from '../index.js';
 
 const TIER_ID = '10000000-0000-4000-8000-000000000001';
 const REQ_1_ID = '20000000-0000-4000-8000-000000000001';
@@ -484,72 +494,243 @@ describe('SlaEscalationService', () => {
     expect(result.RequestEscalationLevelReset).toBe(false);
     expect(store.requests.get(REQ_1_ID.toLowerCase())?.EscalationLevel).toBe(2);
   });
+
+  it('EvaluateEscalations batches Offered assignments and Urgent requests in 1 RunViews call and reuses cached Referral Tiers across repeat sweeps', async () => {
+    const store: MockStore = {
+      tiers: new Map([[TIER_ID.toLowerCase(), makeTier({ SLAResponseHours: 4, UrgentSLAMultiplier: 1 })]]),
+      requests: new Map([
+        [
+          REQ_2_ID.toLowerCase(),
+          makeRequest(REQ_2_ID, {
+            UrgencyLevel: 'Urgent',
+            Status: 'Routed',
+            SubmittedAt: new Date(Date.now() - 10 * 60 * 60 * 1000),
+          }),
+        ],
+      ]),
+      assignments: new Map(),
+      escalations: new Map(),
+    };
+    const baseProvider = new MockEscalationProvider(store);
+    const queriedEntities: string[] = [];
+    const instrumentedProvider: IMetadataProvider & IRunViewProvider = {
+      Entities: baseProvider.Entities,
+      GetEntityObject: baseProvider.GetEntityObject.bind(baseProvider),
+      RunView: async <T>(params: RunViewParams) => {
+        if (params.EntityName) queriedEntities.push(params.EntityName);
+        return baseProvider.RunView<T>(params);
+      },
+      RunViews: async <T>(params: RunViewParams[]) => {
+        for (const p of params) {
+          if (p.EntityName) queriedEntities.push(p.EntityName);
+        }
+        return baseProvider.RunViews<T>(params);
+      },
+    } as object as IMetadataProvider & IRunViewProvider;
+
+    const user = makeUser(['Coordinator']);
+    // First sweep warms ReferralsEngineBase once for Referral Tiers
+    await SlaEscalationService.EvaluateEscalations(new Date(), user, instrumentedProvider);
+    const firstTierQueries = queriedEntities.filter((e) => e === 'MJ_BizApps_Referrals: Referral Tiers').length;
+    expect(firstTierQueries).toBe(1);
+
+    // Second sweep on the same provider & user executes ZERO Referral Tiers queries
+    queriedEntities.length = 0;
+    await SlaEscalationService.EvaluateEscalations(new Date(), user, instrumentedProvider);
+    const secondTierQueries = queriedEntities.filter((e) => e === 'MJ_BizApps_Referrals: Referral Tiers').length;
+    expect(secondTierQueries).toBe(0);
+  });
 });
 
-describe('BizAppsTasksEscalationNotifier (AC-24)', () => {
+describe('NotificationEngineEscalationNotifier & BizAppsTasksEscalationNotifier (Wave 4B Unified Inbox)', () => {
   const escalation = makeEscalation({
     ID: '70000000-0000-4000-8000-000000000001',
+    ReferralRequestID: REQ_1_ID,
     EscalationLevel: 2,
     TriggerType: 'SLABreach',
-    Notes: null,
+    RecommendedAction: 'ReassignNextCandidate',
+    Notes: 'SLA deadline missed on priority referral.',
   });
   const request = makeRequest(REQ_1_ID, { RequestNumber: 'REF-TEST-001' } as Record<string, FieldValue>);
   const user = makeUser(['Coordinator']);
+  const COORD_1 = '50000000-0000-4000-8000-000000000010';
+  const ADMIN_1 = '50000000-0000-4000-8000-000000000011';
 
-  it('is Skipped with LinkedTaskID null when MJ_BizApps_Tasks: Tasks is absent from provider.Entities', async () => {
-    const provider = { Entities: [] } as object as IMetadataProvider;
-    const notifier = new BizAppsTasksEscalationNotifier();
+  afterEach(() => {
+    ReferralsNotificationService.SetTransportForTesting(null);
+  });
+
+  function makeCoordinatorProvider(
+    userRoles: Array<{ UserID: string; Role: string }>,
+    activeUsers: Array<{ ID: string; IsActive: boolean }> = userRoles.map((r) => ({ ID: r.UserID, IsActive: true })),
+    executeSqlCalls?: Array<{ sql: string }>,
+  ): IMetadataProvider & IRunViewProvider {
+    return {
+      Entities: [
+        { Name: 'MJ_BizApps_Tasks: Tasks', SchemaName: 'mj_tasks', BaseTable: 'Task', Fields: [{ Name: 'Name' }, { Name: 'TypeID' }] },
+      ],
+      GetEntityObject: async () => {
+        throw new Error('Must not directly create MJ: User Notifications via GetEntityObject');
+      },
+      RunView: async (params: RunViewParams) => {
+        if (params.EntityName === 'MJ: User Roles') {
+          return { Success: true, Results: userRoles };
+        }
+        if (params.EntityName === 'MJ: Users') {
+          return { Success: true, Results: activeUsers.filter((u) => u.IsActive) };
+        }
+        return { Success: true, Results: [] };
+      },
+      RunViews: async (params: RunViewParams[]) => Promise.all(params.map(async () => ({ Success: true, Results: [] }))),
+      ExecuteSQL: async (sql: string) => {
+        executeSqlCalls?.push({ sql });
+        return [];
+      },
+    } as object as IMetadataProvider & IRunViewProvider;
+  }
+
+  it('NotificationEngineEscalationNotifier is Skipped with LinkedTaskID null when no coordinator/admin recipients exist', async () => {
+    const provider = makeCoordinatorProvider([]);
+    const notifier = new NotificationEngineEscalationNotifier();
     const result = await notifier.Notify(escalation, { request, contextUser: user, provider });
     expect(result.Success).toBe(false);
     expect(result.Skipped).toBe(true);
     expect(result.LinkedTaskID).toBeNull();
+    expect(result.NotifiedUserCount).toBe(0);
   });
 
-  it('creates exactly 1 Task and saves LinkedTaskID when MJ_BizApps_Tasks: Tasks is present and ExecuteSQL succeeds', async () => {
-    type SqlParam = string | number | boolean | Date | null | undefined;
-    const executeSqlCalls: Array<{ sql: string; params?: SqlParam[] }> = [];
-    const provider = {
-      Entities: [
-        { Name: 'MJ_BizApps_Tasks: Tasks', SchemaName: 'mj_tasks', BaseTable: 'Task', Fields: [{ Name: 'Name' }, { Name: 'TypeID' }] },
+  it('NotificationEngineEscalationNotifier routes Referrals: SLA Escalation to all active coordinators & admins via NotificationEngine', async () => {
+    const sent: SendReferralsNotificationParams[] = [];
+    class MockTransport extends BaseReferralsNotificationTransport {
+      public override async SendNotification(params: SendReferralsNotificationParams) {
+        sent.push(params);
+        return { success: true, inAppNotificationId: `notif-${sent.length}` };
+      }
+    }
+    ReferralsNotificationService.SetTransportForTesting(new MockTransport());
+
+    const sqlCalls: Array<{ sql: string }> = [];
+    const provider = makeCoordinatorProvider(
+      [
+        { UserID: COORD_1, Role: 'Coordinator' },
+        { UserID: ADMIN_1, Role: 'Administrator' },
+        { UserID: COORD_1, Role: 'Referral Coordinator' }, // duplicate user should be deduplicated
       ],
-      RunView: async (params: RunViewParams) => {
-        if (params.EntityName === 'MJ_BizApps_Tasks: Task Types') {
-          return { Success: true, Results: [{ ID: '80000000-0000-4000-8000-000000000001' }] };
-        }
-        return { Success: true, Results: [] };
-      },
-      ExecuteSQL: async (sql: string, params?: SqlParam[]) => {
-        executeSqlCalls.push({ sql, params });
-        return [{ ID: '90000000-0000-4000-8000-000000000001' }];
-      },
-    } as object as IMetadataProvider & IRunViewProvider;
-    const notifier = new BizAppsTasksEscalationNotifier();
+      [
+        { ID: COORD_1, IsActive: true },
+        { ID: ADMIN_1, IsActive: true },
+      ],
+      sqlCalls,
+    );
+
+    const notifier = new NotificationEngineEscalationNotifier();
     const result = await notifier.Notify(escalation, { request, contextUser: user, provider });
+
     expect(result.Success).toBe(true);
-    expect(result.LinkedTaskID).toBe('90000000-0000-4000-8000-000000000001');
-    expect(executeSqlCalls.length).toBe(1);
+    expect(result.Skipped).toBe(false);
+    expect(result.LinkedTaskID).toBeNull();
+    expect(result.NotifiedUserCount).toBe(2);
+    expect(sqlCalls).toHaveLength(0);
+    expect(sent).toHaveLength(2);
+    expect(sent.map((s) => s.userId)).toEqual([COORD_1, ADMIN_1]);
+    for (const notice of sent) {
+      expect(notice.typeNameOrId).toBe(REFERRALS_NOTIFICATION_TYPES.SLA_ESCALATION);
+      expect(notice.priority).toBe('High');
+      expect(notice.needsAction).toBe(true);
+      expect(notice.resourceRecordId).toBe(escalation.ID);
+      expect(notice.resourceEntityName).toBe('MJ_BizApps_Referrals: Referral Escalations');
+    }
   });
 
-  it('returns Success:false (never throws) when ExecuteSQL throws, and the escalation itself is unaffected', async () => {
-    const provider = {
-      Entities: [
-        { Name: 'MJ_BizApps_Tasks: Tasks', SchemaName: 'mj_tasks', BaseTable: 'Task', Fields: [{ Name: 'Name' }, { Name: 'TypeID' }] },
-      ],
-      RunView: async (params: RunViewParams) => {
-        if (params.EntityName === 'MJ_BizApps_Tasks: Task Types') {
-          return { Success: true, Results: [{ ID: '80000000-0000-4000-8000-000000000001' }] };
-        }
-        return { Success: true, Results: [] };
-      },
-      ExecuteSQL: async () => {
-        throw new Error('Simulated DB failure creating Task.');
-      },
-    } as object as IMetadataProvider & IRunViewProvider;
+  it('BizAppsTasksEscalationNotifier delegates to NotificationEngine with ZERO raw-SQL Task INSERTs', async () => {
+    const sent: SendReferralsNotificationParams[] = [];
+    class MockTransport extends BaseReferralsNotificationTransport {
+      public override async SendNotification(params: SendReferralsNotificationParams) {
+        sent.push(params);
+        return { success: true, inAppNotificationId: 'notif-1' };
+      }
+    }
+    ReferralsNotificationService.SetTransportForTesting(new MockTransport());
+
+    const sqlCalls: Array<{ sql: string }> = [];
+    const provider = makeCoordinatorProvider([{ UserID: COORD_1, Role: 'Coordinator' }], [{ ID: COORD_1, IsActive: true }], sqlCalls);
+
     const notifier = new BizAppsTasksEscalationNotifier();
     const result = await notifier.Notify(escalation, { request, contextUser: user, provider });
+
+    expect(result.Success).toBe(true);
+    expect(result.LinkedTaskID).toBeNull();
+    expect(result.NotifiedUserCount).toBe(1);
+    expect(sqlCalls).toHaveLength(0);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].typeNameOrId).toBe(REFERRALS_NOTIFICATION_TYPES.SLA_ESCALATION);
+  });
+
+  it('returns Success:false (never throws) when NotificationEngine transport fails, leaving escalation intact', async () => {
+    class FailingTransport extends BaseReferralsNotificationTransport {
+      public override async SendNotification() {
+        throw new Error('Simulated NotificationEngine failure');
+      }
+    }
+    ReferralsNotificationService.SetTransportForTesting(new FailingTransport());
+
+    const provider = makeCoordinatorProvider([{ UserID: COORD_1, Role: 'Coordinator' }]);
+    const notifier = new NotificationEngineEscalationNotifier();
+    const result = await notifier.Notify(escalation, { request, contextUser: user, provider });
+
     expect(result.Success).toBe(false);
     expect(result.LinkedTaskID).toBeNull();
-    // The notifier failing never mutates the escalation/request it was notifying about.
     expect(escalation.EscalationLevel).toBe(2);
+  });
+
+  it('AcknowledgeEscalation and ResolveEscalation stamp ActionCompletedAt on open Referrals: SLA Escalation notifications', async () => {
+    const escId = '70000000-0000-4000-8000-000000000077';
+    const store: MockStore = {
+      tiers: new Map([[TIER_ID.toLowerCase(), makeTier()]]),
+      requests: new Map([[REQ_1_ID.toLowerCase(), makeRequest(REQ_1_ID, { EscalationLevel: 2 })]]),
+      assignments: new Map(),
+      escalations: new Map([
+        [escId.toLowerCase(), makeEscalation({ ID: escId, ReferralRequestID: REQ_1_ID, Status: 'Open', EscalationLevel: 2 })],
+      ]),
+    };
+
+    const stampedValues: Array<{ field: string; value: FieldValue }> = [];
+    let saveCalls = 0;
+    const mockNotificationRow = {
+      Get: (field: string) => (field === 'NotificationType' ? REFERRALS_NOTIFICATION_TYPES.SLA_ESCALATION : null),
+      Set: (field: string, value: FieldValue) => {
+        stampedValues.push({ field, value });
+      },
+      Save: async () => {
+        saveCalls++;
+        return true;
+      },
+    } as object as BaseEntity;
+
+    const baseProvider = new MockEscalationProvider(store);
+    const provider: IMetadataProvider & IRunViewProvider = {
+      Entities: baseProvider.Entities,
+      GetEntityObject: baseProvider.GetEntityObject.bind(baseProvider),
+      RunView: async <T>(params: RunViewParams) => {
+        if (params.EntityName === 'MJ: User Notifications') {
+          expect(params.ResultType).toBe('entity_object');
+          expect(params.ExtraFilter).toContain(escId);
+          expect(params.ExtraFilter).toContain('NotificationTypeID =');
+          expect(params.ExtraFilter).toContain('ActionCompletedAt IS NULL');
+          return { Success: true, Results: [mockNotificationRow] as object as T[] } as RunViewResult<T>;
+        }
+        return baseProvider.RunView<T>(params);
+      },
+      RunViews: baseProvider.RunViews.bind(baseProvider),
+    } as object as IMetadataProvider & IRunViewProvider;
+
+    const coordinator = makeUser(['Coordinator']);
+    const result = await SlaEscalationService.ResolveEscalation(escId, coordinator, provider, 'Resolved by ops.');
+
+    expect(result.Status).toBe('Resolved');
+    expect(saveCalls).toBe(1);
+    expect(stampedValues).toHaveLength(1);
+    expect(stampedValues[0].field).toBe('ActionCompletedAt');
+    expect(stampedValues[0].value).toBeInstanceOf(Date);
   });
 });

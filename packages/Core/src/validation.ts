@@ -9,6 +9,20 @@ const ADMIN_ROLE_NAMES = new Set([
   'sysadmin',
 ]);
 
+/**
+ * Canonical role names for Referral Coordinator & Association Administrator
+ * notification recipients (intentionally excluding unrelated platform-wide
+ * super-admin roles such as `Owner` / `SysAdmin` / `System Administrator`).
+ */
+export const REFERRALS_NOTIFICATION_COORDINATOR_ROLES = [
+  'Coordinator',
+  'Referral Coordinator',
+  'Referrals Admin',
+  'Association Admin',
+  'Association Administrator',
+  'Administrator',
+] as const;
+
 /** True when `contextUser` holds an Association Admin / Referrals Admin / Administrator / SysAdmin role. */
 export function IsAssociationAdmin(contextUser: UserInfo): boolean {
   const roles = contextUser.UserRoles ?? [];

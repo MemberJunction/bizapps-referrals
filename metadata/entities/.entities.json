@@ -173,6 +173,49 @@
           }
         }
       }
+    },
+    "relatedEntities": {
+      "MJ: Entity Permissions": [
+        {
+          "fields": {
+            "EntityID": "@parent:ID",
+            "RoleID": "@lookup:MJ: Roles.Name=Developer",
+            "CanRead": true,
+            "CanCreate": true,
+            "CanUpdate": true,
+            "CanDelete": true
+          },
+          "primaryKey": {
+            "ID": "E10F7A15-3C45-4A12-9B05-000000000501"
+          }
+        },
+        {
+          "fields": {
+            "EntityID": "@parent:ID",
+            "RoleID": "@lookup:MJ: Roles.Name=Integration",
+            "CanRead": true,
+            "CanCreate": true,
+            "CanUpdate": true,
+            "CanDelete": true
+          },
+          "primaryKey": {
+            "ID": "E10F7A15-3C45-4A12-9B05-000000000502"
+          }
+        },
+        {
+          "fields": {
+            "EntityID": "@parent:ID",
+            "RoleID": "@lookup:MJ: Roles.Name=UI",
+            "CanRead": true,
+            "CanCreate": true,
+            "CanUpdate": true,
+            "CanDelete": false
+          },
+          "primaryKey": {
+            "ID": "E10F7A15-3C45-4A12-9B05-000000000503"
+          }
+        }
+      ]
     }
   },
   {

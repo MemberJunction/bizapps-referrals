@@ -5,6 +5,9 @@ import {
   IsCoordinatorOrAdmin,
   NormalizePartyName,
   PersistenceError,
+  REFERRALS_NOTIFICATION_TYPES,
+  REFERRALS_NOTIFICATION_TYPE_IDS,
+  ReferralsNotificationService,
   ResolvePersonIdForUser,
 } from '@mj-biz-apps/referrals-core';
 import {
@@ -12,10 +15,24 @@ import {
   ProfessionalAvailabilityWindowEntity,
   ProfessionalCredentialEntity,
   ProfessionalProfileEntity,
+  ReferralAssignmentEntity,
   ReferralEscalationEntity,
+  ReferralFeedbackEntity,
   ReferralOutcomeEntity,
   ReferralRequestEntity,
 } from '@mj-biz-apps/referrals-entities';
+import { NotificationEngineReferralsTransport } from './NotificationEngineTransport.js';
+
+export { NotificationEngineReferralsTransport } from './NotificationEngineTransport.js';
+
+function asMetadataAndRunViewProvider(
+  provider: object | undefined,
+): (IMetadataProvider & IRunViewProvider) | undefined {
+  if (provider && 'GetEntityObject' in provider && 'RunView' in provider) {
+    return provider as IMetadataProvider & IRunViewProvider;
+  }
+  return undefined;
+}
 
 @RegisterClass(BaseEntity, 'MJ_BizApps_Referrals: Conflict Check Parties')
 export class ConflictCheckPartyServerEntity extends ConflictCheckPartyEntity {
@@ -162,6 +179,89 @@ export class ReferralEscalationServerEntity extends ReferralEscalationEntity {
     }
     return result;
   }
+
+  public override async Save(options?: EntitySaveOptions): Promise<boolean> {
+    const isNew = !this.IsSaved;
+    const statusField = this.Fields.find((f) => f.Name === 'Status');
+    const previousStatus = statusField?.OldValue as string | undefined;
+    const nextStatus = this.Status;
+
+    const saved = await super.Save(options);
+    if (
+      saved &&
+      !isNew &&
+      this.ContextCurrentUser &&
+      previousStatus !== nextStatus &&
+      (nextStatus === 'Acknowledged' || nextStatus === 'Resolved' || nextStatus === 'Dismissed') &&
+      !ReferralsNotificationService.IsManagedByService('escalation', this.ID)
+    ) {
+      await ReferralsNotificationService.StampNotificationsActionCompleted(
+        {
+          resourceRecordId: this.ID,
+          notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.SLA_ESCALATION,
+          notificationTypeName: REFERRALS_NOTIFICATION_TYPES.SLA_ESCALATION,
+        },
+        this.ContextCurrentUser,
+        asMetadataAndRunViewProvider(this.ProviderToUse),
+      );
+    }
+    return saved;
+  }
+}
+
+@RegisterClass(BaseEntity, 'MJ_BizApps_Referrals: Referral Assignments')
+export class ReferralAssignmentServerEntity extends ReferralAssignmentEntity {
+  public override async Save(options?: EntitySaveOptions): Promise<boolean> {
+    const isNew = !this.IsSaved;
+    const statusField = this.Fields.find((f) => f.Name === 'Status');
+    const previousStatus = statusField?.OldValue as string | undefined;
+    const nextStatus = this.Status;
+
+    const saved = await super.Save(options);
+    if (!saved || !this.ContextCurrentUser) {
+      return saved;
+    }
+
+    if (
+      ReferralsNotificationService.IsManagedByService('assignment', this.ID) ||
+      ReferralsNotificationService.IsManagedByService('assignment', this.ReferralRequestID)
+    ) {
+      return saved;
+    }
+
+    const dp = asMetadataAndRunViewProvider(this.ProviderToUse);
+
+    if ((isNew || previousStatus !== 'Offered') && nextStatus === 'Offered' && dp && this.ReferralRequestID) {
+      try {
+        const request = await dp.GetEntityObject<ReferralRequestEntity>(
+          'MJ_BizApps_Referrals: Referral Requests',
+          this.ContextCurrentUser,
+        );
+        if (await request.Load(this.ReferralRequestID)) {
+          await ReferralsNotificationService.NotifyAssignmentOffered({
+            assignment: this,
+            request,
+            contextUser: this.ContextCurrentUser,
+            provider: dp,
+          });
+        }
+      } catch {
+        // Notification failure must never break entity persistence
+      }
+    } else if (!isNew && previousStatus === 'Offered' && nextStatus !== 'Offered') {
+      await ReferralsNotificationService.StampNotificationsActionCompleted(
+        {
+          resourceRecordId: this.ID,
+          notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.ASSIGNMENT_OFFERED,
+          notificationTypeName: REFERRALS_NOTIFICATION_TYPES.ASSIGNMENT_OFFERED,
+        },
+        this.ContextCurrentUser,
+        dp,
+      );
+    }
+
+    return saved;
+  }
 }
 
 @RegisterClass(BaseEntity, 'MJ_BizApps_Referrals: Referral Outcomes')
@@ -187,6 +287,85 @@ export class ReferralOutcomeServerEntity extends ReferralOutcomeEntity {
       );
     }
     return result;
+  }
+
+  public override async Save(options?: EntitySaveOptions): Promise<boolean> {
+    const isNew = !this.IsSaved;
+    const saved = await super.Save(options);
+    if (
+      saved &&
+      isNew &&
+      this.ContextCurrentUser &&
+      this.ReferralRequestID &&
+      !ReferralsNotificationService.IsManagedByService('outcome', this.ID) &&
+      !ReferralsNotificationService.IsManagedByService('outcome', this.ReferralAssignmentID)
+    ) {
+      const dp = asMetadataAndRunViewProvider(this.ProviderToUse);
+      if (dp) {
+        try {
+          const request = await dp.GetEntityObject<ReferralRequestEntity>(
+            'MJ_BizApps_Referrals: Referral Requests',
+            this.ContextCurrentUser,
+          );
+          if (await request.Load(this.ReferralRequestID)) {
+            await ReferralsNotificationService.NotifyOutcomeOrFeedbackRecorded({
+              kind: 'Outcome',
+              recordId: this.ID,
+              request,
+              assignmentId: this.ReferralAssignmentID,
+              outcomeStatus: this.OutcomeStatus,
+              contextUser: this.ContextCurrentUser,
+              provider: dp,
+            });
+          }
+        } catch {
+          // Notification failure must never break entity persistence
+        }
+      }
+    }
+    return saved;
+  }
+}
+
+@RegisterClass(BaseEntity, 'MJ_BizApps_Referrals: Referral Feedbacks')
+export class ReferralFeedbackServerEntity extends ReferralFeedbackEntity {
+  public override async Save(options?: EntitySaveOptions): Promise<boolean> {
+    const isNew = !this.IsSaved;
+    const saved = await super.Save(options);
+    if (
+      saved &&
+      isNew &&
+      this.ContextCurrentUser &&
+      this.ReferralRequestID &&
+      !ReferralsNotificationService.IsManagedByService('feedback', this.ID) &&
+      !ReferralsNotificationService.IsManagedByService('feedback', this.ReferralAssignmentID)
+    ) {
+      const dp = asMetadataAndRunViewProvider(this.ProviderToUse);
+      if (dp) {
+        try {
+          const request = await dp.GetEntityObject<ReferralRequestEntity>(
+            'MJ_BizApps_Referrals: Referral Requests',
+            this.ContextCurrentUser,
+          );
+          if (await request.Load(this.ReferralRequestID)) {
+            await ReferralsNotificationService.NotifyOutcomeOrFeedbackRecorded({
+              kind: 'Feedback',
+              recordId: this.ID,
+              request,
+              assignmentId: this.ReferralAssignmentID,
+              outcomeStatus: this.OutcomeStatus,
+              rating: this.Rating,
+              submittedByType: this.SubmittedByType,
+              contextUser: this.ContextCurrentUser,
+              provider: dp,
+            });
+          }
+        } catch {
+          // Notification failure must never break entity persistence
+        }
+      }
+    }
+    return saved;
   }
 }
 
@@ -215,27 +394,27 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
     return profileId.toLowerCase();
   }
 
-  private async primeOverlapCache(): Promise<void> {
+  private async primeOverlapCache(): Promise<CachedWindow[] | null> {
     if (!this.ProfessionalProfileID) {
-      return;
+      return null;
     }
     const rawProvider: object | undefined = this.ProviderToUse;
     const isMetadataAndRunView = (p: object | undefined): p is IMetadataProvider & IRunViewProvider =>
       Boolean(p && 'GetEntityObject' in p && 'RunView' in p);
     if (!isMetadataAndRunView(rawProvider) || !this.ContextCurrentUser) {
-      return;
+      return null;
     }
     const rv = new RunView(rawProvider);
     const siblingsRes = await rv.RunView<ProfessionalAvailabilityWindowEntity>(
       {
         EntityName: 'MJ_BizApps_Referrals: Professional Availability Windows',
         ExtraFilter: `ProfessionalProfileID = '${this.ProfessionalProfileID}' AND IsActive = 1`,
-        ResultType: 'entity_object',
+        ResultType: 'simple',
       },
       this.ContextCurrentUser,
     );
     if (!siblingsRes.Success) {
-      return;
+      return null;
     }
     const cached: CachedWindow[] = siblingsRes.Results.filter((w) => w.StartsAt && w.EndsAt).map((w) => ({
       ID: w.ID,
@@ -248,6 +427,7 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
       ProfessionalAvailabilityWindowServerEntity.cacheKeyFor(this.ProfessionalProfileID),
       cached,
     );
+    return cached;
   }
 
   /**
@@ -328,7 +508,7 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
    * base `Save()`.
    */
   public override async Save(options?: EntitySaveOptions): Promise<boolean> {
-    await this.primeOverlapCache();
+    const freshActiveSiblings = await this.primeOverlapCache();
 
     if (this.IsActive !== false && this.StartsAt && this.EndsAt && this.ProfessionalProfileID) {
       const rawProvider: object | undefined = this.ProviderToUse;
@@ -337,8 +517,6 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
       ): p is IMetadataProvider & IRunViewProvider =>
         Boolean(p && 'GetEntityObject' in p && 'RunView' in p);
       if (isMetadataAndRunView(rawProvider) && this.ContextCurrentUser) {
-        const rv = new RunView(rawProvider);
-
         // CR-07: enforce owner/coordinator/admin authorization on the window's
         // ProfessionalProfileID. On an update, also re-verify against the persisted
         // (pre-edit) ProfessionalProfileID so a non-admin cannot reparent someone else's
@@ -361,22 +539,14 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
           }
         }
 
-        const siblingsRes = await rv.RunView<ProfessionalAvailabilityWindowEntity>(
-          {
-            EntityName: 'MJ_BizApps_Referrals: Professional Availability Windows',
-            ExtraFilter: `ProfessionalProfileID = '${this.ProfessionalProfileID}' AND WindowType = '${this.WindowType}' AND IsActive = 1${this.ID ? ` AND ID <> '${this.ID}'` : ''}`,
-            ResultType: 'entity_object',
-          },
-          this.ContextCurrentUser,
-        );
-        if (siblingsRes.Success) {
+        // Reuse freshly fetched active siblings from primeOverlapCache() instead of
+        // issuing a redundant second RunView for the same ProfessionalProfileID.
+        if (freshActiveSiblings) {
           const newStart = new Date(this.StartsAt).getTime();
           const newEnd = new Date(this.EndsAt).getTime();
-          const overlapping = siblingsRes.Results.find((w) => {
-            if (!w.StartsAt || !w.EndsAt) return false;
-            const existingStart = new Date(w.StartsAt).getTime();
-            const existingEnd = new Date(w.EndsAt).getTime();
-            return newStart < existingEnd && newEnd > existingStart;
+          const overlapping = freshActiveSiblings.find((w) => {
+            if (w.WindowType !== this.WindowType || (this.ID && w.ID === this.ID)) return false;
+            return newStart < w.EndsAt.getTime() && newEnd > w.StartsAt.getTime();
           });
           if (overlapping) {
             throw new PersistenceError(
@@ -416,7 +586,10 @@ export class ProfessionalAvailabilityWindowServerEntity extends ProfessionalAvai
 
 export function LoadReferralsServerEntities(): void {
   // Ensures module side-effect class registrations are preserved by bundlers.
+  void NotificationEngineReferralsTransport;
+  void ReferralAssignmentServerEntity;
   void ReferralEscalationServerEntity;
   void ReferralOutcomeServerEntity;
+  void ReferralFeedbackServerEntity;
   void ProfessionalAvailabilityWindowServerEntity;
 }

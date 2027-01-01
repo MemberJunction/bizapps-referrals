@@ -5,6 +5,9 @@
   },
   "directoryOrder": [
     "entities",
+    "entity-access-policies",
+    "row-level-security-filters",
+    "entity-permissions",
     "practice-areas",
     "jurisdictions",
     "referral-tiers",
@@ -13,6 +16,10 @@
     "prompts",
     "agents",
     "applications",
+    "notification-types",
+    "chief-of-staff-skills",
+    "user-views",
+    "resource-permissions",
     "tours",
     "learning-paths",
     "tour-publications"

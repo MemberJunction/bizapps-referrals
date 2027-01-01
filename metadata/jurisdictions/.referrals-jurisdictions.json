@@ -7,6 +7,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "CA",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "8754da7d-1c67-4f2c-9db0-46a7822d12c6"
     }
   },
   {
@@ -17,6 +20,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "NY",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "337673c1-fb5b-40d1-acdb-e5789bead1d6"
     }
   },
   {
@@ -27,6 +33,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "TX",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "12d3cde0-4596-40ee-93cd-496e287da099"
     }
   },
   {
@@ -37,6 +46,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "DE",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "98cfcbef-713d-4b65-8699-57cfd1bd3d12"
     }
   },
   {
@@ -47,6 +59,9 @@
       "CountryCode": "US",
       "StateProvinceCode": null,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "6af9ea79-7e78-4462-8d4e-b65b2f867376"
     }
   },
   {
@@ -57,6 +72,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "MA",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "c90f737c-02c6-4c79-999a-1db6ef035c6b"
     }
   },
   {
@@ -67,6 +85,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "WA",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "ba261f0d-72c9-4fbd-9864-91c62eec458f"
     }
   },
   {
@@ -77,6 +98,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "IL",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "8cc2b63a-1174-4b6b-bbf1-19ad6cb10175"
     }
   },
   {
@@ -87,6 +111,9 @@
       "CountryCode": "US",
       "StateProvinceCode": "FL",
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "61426f8b-6e69-457d-ba2d-88c11f3ef8e6"
     }
   },
   {
@@ -97,6 +124,9 @@
       "CountryCode": "GB",
       "StateProvinceCode": null,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "1d213de1-3b1a-4ad7-9a54-2617909b4221"
     }
   },
   {
@@ -107,6 +137,9 @@
       "CountryCode": "EU",
       "StateProvinceCode": null,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "74eb353a-4843-4ea6-8432-3f63cb549afb"
     }
   }
 ]

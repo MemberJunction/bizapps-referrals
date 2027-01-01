@@ -1,7 +1,9 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Metadata, UserInfo } from '@memberjunction/core';
-import '@mj-biz-apps/referrals-entities';
+import { UserCache } from '@memberjunction/sqlserver-dataprovider';
+import { ReferralsNotificationService } from '@mj-biz-apps/referrals-core';
+import { ReferralsEngineBase } from '@mj-biz-apps/referrals-entities';
 import { LoadReferralsServerEntities } from '@mj-biz-apps/referrals-entities-server';
 import { LoadReferralsActions } from '@mj-biz-apps/referrals-actions';
 import { ReferralLifecycleProbe } from './probes/ReferralLifecycleProbe.js';
@@ -33,8 +35,9 @@ export interface LoadBizAppsReferralsServerOptions {
   disableAutoSweep?: boolean;
   /**
    * Key for the `BaseEscalationNotifier` @RegisterClass implementation to notify on new
-   * escalations. Defaults to `'BizAppsTasks'`; falls back to `'None'` if that notifier
-   * is not resolvable (e.g. the sibling BizApps Tasks app isn't installed in this tenant).
+   * escalations. Defaults to `'NotificationEngine'` (routes `Referrals: SLA Escalation`
+   * through MemberJunction's Unified Inbox). Legacy `'BizAppsTasks'` also delegates to
+   * `'NotificationEngine'`.
    */
   escalationNotifierKey?: string;
   /** Disables the daily automatic ReciprocitySnapshot recompute pass. */
@@ -45,18 +48,27 @@ export interface LoadBizAppsReferralsServerOptions {
 
 let shutdownHooksRegistered = false;
 
-function resolveSystemUser(explicit?: UserInfo): UserInfo {
+function resolveSystemUser(explicit?: UserInfo): UserInfo | undefined {
   if (explicit) {
     return explicit;
+  }
+  try {
+    const systemUser = UserCache.Instance.GetSystemUser();
+    if (systemUser) {
+      return systemUser;
+    }
+    const ownerUser = UserCache.Users.find((u) => u.Type === 'Owner' && u.IsActive);
+    if (ownerUser) {
+      return ownerUser;
+    }
+  } catch {
+    // UserCache may not yet be initialized during early server startup
   }
   const providerUser = Metadata.Provider?.CurrentUser;
   if (providerUser) {
     return providerUser;
   }
-  return new UserInfo(undefined, {
-    ID: '00000000-0000-0000-0000-000000000000',
-    Name: 'Referrals System Scheduler',
-  });
+  return undefined;
 }
 
 function registerShutdownHooks(): void {
@@ -75,13 +87,17 @@ function registerShutdownHooks(): void {
 export function LoadBizAppsReferralsServer(options?: LoadBizAppsReferralsServerOptions): void {
   LoadReferralsServerEntities();
   LoadReferralsActions();
-  // Preserve side-effect @RegisterClass registration for ReferralLifecycleProbe
+  // Register server system-user resolver so cross-user recipient lookups, Unified Inbox
+  // delivery, and multi-recipient ActionCompletedAt stamping run with server privileges.
+  ReferralsNotificationService.SetSystemUserResolver(() => resolveSystemUser(options?.contextUser));
+  // Preserve side-effect @RegisterClass / @RegisterForStartup registrations
+  void ReferralsEngineBase;
   void ReferralLifecycleProbe;
 
   if (!options?.disableAutoSweep) {
     registerShutdownHooks();
-    ReferralsSlaSweepScheduler.Start(resolveSystemUser(options?.contextUser), options?.sweepIntervalMs, {
-      escalationNotifierKey: options?.escalationNotifierKey ?? 'BizAppsTasks',
+    ReferralsSlaSweepScheduler.Start(() => resolveSystemUser(options?.contextUser), options?.sweepIntervalMs, {
+      escalationNotifierKey: options?.escalationNotifierKey ?? 'NotificationEngine',
       disableAutoReciprocity: options?.disableAutoReciprocity,
       reciprocityIntervalMs: options?.reciprocityIntervalMs,
     });

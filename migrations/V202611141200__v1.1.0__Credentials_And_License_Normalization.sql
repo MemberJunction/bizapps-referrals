@@ -366,7 +366,7 @@ LEFT OUTER JOIN
     [__mj_BizAppsCommon].[Organization] AS mjBizAppsCommonOrganization_OrganizationID
   ON [p].[OrganizationID] = mjBizAppsCommonOrganization_OrganizationID.[ID]
 LEFT OUTER JOIN
-    [${flyway:defaultSchema}].[User] AS MJUser_UserID
+    [${mjSchema}].[User] AS MJUser_UserID
   ON [p].[UserID] = MJUser_UserID.[ID];
 GO
 

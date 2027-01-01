@@ -1,0 +1,502 @@
+name: Integration Suite (SQL Server + PostgreSQL)
+
+# Dependency-ordered dual-DBMS integration suite for BizApps Referrals (Layer 2).
+#
+# Strict OpenApp DAG order:
+#   Layer 0: MemberJunction Core
+#   Layer 1: BizApps Common
+#   Layer 2: BizApps Tasks
+#   Layer 3: BizApps Referrals (+ RLS reconcile)
+#   Run:     `node test-harnesses/integration.mjs` (referrals-world RW1-RW5)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 8 * * *'
+  push:
+    branches: [next]
+  pull_request:
+    branches: [next]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integration-sqlserver:
+    name: Integration Suite (SQL Server)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DB_PLATFORM: sqlserver
+      DB_HOST: localhost
+      DB_PORT: '1433'
+      DB_DATABASE: bizapps_referrals_it
+      DB_USERNAME: sa
+      DB_PASSWORD: 'VeryStr0ngP@ssw0rd'
+      CODEGEN_DB_USERNAME: sa
+      CODEGEN_DB_PASSWORD: 'VeryStr0ngP@ssw0rd'
+      DB_TRUST_SERVER_CERTIFICATE: 'true'
+      MJ_CORE_SCHEMA: __mj
+      MJ_MIGRATION_REQUEST_TIMEOUT: '120000'
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: 'VeryStr0ngP@ssw0rd'
+        ports:
+          - 1433:1433
+    steps:
+      - name: Free disk space on runner
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/lib/node_modules
+          df -h /
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
+
+      - name: Install joined workspace (MJ next + common + tasks + referrals)
+        uses: ./.github/actions/ci-install
+        with:
+          mode: next
+
+      - name: Build BizApps Referrals server & integration-test packages
+        run: pnpm exec turbo --log-order=stream build --filter="@mj-biz-apps/referrals-integration-tests..."
+
+      - name: Wait for SQL Server and create database
+        run: |
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const cfg = { server: 'localhost', port: 1433, user: 'sa', password: process.env.DB_PASSWORD, options: { encrypt: true, trustServerCertificate: true }, connectionTimeout: 5000 };
+            for (let attempt = 1; ; attempt += 1) {
+              try {
+                const pool = await new sql.ConnectionPool({ ...cfg, database: 'master' }).connect();
+                await pool.request().query('CREATE DATABASE [bizapps_referrals_it]');
+                await pool.request().query('ALTER DATABASE [bizapps_referrals_it] SET READ_COMMITTED_SNAPSHOT ON');
+                await pool.close();
+                break;
+              } catch (err) {
+                if (attempt >= 40) throw err;
+                await new Promise((r) => setTimeout(r, 3000));
+              }
+            }"
+
+      - name: Generate throwaway CI encryption key
+        run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+
+      - name: Apply MJ Core migrations and metadata (DAG Layer 0)
+        run: |
+          (cd ../MJ && node packages/MJCLI/bin/run.js migrate)
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const pool = await new sql.ConnectionPool({
+              server: 'localhost', port: 1433, database: 'master',
+              user: 'sa', password: process.env.DB_PASSWORD,
+              options: { encrypt: true, trustServerCertificate: true },
+            }).connect();
+            await pool.request().query(\`
+              IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'mj_rls_codegen')
+                CREATE LOGIN [mj_rls_codegen] WITH PASSWORD = N'MjCodegen!Str0ngP@ss1', CHECK_POLICY = OFF;
+              USE [bizapps_referrals_it];
+              IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'mj_rls_codegen')
+                CREATE USER [mj_rls_codegen] FOR LOGIN [mj_rls_codegen];
+              ALTER ROLE [db_owner] ADD MEMBER [mj_rls_codegen];
+              IF DATABASE_PRINCIPAL_ID(N'mj_rls_bypass') IS NOT NULL
+                ALTER ROLE [mj_rls_bypass] ADD MEMBER [mj_rls_codegen];
+            \`);
+            await pool.close();
+          "
+          echo "DB_USERNAME=mj_rls_codegen" >> "$GITHUB_ENV"
+          echo "DB_PASSWORD=MjCodegen!Str0ngP@ss1" >> "$GITHUB_ENV"
+          echo "CODEGEN_DB_USERNAME=mj_rls_codegen" >> "$GITHUB_ENV"
+          echo "CODEGEN_DB_PASSWORD=MjCodegen!Str0ngP@ss1" >> "$GITHUB_ENV"
+          (cd ../MJ && DB_USERNAME=mj_rls_codegen DB_PASSWORD='MjCodegen!Str0ngP@ss1' CODEGEN_DB_USERNAME=mj_rls_codegen CODEGEN_DB_PASSWORD='MjCodegen!Str0ngP@ss1' \
+            node packages/MJCLI/bin/run.js sync push --dir=metadata --ci)
+
+      - name: Apply BizApps Common migrations and metadata (DAG Layer 1)
+        working-directory: ../bizapps-common
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsCommon --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Tasks migrations and metadata (DAG Layer 2)
+        working-directory: ../bizapps-tasks
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsTasks --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+
+      - name: Apply BizApps Referrals migrations, metadata, and RLS reconcile (DAG Layer 3)
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_BizAppsReferrals --dir ./migrations
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+          # Ensure the Owner context user holds the Administrator role so coordinator-gated
+          # escalation lifecycle checks (RW4) pass cleanly on a fresh CI database.
+          node --input-type=module -e "
+            import { createRequire } from 'node:module';
+            const req = createRequire(process.cwd() + '/../MJ/packages/SQLServerDataProvider/package.json');
+            const sql = req('mssql');
+            const pool = await new sql.ConnectionPool({
+              server: 'localhost', port: 1433, database: 'bizapps_referrals_it',
+              user: 'sa', password: 'VeryStr0ngP@ssw0rd',
+              options: { encrypt: true, trustServerCertificate: true },
+            }).connect();
+            await pool.request().query(\`
+              DECLARE @roleId UNIQUEIDENTIFIER = (SELECT TOP 1 ID FROM __mj.[Role] WHERE Name = N'Administrator');
+              IF @roleId IS NULL
+              BEGIN
+                SET @roleId = NEWID();
+                INSERT INTO __mj.[Role] (ID, Name, Description) VALUES (@roleId, N'Administrator', N'System Administrator');
+              END
+              INSERT INTO __mj.[UserRole] (ID, UserID, RoleID)
+              SELECT NEWID(), u.ID, @roleId
+              FROM __mj.[User] u
+              WHERE LOWER(LTRIM(RTRIM(u.Type))) = N'owner'
+                AND NOT EXISTS (SELECT 1 FROM __mj.[UserRole] ur WHERE ur.UserID = u.ID AND ur.RoleID = @roleId);
+            \`);
+            await pool.close();
+          "
+
+      - name: Run BizApps Referrals integration suite (SQL Server)
+        run: node test-harnesses/integration.mjs
+
+  integration-postgres:
+    name: Integration Suite (PostgreSQL)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DB_PLATFORM: postgresql
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_DATABASE: bizapps_referrals_it
+      DB_USERNAME: postgres
+      DB_PASSWORD: testpass
+      PG_HOST: localhost
+      PG_PORT: '5432'
+      PG_DATABASE: bizapps_referrals_it
+      PG_USERNAME: postgres
+      PG_PASSWORD: testpass
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: testpass
+      PGDATABASE: bizapps_referrals_it
+      CODEGEN_DB_USERNAME: postgres
+      CODEGEN_DB_PASSWORD: testpass
+      MJ_CORE_SCHEMA: __mj
+      MJ_MIGRATION_REQUEST_TIMEOUT: '120000'
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: bizapps_referrals_it
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Free disk space on runner
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/lib/node_modules
+          df -h /
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
+
+      - name: Install joined workspace (MJ next + common + tasks + referrals)
+        uses: ./.github/actions/ci-install
+        with:
+          mode: next
+
+      - name: Build BizApps Referrals server & integration-test packages
+        run: pnpm exec turbo --log-order=stream build --filter="@mj-biz-apps/referrals-integration-tests..."
+
+      - name: Generate throwaway CI encryption key
+        run: echo "MJ_BASE_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+
+      - name: Bootstrap PostgreSQL roles and extensions
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$ BEGIN CREATE ROLE "cdp_UI" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE "cdp_Developer" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE "cdp_Integration" NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+          SQL
+
+      - name: Apply MJ Core PG migrations and metadata (DAG Layer 0)
+        run: |
+          (cd ../MJ && node packages/MJCLI/bin/run.js migrate)
+          (cd ../MJ && node packages/MJCLI/bin/run.js sync push --dir=metadata --ci)
+
+      - name: Apply BizApps Common PG migrations and metadata (DAG Layer 1)
+        working-directory: ../bizapps-common
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappscommon --dir ./migrations-pg
+          # Heal virtual EntityField rows omitted in bizapps-common/migrations-pg/ so common metadata
+          # syncs cleanly on PostgreSQL (matching bizapps-common & bizapps-tasks CI).
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            rec RECORD;
+            v_entity_id uuid;
+          BEGIN
+            FOR rec IN
+              SELECT * FROM (VALUES
+                ('MJ_BizApps_Common: Activities',               'ActivitySyncConnection',  'Activity Sync Connection',  'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activities',               'ActivityType',            'Activity Type',             'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activities',               'ParentActivity',          'Parent Activity',           'nvarchar',        1000,  0, 0),
+                ('MJ_BizApps_Common: Activities',               '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Activities',               '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Activity Files',           'File',                    'File',                      'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Links',           'Entity',                  'Entity',                    'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Connections','OwnerUser',               'Owner User',                'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Rules',      'ActivitySyncConnection',  'Activity Sync Connection',  'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Sync Run Details','ActivitySyncExclusion',   'Activity Sync Exclusion',   'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'Parent',                  'Parent',                    'nvarchar',         510,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'RootParentID',            'Root Parent ID',            'uniqueidentifier',  16,  0, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDChildCount',      'Parent ID Child Count',     'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDDepth',           'Parent ID Depth',           'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDIsLeaf',          'Parent ID Is Leaf',         'bit',                1,  1, 0),
+                ('MJ_BizApps_Common: Activity Types',           'ParentIDPath',            'Parent ID Path',            'nvarchar',        4000,  0, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDChildCount',      'Parent ID Child Count',     'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDDepth',           'Parent ID Depth',           'int',                4, 10, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDIsLeaf',          'Parent ID Is Leaf',         'bit',                1,  1, 0),
+                ('MJ_BizApps_Common: Organizations',            'ParentIDPath',            'Parent ID Path',            'nvarchar',        4000,  0, 0),
+                ('MJ_BizApps_Common: Organizations',            'PrimaryAddressLatitude',  'Primary Address Latitude',  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            'PrimaryAddressLongitude', 'Primary Address Longitude', 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Organizations',            '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: People',                   '__mj_Latitude',           'Latitude',                  'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: People',                   '__mj_Longitude',          'Longitude',                 'decimal',            5,  9, 6),
+                ('MJ_BizApps_Common: Relationships',            'JobFunction',             'Job Function',              'nvarchar',         200,  0, 0),
+                ('MJ_BizApps_Common: Relationships',            'SeniorityLevel',          'Seniority Level',           'nvarchar',         200,  0, 0)
+              ) AS t(entity_name, name, display_name, ftype, flen, fprec, fscale)
+            LOOP
+              SELECT "ID" INTO v_entity_id FROM "__mj"."Entity" WHERE "Name" = rec.entity_name;
+              IF v_entity_id IS NOT NULL AND NOT EXISTS (
+                SELECT 1 FROM "__mj"."EntityField"
+                WHERE "EntityID" = v_entity_id AND "Name" = rec.name
+              ) THEN
+                INSERT INTO "__mj"."EntityField" (
+                  "ID", "EntityID", "Sequence", "Name", "DisplayName", "Type", "Length", "Precision", "Scale",
+                  "AllowsNull", "AutoIncrement", "AllowUpdateAPI", "IsVirtual", "IsComputed", "IsNameField",
+                  "IncludeInUserSearchAPI", "IncludeRelatedEntityNameFieldInBaseView", "DefaultInView",
+                  "IsPrimaryKey", "IsUnique", "RelatedEntityDisplayType", "__mj_CreatedAt", "__mj_UpdatedAt"
+                ) VALUES (
+                  gen_random_uuid(), v_entity_id,
+                  (SELECT COALESCE(MAX("Sequence"), 0) + 1 FROM "__mj"."EntityField" WHERE "EntityID" = v_entity_id),
+                  rec.name, rec.display_name, rec.ftype, rec.flen, rec.fprec, rec.fscale,
+                  TRUE, FALSE, FALSE, TRUE, FALSE, FALSE,
+                  FALSE, FALSE, FALSE,
+                  FALSE, FALSE, 'Search', NOW(), NOW()
+                );
+              END IF;
+            END LOOP;
+          END $$;
+          SQL
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          # Prune healed virtual EntityField rows absent from PG base views and normalize
+          # __mj_bizappscommon schema casing so PostgreSQLDataProvider resolves quoted schemas.
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DELETE FROM "__mj"."EntityFieldPermission" efp
+          USING "__mj"."EntityField" ef
+          JOIN "__mj"."Entity" e ON ef."EntityID" = e."ID"
+          WHERE efp."EntityFieldID" = ef."ID"
+            AND LOWER(e."SchemaName") = '__mj_bizappscommon'
+            AND ef."IsVirtual" = TRUE
+            AND NOT EXISTS (
+              SELECT 1 FROM information_schema.columns c
+              WHERE c.table_schema = LOWER(e."SchemaName")
+                AND c.table_name = e."BaseView"
+                AND c.column_name = ef."Name"
+            );
+          DELETE FROM "__mj"."EntityField" ef
+          USING "__mj"."Entity" e
+          WHERE ef."EntityID" = e."ID"
+            AND LOWER(e."SchemaName") = '__mj_bizappscommon'
+            AND ef."IsVirtual" = TRUE
+            AND NOT EXISTS (
+              SELECT 1 FROM information_schema.columns c
+              WHERE c.table_schema = LOWER(e."SchemaName")
+                AND c.table_name = e."BaseView"
+                AND c.column_name = ef."Name"
+            );
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappscommon',
+                 "CanonicalSchemaName" = '__mj_BizAppsCommon'
+           WHERE LOWER("SchemaName") = '__mj_bizappscommon';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappscommon'
+           WHERE LOWER("SchemaName") = '__mj_bizappscommon';
+          SQL
+
+      - name: Apply BizApps Tasks PG migrations and metadata (DAG Layer 2)
+        working-directory: ../bizapps-tasks
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappstasks --dir ./migrations-pg
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappstasks',
+                 "CanonicalSchemaName" = '__mj_BizAppsTasks'
+           WHERE LOWER("SchemaName") = '__mj_bizappstasks';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappstasks'
+           WHERE LOWER("SchemaName") = '__mj_bizappstasks';
+          -- Fix datestamps_only spCreateTaskActivity and spCreateTaskNotificationLog from V202612180201
+          -- (declared RETURNS SETOF RECORD without RETURN QUERY, causing PG "a column definition list is required").
+          DO $$ DECLARE r record;
+          BEGIN
+            FOR r IN SELECT oid::regprocedure AS sig FROM pg_proc
+                     WHERE proname IN ('spCreateTaskActivity', 'spCreateTaskNotificationLog')
+                       AND pronamespace = '__mj_bizappstasks'::regnamespace
+            LOOP EXECUTE 'DROP FUNCTION IF EXISTS ' || r.sig || ' CASCADE';
+            END LOOP;
+          END $$;
+          CREATE OR REPLACE FUNCTION __mj_bizappstasks."spCreateTaskActivity"(
+              IN p_ID UUID DEFAULT NULL,
+              IN p_TaskID UUID DEFAULT NULL,
+              IN p_PersonID_Clear BOOLEAN DEFAULT FALSE,
+              IN p_PersonID UUID DEFAULT NULL,
+              IN p_ActivityType VARCHAR(50) DEFAULT NULL,
+              IN p_PreviousValue_Clear BOOLEAN DEFAULT FALSE,
+              IN p_PreviousValue VARCHAR(500) DEFAULT NULL,
+              IN p_NewValue_Clear BOOLEAN DEFAULT FALSE,
+              IN p_NewValue VARCHAR(500) DEFAULT NULL,
+              IN p_Description_Clear BOOLEAN DEFAULT FALSE,
+              IN p_Description TEXT DEFAULT NULL
+          )
+          RETURNS TABLE("ID" UUID, "__mj_CreatedAt" TIMESTAMPTZ, "__mj_UpdatedAt" TIMESTAMPTZ) AS
+          $$
+          #variable_conflict use_column
+          DECLARE
+              p___mj_InsertedID UUID;
+          BEGIN
+              IF p_ID IS NOT NULL THEN
+                  INSERT INTO __mj_bizappstasks."TaskActivity"
+                      ("ID", "TaskID", "PersonID", "ActivityType", "PreviousValue", "NewValue", "Description")
+                  VALUES
+                      (p_ID, p_TaskID,
+                       CASE WHEN p_PersonID_Clear = TRUE THEN NULL ELSE COALESCE(p_PersonID, NULL) END,
+                       p_ActivityType,
+                       CASE WHEN p_PreviousValue_Clear = TRUE THEN NULL ELSE COALESCE(p_PreviousValue, NULL) END,
+                       CASE WHEN p_NewValue_Clear = TRUE THEN NULL ELSE COALESCE(p_NewValue, NULL) END,
+                       CASE WHEN p_Description_Clear = TRUE THEN NULL ELSE COALESCE(p_Description, NULL) END)
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              ELSE
+                  INSERT INTO __mj_bizappstasks."TaskActivity"
+                      ("TaskID", "PersonID", "ActivityType", "PreviousValue", "NewValue", "Description")
+                  VALUES
+                      (p_TaskID,
+                       CASE WHEN p_PersonID_Clear = TRUE THEN NULL ELSE COALESCE(p_PersonID, NULL) END,
+                       p_ActivityType,
+                       CASE WHEN p_PreviousValue_Clear = TRUE THEN NULL ELSE COALESCE(p_PreviousValue, NULL) END,
+                       CASE WHEN p_NewValue_Clear = TRUE THEN NULL ELSE COALESCE(p_NewValue, NULL) END,
+                       CASE WHEN p_Description_Clear = TRUE THEN NULL ELSE COALESCE(p_Description, NULL) END)
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              END IF;
+              RETURN QUERY SELECT a."ID", a."__mj_CreatedAt", a."__mj_UpdatedAt"
+              FROM __mj_bizappstasks."TaskActivity" AS a
+              WHERE a."ID" = p___mj_InsertedID;
+          END;
+          $$ LANGUAGE plpgsql;
+          CREATE OR REPLACE FUNCTION __mj_bizappstasks."spCreateTaskNotificationLog"(
+              IN p_ID UUID DEFAULT NULL,
+              IN p_TaskID UUID DEFAULT NULL,
+              IN p_NotificationType VARCHAR(50) DEFAULT NULL,
+              IN p_NotifiedUserID UUID DEFAULT NULL,
+              IN p_NotifiedAt TIMESTAMPTZ DEFAULT NULL
+          )
+          RETURNS TABLE("ID" UUID, "__mj_CreatedAt" TIMESTAMPTZ, "__mj_UpdatedAt" TIMESTAMPTZ) AS
+          $$
+          #variable_conflict use_column
+          DECLARE
+              p___mj_InsertedID UUID;
+          BEGIN
+              IF p_ID IS NOT NULL THEN
+                  INSERT INTO __mj_bizappstasks."TaskNotificationLog"
+                      ("ID", "TaskID", "NotificationType", "NotifiedUserID", "NotifiedAt")
+                  VALUES
+                      (p_ID, p_TaskID, p_NotificationType, p_NotifiedUserID, COALESCE(p_NotifiedAt, NOW()))
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              ELSE
+                  INSERT INTO __mj_bizappstasks."TaskNotificationLog"
+                      ("TaskID", "NotificationType", "NotifiedUserID", "NotifiedAt")
+                  VALUES
+                      (p_TaskID, p_NotificationType, p_NotifiedUserID, COALESCE(p_NotifiedAt, NOW()))
+                  RETURNING "ID" INTO p___mj_InsertedID;
+              END IF;
+              RETURN QUERY SELECT l."ID", l."__mj_CreatedAt", l."__mj_UpdatedAt"
+              FROM __mj_bizappstasks."TaskNotificationLog" AS l
+              WHERE l."ID" = p___mj_InsertedID;
+          END;
+          $$ LANGUAGE plpgsql;
+          GRANT EXECUTE ON FUNCTION __mj_bizappstasks."spCreateTaskActivity" TO "cdp_UI", "cdp_Developer", "cdp_Integration";
+          GRANT EXECUTE ON FUNCTION __mj_bizappstasks."spCreateTaskNotificationLog" TO "cdp_UI", "cdp_Developer", "cdp_Integration";
+          SQL
+
+      - name: Apply BizApps Referrals PG migrations, metadata, and RLS reconcile (DAG Layer 3)
+        run: |
+          node ../MJ/packages/MJCLI/bin/run.js migrate --schema __mj_bizappsreferrals --dir ./migrations-pg
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          UPDATE "__mj"."SchemaInfo"
+             SET "SchemaName" = '__mj_bizappsreferrals',
+                 "CanonicalSchemaName" = '__mj_BizAppsReferrals'
+           WHERE LOWER("SchemaName") = '__mj_bizappsreferrals';
+          UPDATE "__mj"."Entity"
+             SET "SchemaName" = '__mj_bizappsreferrals'
+           WHERE LOWER("SchemaName") = '__mj_bizappsreferrals';
+          SQL
+          node ../MJ/packages/MJCLI/bin/run.js sync push --dir=metadata --ci
+          (cd ../MJ && node packages/MJCLI/bin/run.js rls reconcile --mode=sensitive --skip-classify)
+          # Ensure the Owner context user holds the Administrator role so coordinator-gated
+          # escalation lifecycle checks (RW4) pass cleanly on a fresh CI database.
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            v_role_id uuid;
+          BEGIN
+            SELECT "ID" INTO v_role_id FROM "__mj"."Role" WHERE "Name" = 'Administrator' LIMIT 1;
+            IF v_role_id IS NULL THEN
+              v_role_id := gen_random_uuid();
+              INSERT INTO "__mj"."Role" ("ID", "Name", "Description") VALUES (v_role_id, 'Administrator', 'System Administrator');
+            END IF;
+            INSERT INTO "__mj"."UserRole" ("ID", "UserID", "RoleID")
+            SELECT gen_random_uuid(), u."ID", v_role_id
+            FROM "__mj"."User" u
+            WHERE LOWER(TRIM(u."Type")) = 'owner'
+              AND NOT EXISTS (SELECT 1 FROM "__mj"."UserRole" ur WHERE ur."UserID" = u."ID" AND ur."RoleID" = v_role_id);
+          END $$;
+          SQL
+
+      - name: Run BizApps Referrals integration suite (PostgreSQL)
+        run: node test-harnesses/integration.mjs

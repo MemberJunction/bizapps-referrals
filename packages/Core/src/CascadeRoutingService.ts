@@ -18,12 +18,18 @@ import {
   ReferralOutcomeEntity,
   ReferralRequestEntity,
   ReferralTierEntity,
+  ReferralsEngineBase,
 } from '@mj-biz-apps/referrals-entities';
 import { CapacityReadinessService } from './CapacityReadinessService.js';
 import { ActiveMatterPartyRecord, ConflictScreeningService, NormalizePartyName } from './ConflictScreeningService.js';
 import { MatchingEngine } from './MatchingEngine.js';
 import { ReferralTelemetry } from './ReferralTelemetry.js';
 import { SlaEscalationService } from './SlaEscalationService.js';
+import {
+  REFERRALS_NOTIFICATION_TYPES,
+  REFERRALS_NOTIFICATION_TYPE_IDS,
+  ReferralsNotificationService,
+} from './notifications/ReferralsNotificationService.js';
 import {
   AssignmentResponseAction,
   CascadeRoutingResult,
@@ -49,6 +55,23 @@ const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
 function roundTo2(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+/**
+ * Strips any caller-supplied `[ConflictCheckAttested]` tokens (including nested
+ * constructions such as `[Conflict[ConflictCheckAttested]CheckAttested]`) until
+ * stable so only server-verified attestation can append the authoritative marker.
+ */
+function stripAttestationMarker(input: string | undefined): string {
+  if (!input) return '';
+  const pattern = /\[\s*conflict\s*check\s*attested\s*\]/gi;
+  let result = input;
+  let prev: string;
+  do {
+    prev = result;
+    result = result.replace(pattern, '');
+  } while (result !== prev);
+  return result.trim();
 }
 
 interface EntityTransactionHandle {
@@ -181,14 +204,16 @@ async function atomicClaimAssignmentOffer(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ReferralAssignment"
+      ? `UPDATE "__mj_bizappsreferrals"."ReferralAssignment"
          SET "Status" = $1, "RespondedAt" = $2, "ResponseNotes" = COALESCE($3, "ResponseNotes"), "ResponseHours" = COALESCE($5, "ResponseHours")
          WHERE "ID" = $4 AND "Status" = 'Offered'
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
+      : `DECLARE @Claimed TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
          SET [Status] = @p0, [RespondedAt] = @p1, [ResponseNotes] = COALESCE(@p2, [ResponseNotes]), [ResponseHours] = COALESCE(@p4, [ResponseHours])
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p3 AND [Status] = N'Offered'`;
+         OUTPUT INSERTED.[ID] INTO @Claimed ([ID])
+         WHERE [ID] = @p3 AND [Status] = N'Offered';
+         SELECT [ID] FROM @Claimed;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(
       sql,
       [nextStatus, respondedAt, notes, assignment.ID, responseHours],
@@ -257,16 +282,18 @@ async function atomicIncrementProCapacity(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ProfessionalProfile"
+      ? `UPDATE "__mj_bizappsreferrals"."ProfessionalProfile"
          SET "ActiveReferralCount" = "ActiveReferralCount" + 1,
              "TotalAcceptedCount" = "TotalAcceptedCount" + 1
          WHERE "ID" = $1 AND "ActiveReferralCount" < "MaxConcurrentReferrals"
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
+      : `DECLARE @Updated TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
          SET [ActiveReferralCount] = [ActiveReferralCount] + 1,
              [TotalAcceptedCount] = [TotalAcceptedCount] + 1
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p0 AND [ActiveReferralCount] < [MaxConcurrentReferrals]`;
+         OUTPUT INSERTED.[ID] INTO @Updated ([ID])
+         WHERE [ID] = @p0 AND [ActiveReferralCount] < [MaxConcurrentReferrals];
+         SELECT [ID] FROM @Updated;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(sql, [pro.ID], undefined, contextUser);
     if (rows.length !== 1) {
       throw new InvalidLifecycleStateError(
@@ -300,16 +327,18 @@ async function atomicDecrementProCapacityOnCompletion(
   if (hasSqlSupport(provider)) {
     const isPostgres = provider.PlatformKey === 'postgresql';
     const sql = isPostgres
-      ? `UPDATE __mj_BizAppsReferrals."ProfessionalProfile"
+      ? `UPDATE "__mj_bizappsreferrals"."ProfessionalProfile"
          SET "ActiveReferralCount" = CASE WHEN "ActiveReferralCount" > 0 THEN "ActiveReferralCount" - 1 ELSE 0 END,
              "TotalCompletedCount" = "TotalCompletedCount" + 1
          WHERE "ID" = $1
          RETURNING "ID"`
-      : `UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
+      : `DECLARE @Updated TABLE ([ID] UNIQUEIDENTIFIER);
+         UPDATE [__mj_BizAppsReferrals].[ProfessionalProfile]
          SET [ActiveReferralCount] = CASE WHEN [ActiveReferralCount] > 0 THEN [ActiveReferralCount] - 1 ELSE 0 END,
              [TotalCompletedCount] = [TotalCompletedCount] + 1
-         OUTPUT INSERTED.[ID]
-         WHERE [ID] = @p0`;
+         OUTPUT INSERTED.[ID] INTO @Updated ([ID])
+         WHERE [ID] = @p0;
+         SELECT [ID] FROM @Updated;`;
     const rows = await provider.ExecuteSQL<{ ID: string }>(sql, [pro.ID], undefined, contextUser);
     if (rows.length !== 1) {
       throw new PersistenceError(`Failed to update completion counters for ProfessionalProfile '${pro.ID}'.`);
@@ -442,7 +471,17 @@ export class CascadeRoutingService {
     const txProvider = resolveTransactionalProvider(provider);
     const rv = new RunView(txProvider);
 
-    return withEntityTransaction(txProvider, async (md) => {
+    let postCommitOffer: {
+      assignment: ReferralAssignmentEntity;
+      request: ReferralRequestEntity;
+    } | null = null;
+    let postCommitEscalationId: string | null = null;
+
+    const result = await ReferralsNotificationService.WithManagedScope<CascadeRoutingResult>(
+      'assignment',
+      validRequestId,
+      () =>
+      withEntityTransaction<CascadeRoutingResult>(txProvider, async (md) => {
       const request = await md.GetEntityObject<ReferralRequestEntity>(
         'MJ_BizApps_Referrals: Referral Requests',
         contextUser,
@@ -562,7 +601,7 @@ export class CascadeRoutingService {
       if (eligibleCandidates.length === 0) {
         request.Status = 'Exhausted';
         await saveOrThrow(request, 'Exhausted ReferralRequest');
-        await SlaEscalationService.RaiseEscalation(
+        const exhaustedEsc = await SlaEscalationService.RaiseEscalation(
           {
             ReferralRequestID: validRequestId,
             TriggerType: 'CascadeExhausted',
@@ -573,7 +612,11 @@ export class CascadeRoutingService {
           },
           contextUser,
           txProvider,
+          'None',
         );
+        if (exhaustedEsc.Raised) {
+          postCommitEscalationId = exhaustedEsc.ReferralEscalationID;
+        }
 
         ReferralTelemetry.RecordOperation({
           Operation: 'RouteReferral',
@@ -627,6 +670,7 @@ export class CascadeRoutingService {
         if (i === 0) {
           activeAssignmentId = assignment.ID;
           activeProfessionalId = c.ProfessionalProfileID;
+          postCommitOffer = { assignment, request };
         }
       }
 
@@ -657,7 +701,32 @@ export class CascadeRoutingService {
         SLADeadlineAt: slaDeadline.toISOString(),
         ConflictRejectedCount: conflictRejectedCount,
       };
-    });
+    }),
+    );
+
+    if (postCommitOffer) {
+      const offer = postCommitOffer as {
+        assignment: ReferralAssignmentEntity;
+        request: ReferralRequestEntity;
+      };
+      await ReferralsNotificationService.NotifyAssignmentOffered({
+        assignment: offer.assignment,
+        request: offer.request,
+        contextUser,
+        provider: txProvider,
+      });
+    }
+
+    if (postCommitEscalationId) {
+      await SlaEscalationService.NotifyEscalation(
+        postCommitEscalationId,
+        contextUser,
+        txProvider,
+        'NotificationEngine',
+      );
+    }
+
+    return result;
   }
 
   /**
@@ -671,6 +740,7 @@ export class CascadeRoutingService {
       Action: AssignmentResponseAction;
       Notes?: string;
       DeclineReason?: string;
+      ConflictCheckAttested?: boolean;
     },
     contextUser: UserInfo,
     provider?: IMetadataProvider & IRunViewProvider,
@@ -680,57 +750,78 @@ export class CascadeRoutingService {
     const txProvider = resolveTransactionalProvider(provider);
     const rv = new RunView(txProvider);
 
-    return withEntityTransaction(txProvider, async (md) => {
-      const assignment = await md.GetEntityObject<ReferralAssignmentEntity>(
-        'MJ_BizApps_Referrals: Referral Assignments',
-        contextUser,
-      );
-      if (!(await assignment.Load(validAssignmentId))) {
-        throw new PersistenceError(`ReferralAssignment '${validAssignmentId}' not found.`);
-      }
+    let postCommitNextOffer: {
+      assignment: ReferralAssignmentEntity;
+      request: ReferralRequestEntity;
+    } | null = null;
+    let postCommitExhaustedEscalationId: string | null = null;
+    let shouldSelfHealStamp = false;
 
-      const pro = await md.GetEntityObject<ProfessionalProfileEntity>(
-        'MJ_BizApps_Referrals: Professional Profiles',
-        contextUser,
-      );
-      if (!(await pro.Load(AssertValidUUID(assignment.ProfessionalProfileID, 'ProfessionalProfileID')))) {
-        throw new PersistenceError(`ProfessionalProfile '${assignment.ProfessionalProfileID}' not found.`);
-      }
+    let outcome: ResponseOutcome;
+    try {
+      outcome = await ReferralsNotificationService.WithManagedScope<ResponseOutcome>(
+        'assignment',
+        validAssignmentId,
+        () =>
+          withEntityTransaction<ResponseOutcome>(txProvider, async (md) => {
+            const assignment = await md.GetEntityObject<ReferralAssignmentEntity>(
+              'MJ_BizApps_Referrals: Referral Assignments',
+              contextUser,
+            );
+            if (!(await assignment.Load(validAssignmentId))) {
+              throw new PersistenceError(`ReferralAssignment '${validAssignmentId}' not found.`);
+            }
 
-      if (!UUIDsEqual(pro.UserID, contextUser.ID) && !IsAssociationAdmin(contextUser)) {
-        throw new AuthorizationError(
-          `User '${contextUser.ID}' is not authorized to respond to assignment '${validAssignmentId}' for professional '${pro.ID}'.`,
-        );
-      }
+            const pro = await md.GetEntityObject<ProfessionalProfileEntity>(
+              'MJ_BizApps_Referrals: Professional Profiles',
+              contextUser,
+            );
+            if (!(await pro.Load(AssertValidUUID(assignment.ProfessionalProfileID, 'ProfessionalProfileID')))) {
+              throw new PersistenceError(`ProfessionalProfile '${assignment.ProfessionalProfileID}' not found.`);
+            }
 
-      if (assignment.Status !== 'Offered') {
-        throw new ConcurrencyConflictError(
-          `ReferralAssignment '${validAssignmentId}' is in status '${assignment.Status}', expected 'Offered'.`,
-        );
-      }
+            if (!UUIDsEqual(pro.UserID, contextUser.ID) && !IsAssociationAdmin(contextUser)) {
+              throw new AuthorizationError(
+                `User '${contextUser.ID}' is not authorized to respond to assignment '${validAssignmentId}' for professional '${pro.ID}'.`,
+              );
+            }
 
-      const request = await md.GetEntityObject<ReferralRequestEntity>(
-        'MJ_BizApps_Referrals: Referral Requests',
-        contextUser,
-      );
-      if (!(await request.Load(AssertValidUUID(assignment.ReferralRequestID, 'ReferralRequestID')))) {
-        throw new PersistenceError(`ReferralRequest '${assignment.ReferralRequestID}' not found.`);
-      }
+            if (params.Action === 'Accept' && params.ConflictCheckAttested !== true) {
+              throw new InvalidLifecycleStateError(
+                'Conflict-check attestation is required before accepting a referral assignment.',
+              );
+            }
 
-      if (request.Status !== 'Routed') {
-        throw new InvalidLifecycleStateError(
-          `Cannot respond to assignment when ReferralRequest '${request.ID}' is in status '${request.Status}'.`,
-        );
-      }
+            if (assignment.Status !== 'Offered') {
+              shouldSelfHealStamp = true;
+              throw new ConcurrencyConflictError(
+                `ReferralAssignment '${validAssignmentId}' is in status '${assignment.Status}', expected 'Offered'.`,
+              );
+            }
 
-      const now = new Date();
+            const request = await md.GetEntityObject<ReferralRequestEntity>(
+              'MJ_BizApps_Referrals: Referral Requests',
+              contextUser,
+            );
+            if (!(await request.Load(AssertValidUUID(assignment.ReferralRequestID, 'ReferralRequestID')))) {
+              throw new PersistenceError(`ReferralRequest '${assignment.ReferralRequestID}' not found.`);
+            }
 
-      if (params.Action === 'Accept') {
-        if (assignment.SLADeadlineAt != null && new Date(assignment.SLADeadlineAt).getTime() <= now.getTime()) {
-          throw new InvalidLifecycleStateError(
-            `ReferralAssignment '${validAssignmentId}' SLA deadline (${new Date(assignment.SLADeadlineAt).toISOString()}) has expired.`,
-          );
-        }
+            if (request.Status !== 'Routed') {
+              throw new InvalidLifecycleStateError(
+                `Cannot respond to assignment when ReferralRequest '${request.ID}' is in status '${request.Status}'.`,
+              );
+            }
+
+            const now = new Date();
+
+            if (params.Action === 'Accept') {
+              if (assignment.SLADeadlineAt != null && new Date(assignment.SLADeadlineAt).getTime() <= now.getTime()) {
+                shouldSelfHealStamp = true;
+                throw new InvalidLifecycleStateError(
+                  `ReferralAssignment '${validAssignmentId}' SLA deadline (${new Date(assignment.SLADeadlineAt).toISOString()}) has expired.`,
+                );
+              }
 
         if (!pro.IsActive || pro.VerificationStatus !== 'Verified') {
           throw new InvalidLifecycleStateError(
@@ -744,20 +835,41 @@ export class CascadeRoutingService {
           );
         }
 
-        // CR-22: re-verify effective availability at accept-time - an OnLeave/Paused
-        // window added, or a ReducedCapacity override reached, since the offer was made
-        // must still block acceptance even though the coarse AvailabilityStatus passed above.
-        const acceptWindowsRes = await rv.RunView<ProfessionalAvailabilityWindowEntity>(
-          {
-            EntityName: 'MJ_BizApps_Referrals: Professional Availability Windows',
-            ExtraFilter: `ProfessionalProfileID = '${pro.ID}' AND IsActive = 1`,
-            ResultType: 'entity_object',
-          },
+        // CR-22: batch availability windows together with standing & conflict screening context
+        // in a single RunViews round-trip, then validate availability -> capacity -> standing -> conflicts.
+        const validProId = AssertValidUUID(pro.ID, 'ProfessionalProfileID');
+        const validRequestId = AssertValidUUID(request.ID, 'ReferralRequestID');
+        const validJurisdictionId = AssertValidUUID(request.JurisdictionID, 'JurisdictionID');
+
+        const revalBatch = await rv.RunViews(
+          [
+            {
+              EntityName: 'MJ_BizApps_Referrals: Professional Availability Windows',
+              ExtraFilter: `ProfessionalProfileID = '${validProId}' AND IsActive = 1`,
+              ResultType: 'simple',
+            },
+            {
+              EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions',
+              ExtraFilter: `ProfessionalProfileID = '${validProId}' AND JurisdictionID = '${validJurisdictionId}'`,
+              ResultType: 'simple',
+            },
+            {
+              EntityName: 'MJ_BizApps_Referrals: Conflict Check Parties',
+              ExtraFilter: `ReferralRequestID = '${validRequestId}'`,
+              ResultType: 'simple',
+            },
+            {
+              EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
+              ExtraFilter: "Status IN ('Offered', 'Accepted')",
+              ResultType: 'simple',
+            },
+          ],
           contextUser,
         );
+
         const acceptAvailability = CapacityReadinessService.ResolveEffectiveAvailability(
           pro,
-          acceptWindowsRes.Success ? acceptWindowsRes.Results : [],
+          revalBatch[0]?.Success ? (revalBatch[0].Results as ProfessionalAvailabilityWindowEntity[]) : [],
         );
         if (acceptAvailability.IsBlocked) {
           throw new InvalidLifecycleStateError(
@@ -771,38 +883,13 @@ export class CascadeRoutingService {
           );
         }
 
-        const validProId = AssertValidUUID(pro.ID, 'ProfessionalProfileID');
-        const validRequestId = AssertValidUUID(request.ID, 'ReferralRequestID');
-        const validJurisdictionId = AssertValidUUID(request.JurisdictionID, 'JurisdictionID');
-
-        const revalBatch = await rv.RunViews(
-          [
-            {
-              EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions',
-              ExtraFilter: `ProfessionalProfileID = '${validProId}' AND JurisdictionID = '${validJurisdictionId}'`,
-              ResultType: 'entity_object',
-            },
-            {
-              EntityName: 'MJ_BizApps_Referrals: Conflict Check Parties',
-              ExtraFilter: `ReferralRequestID = '${validRequestId}'`,
-              ResultType: 'entity_object',
-            },
-            {
-              EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
-              ExtraFilter: "Status IN ('Offered', 'Accepted')",
-              ResultType: 'entity_object',
-            },
-          ],
-          contextUser,
-        );
-
-        if (!revalBatch[0]?.Success || !revalBatch[1]?.Success || !revalBatch[2]?.Success) {
+        if (!revalBatch[1]?.Success || !revalBatch[2]?.Success || !revalBatch[3]?.Success) {
           throw new ConflictScreeningUnavailableError(
             'Failed to load licensing standing and conflict screening context during acceptance.',
           );
         }
 
-        const jurLinks = revalBatch[0].Results as ProfessionalJurisdictionEntity[];
+        const jurLinks = revalBatch[1].Results as ProfessionalJurisdictionEntity[];
         const standingOk = jurLinks.some(
           (l) => l.StandingStatus === 'GoodStanding' || l.StandingStatus === 'ProHacVice',
         );
@@ -812,8 +899,8 @@ export class CascadeRoutingService {
           );
         }
 
-        const requestParties = revalBatch[1].Results as ConflictCheckPartyEntity[];
-        const otherActiveAssignments = (revalBatch[2].Results as ReferralAssignmentEntity[]).filter(
+        const requestParties = revalBatch[2].Results as ConflictCheckPartyEntity[];
+        const otherActiveAssignments = (revalBatch[3].Results as ReferralAssignmentEntity[]).filter(
           (a) => !UUIDsEqual(a.ID, assignment.ID),
         );
         const activeMatterParties: ActiveMatterPartyRecord[] = [];
@@ -864,12 +951,17 @@ export class CascadeRoutingService {
             ? roundTo2((now.getTime() - new Date(assignment.OfferedAt).getTime()) / (60 * 60 * 1000))
             : null;
 
+        const sanitizedNotes = stripAttestationMarker(params.Notes);
+        const acceptNotes = sanitizedNotes
+          ? `${sanitizedNotes} [ConflictCheckAttested]`
+          : 'Conflict check attested by professional. [ConflictCheckAttested]';
+
         await atomicClaimAssignmentOffer(
           txProvider,
           assignment,
           'Accepted',
           now,
-          params.Notes ?? null,
+          acceptNotes,
           contextUser,
           acceptResponseHours,
         );
@@ -935,12 +1027,15 @@ export class CascadeRoutingService {
           ? roundTo2((now.getTime() - new Date(assignment.OfferedAt).getTime()) / (60 * 60 * 1000))
           : null;
 
+      const sanitizedDeclineNotes = stripAttestationMarker(params.Notes);
+      const sanitizedDeclineReason = stripAttestationMarker(params.DeclineReason);
+
       await atomicClaimAssignmentOffer(
         txProvider,
         assignment,
         nextStatus,
         now,
-        params.Notes ?? null,
+        sanitizedDeclineNotes || null,
         contextUser,
         declineResponseHours,
       );
@@ -948,14 +1043,15 @@ export class CascadeRoutingService {
       if (params.Action === 'ConflictReject') {
         assignment.Status = 'ConflictRejected';
         assignment.ConflictStatus = 'ConflictFound';
-        assignment.ConflictReason = params.DeclineReason ?? params.Notes ?? 'Self-reported conflict of interest.';
+        assignment.ConflictReason =
+          sanitizedDeclineReason || sanitizedDeclineNotes || 'Self-reported conflict of interest.';
         if (declineResponseHours != null) {
           assignment.ResponseHours = declineResponseHours;
         }
         await saveOrThrow(assignment, 'ConflictRejected ReferralAssignment metadata');
       } else {
         assignment.Status = 'Declined';
-        assignment.DeclineReason = params.DeclineReason ?? 'Declined by professional.';
+        assignment.DeclineReason = sanitizedDeclineReason || 'Declined by professional.';
         if (declineResponseHours != null) {
           assignment.ResponseHours = declineResponseHours;
         }
@@ -974,7 +1070,16 @@ export class CascadeRoutingService {
         }
       }
 
-      const nextOffer = await CascadeRoutingService.AdvanceCascade(request, contextUser, txProvider);
+      const cascadeResult = await ReferralsNotificationService.WithManagedScope('assignment', request.ID, () =>
+        CascadeRoutingService.advanceCascadeWithEscalation(request, contextUser, txProvider),
+      );
+      const nextOffer = cascadeResult.nextOffer;
+      if (nextOffer) {
+        postCommitNextOffer = { assignment: nextOffer, request };
+      }
+      if (cascadeResult.raisedEscalationId) {
+        postCommitExhaustedEscalationId = cascadeResult.raisedEscalationId;
+      }
 
       ReferralTelemetry.RecordOperation({
         Operation: 'RespondToReferral',
@@ -994,7 +1099,57 @@ export class CascadeRoutingService {
         NextOfferedAssignmentID: nextOffer?.ID ?? null,
         NextOfferedProfessionalID: nextOffer?.ProfessionalProfileID ?? null,
       };
-    });
+    }),
+      );
+    } catch (err) {
+      if (shouldSelfHealStamp) {
+        // Stamp outside the rolled-back transaction so stale actionable offer cards self-heal.
+        await ReferralsNotificationService.StampNotificationsActionCompleted(
+          {
+            resourceRecordId: validAssignmentId,
+            notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.ASSIGNMENT_OFFERED,
+            notificationTypeName: REFERRALS_NOTIFICATION_TYPES.ASSIGNMENT_OFFERED,
+          },
+          contextUser,
+          txProvider,
+        );
+      }
+      throw err;
+    }
+
+    await ReferralsNotificationService.StampNotificationsActionCompleted(
+      {
+        resourceRecordId: validAssignmentId,
+        notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.ASSIGNMENT_OFFERED,
+        notificationTypeName: REFERRALS_NOTIFICATION_TYPES.ASSIGNMENT_OFFERED,
+      },
+      contextUser,
+      txProvider,
+    );
+
+    if (postCommitNextOffer) {
+      const nextOfferRecord = postCommitNextOffer as {
+        assignment: ReferralAssignmentEntity;
+        request: ReferralRequestEntity;
+      };
+      await ReferralsNotificationService.NotifyAssignmentOffered({
+        assignment: nextOfferRecord.assignment,
+        request: nextOfferRecord.request,
+        contextUser,
+        provider: txProvider,
+      });
+    }
+
+    if (postCommitExhaustedEscalationId) {
+      await SlaEscalationService.NotifyEscalation(
+        postCommitExhaustedEscalationId,
+        contextUser,
+        txProvider,
+        'NotificationEngine',
+      );
+    }
+
+    return outcome;
   }
 
   /**
@@ -1007,33 +1162,45 @@ export class CascadeRoutingService {
     contextUser: UserInfo,
     provider?: IMetadataProvider & IRunViewProvider,
   ): Promise<ReferralAssignmentEntity | null> {
+    const result = await CascadeRoutingService.advanceCascadeWithEscalation(request, contextUser, provider);
+    return result.nextOffer;
+  }
+
+  private static async advanceCascadeWithEscalation(
+    request: ReferralRequestEntity,
+    contextUser: UserInfo,
+    provider?: IMetadataProvider & IRunViewProvider,
+  ): Promise<{ nextOffer: ReferralAssignmentEntity | null; raisedEscalationId: string | null }> {
     const md = provider ?? new Metadata();
     const rv = new RunView(provider);
     const validRequestId = AssertValidUUID(request.ID, 'ReferralRequestID');
     const validPracticeId = AssertValidUUID(request.PracticeAreaID, 'PracticeAreaID');
     const validJurisdictionId = AssertValidUUID(request.JurisdictionID, 'JurisdictionID');
 
-    const batchRes = await rv.RunViews(
-      [
-        {
-          EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
-          ExtraFilter: `ReferralRequestID = '${validRequestId}' AND Status = 'Queued'`,
-          OrderBy: 'CascadeOrder ASC',
-          ResultType: 'entity_object',
-        },
-        {
-          EntityName: 'MJ_BizApps_Referrals: Conflict Check Parties',
-          ExtraFilter: `ReferralRequestID = '${validRequestId}'`,
-          ResultType: 'entity_object',
-        },
-        {
-          EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
-          ExtraFilter: "Status IN ('Offered', 'Accepted')",
-          ResultType: 'entity_object',
-        },
-      ],
-      contextUser,
-    );
+    const [, batchRes] = await Promise.all([
+      ReferralsEngineBase.Instance.Config(false, contextUser, provider),
+      rv.RunViews(
+        [
+          {
+            EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
+            ExtraFilter: `ReferralRequestID = '${validRequestId}' AND Status = 'Queued'`,
+            OrderBy: 'CascadeOrder ASC',
+            ResultType: 'entity_object',
+          },
+          {
+            EntityName: 'MJ_BizApps_Referrals: Conflict Check Parties',
+            ExtraFilter: `ReferralRequestID = '${validRequestId}'`,
+            ResultType: 'simple',
+          },
+          {
+            EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
+            ExtraFilter: "Status IN ('Offered', 'Accepted')",
+            ResultType: 'simple',
+          },
+        ],
+        contextUser,
+      ),
+    ]);
 
     if (!batchRes[0]?.Success || !batchRes[1]?.Success || !batchRes[2]?.Success) {
       throw new ConflictScreeningUnavailableError('Failed to load cascade revalidation context.');
@@ -1052,7 +1219,7 @@ export class CascadeRoutingService {
         {
           EntityName: 'MJ_BizApps_Referrals: Conflict Check Parties',
           ExtraFilter: `ReferralRequestID IN (${reqIds})`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
         contextUser,
       );
@@ -1074,9 +1241,13 @@ export class CascadeRoutingService {
       }
     }
 
-    const tier = await md.GetEntityObject<ReferralTierEntity>('MJ_BizApps_Referrals: Referral Tiers', contextUser);
-    if (!(await tier.Load(request.ReferralTierID))) {
-      throw new PersistenceError(`ReferralTier '${request.ReferralTierID}' not found.`);
+    let tier = ReferralsEngineBase.Instance.ReferralTierById(request.ReferralTierID);
+    if (!tier) {
+      const loadedTier = await md.GetEntityObject<ReferralTierEntity>('MJ_BizApps_Referrals: Referral Tiers', contextUser);
+      if (!(await loadedTier.Load(request.ReferralTierID))) {
+        throw new PersistenceError(`ReferralTier '${request.ReferralTierID}' not found.`);
+      }
+      tier = loadedTier;
     }
     for (const candidateAssignment of queuedList) {
       const validProId = AssertValidUUID(candidateAssignment.ProfessionalProfileID, 'ProfessionalProfileID');
@@ -1091,17 +1262,17 @@ export class CascadeRoutingService {
           {
             EntityName: 'MJ_BizApps_Referrals: Professional Practice Areas',
             ExtraFilter: `ProfessionalProfileID = '${validProId}' AND PracticeAreaID = '${validPracticeId}'`,
-            ResultType: 'entity_object',
+            ResultType: 'simple',
           },
           {
             EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions',
             ExtraFilter: `ProfessionalProfileID = '${validProId}' AND JurisdictionID = '${validJurisdictionId}'`,
-            ResultType: 'entity_object',
+            ResultType: 'simple',
           },
           {
             EntityName: 'MJ_BizApps_Referrals: Professional Availability Windows',
             ExtraFilter: `ProfessionalProfileID = '${validProId}' AND IsActive = 1`,
-            ResultType: 'entity_object',
+            ResultType: 'simple',
           },
         ],
         contextUser,
@@ -1156,18 +1327,32 @@ export class CascadeRoutingService {
       candidateAssignment.Status = 'Offered';
       candidateAssignment.OfferedAt = now;
       candidateAssignment.SLADeadlineAt = CapacityReadinessService.ComputeSLADeadline(now, tier, request.UrgencyLevel);
-      await saveOrThrow(candidateAssignment, 'Promoted ReferralAssignment');
+
+      const alreadyManaged = ReferralsNotificationService.IsManagedByService('assignment', validRequestId);
+      await ReferralsNotificationService.WithManagedScope('assignment', validRequestId, () =>
+        saveOrThrow(candidateAssignment, 'Promoted ReferralAssignment'),
+      );
 
       request.Status = 'Routed';
       request.CurrentCascadeStep = candidateAssignment.CascadeOrder;
       await saveOrThrow(request, 'Updated ReferralRequest CascadeStep');
 
-      return candidateAssignment;
+      if (!alreadyManaged) {
+        await ReferralsNotificationService.NotifyAssignmentOffered({
+          assignment: candidateAssignment,
+          request,
+          contextUser,
+          provider,
+        });
+      }
+
+      return { nextOffer: candidateAssignment, raisedEscalationId: null };
     }
 
+    const alreadyManagedOnExhaust = ReferralsNotificationService.IsManagedByService('assignment', validRequestId);
     request.Status = 'Exhausted';
     await saveOrThrow(request, 'Exhausted ReferralRequest');
-    await SlaEscalationService.RaiseEscalation(
+    const exhaustedEsc = await SlaEscalationService.RaiseEscalation(
       {
         ReferralRequestID: validRequestId,
         TriggerType: 'CascadeExhausted',
@@ -1178,8 +1363,12 @@ export class CascadeRoutingService {
       },
       contextUser,
       resolveTransactionalProvider(provider),
+      alreadyManagedOnExhaust ? 'None' : 'NotificationEngine',
     );
-    return null;
+    return {
+      nextOffer: null,
+      raisedEscalationId: alreadyManagedOnExhaust && exhaustedEsc.Raised ? exhaustedEsc.ReferralEscalationID : null,
+    };
   }
 
   /**
@@ -1251,69 +1440,125 @@ export class CascadeRoutingService {
     let exhaustedCount = 0;
 
     for (const assignment of expiredList) {
-      await withEntityTransaction(txProvider, async (md) => {
-        if (hasSqlSupport(txProvider)) {
-          const isPostgres = txProvider.PlatformKey === 'postgresql';
-          const claimSql = isPostgres
-            ? `UPDATE __mj_BizAppsReferrals."ReferralAssignment"
-               SET "Status" = 'Expired', "RespondedAt" = $1
-               WHERE "ID" = $2 AND "Status" = 'Offered' AND "SLADeadlineAt" < $1
-               RETURNING "ID"`
-            : `UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
-               SET [Status] = N'Expired', [RespondedAt] = @p0
-               OUTPUT INSERTED.[ID]
-               WHERE [ID] = @p1 AND [Status] = N'Offered' AND [SLADeadlineAt] < @p0`;
-          const claimed = await txProvider.ExecuteSQL<{ ID: string }>(
-            claimSql,
-            [asOfDate, assignment.ID],
-            undefined,
-            contextUser,
-          );
-          if (claimed.length !== 1) {
-            return;
-          }
-        } else {
-          if (assignment.Status !== 'Offered') {
-            return;
-          }
-          assignment.Status = 'Expired';
-          assignment.RespondedAt = asOfDate;
-          await saveOrThrow(assignment, 'Expired ReferralAssignment');
-        }
-        processedIds.push(assignment.ID);
-        await SlaEscalationService.RaiseEscalation(
+      let assignmentExpired = false;
+      let nextPromotedOffer: {
+        assignment: ReferralAssignmentEntity;
+        request: ReferralRequestEntity;
+      } | null = null;
+      const postCommitEscalationIds: string[] = [];
+
+      await ReferralsNotificationService.WithManagedScope('assignment', assignment.ID, () =>
+        ReferralsNotificationService.WithManagedScope('assignment', assignment.ReferralRequestID, () =>
+          withEntityTransaction(txProvider, async (md) => {
+            if (hasSqlSupport(txProvider)) {
+              const isPostgres = txProvider.PlatformKey === 'postgresql';
+              const claimSql = isPostgres
+                ? `UPDATE "__mj_bizappsreferrals"."ReferralAssignment"
+                   SET "Status" = 'Expired', "RespondedAt" = $1
+                   WHERE "ID" = $2 AND "Status" = 'Offered' AND "SLADeadlineAt" < $1
+                   RETURNING "ID"`
+                : `DECLARE @Claimed TABLE ([ID] UNIQUEIDENTIFIER);
+                   UPDATE [__mj_BizAppsReferrals].[ReferralAssignment]
+                   SET [Status] = N'Expired', [RespondedAt] = @p0
+                   OUTPUT INSERTED.[ID] INTO @Claimed ([ID])
+                   WHERE [ID] = @p1 AND [Status] = N'Offered' AND [SLADeadlineAt] < @p0;
+                   SELECT [ID] FROM @Claimed;`;
+              const claimed = await txProvider.ExecuteSQL<{ ID: string }>(
+                claimSql,
+                [asOfDate, assignment.ID],
+                undefined,
+                contextUser,
+              );
+              if (claimed.length !== 1) {
+                return;
+              }
+            } else {
+              if (assignment.Status !== 'Offered') {
+                return;
+              }
+              assignment.Status = 'Expired';
+              assignment.RespondedAt = asOfDate;
+              await saveOrThrow(assignment, 'Expired ReferralAssignment');
+            }
+            assignmentExpired = true;
+            processedIds.push(assignment.ID);
+            const breachEsc = await SlaEscalationService.RaiseEscalation(
+              {
+                ReferralRequestID: assignment.ReferralRequestID,
+                ReferralAssignmentID: assignment.ID,
+                TriggerType: 'SLABreach',
+                EscalationLevel: 1,
+                RecommendedAction: 'ReassignNextCandidate',
+                Notes: `SLA deadline breached at ${asOfDate.toISOString()} for assignment offered to professional; cascading to next candidate.`,
+                DedupKey: `SLABreach:${assignment.ID}`,
+              },
+              contextUser,
+              md,
+              'None',
+            );
+            if (breachEsc.Raised) {
+              postCommitEscalationIds.push(breachEsc.ReferralEscalationID);
+            }
+
+            let request = requestById.get(assignment.ReferralRequestID.toLowerCase());
+            if (!request) {
+              const loadedReq = await md.GetEntityObject<ReferralRequestEntity>(
+                'MJ_BizApps_Referrals: Referral Requests',
+                contextUser,
+              );
+              if (await loadedReq.Load(AssertValidUUID(assignment.ReferralRequestID, 'ReferralRequestID'))) {
+                request = loadedReq;
+              }
+            }
+            if (request) {
+              const cascadeRes = await CascadeRoutingService.advanceCascadeWithEscalation(request, contextUser, txProvider);
+              if (cascadeRes.nextOffer) {
+                cascadedCount++;
+                nextPromotedOffer = { assignment: cascadeRes.nextOffer, request };
+              } else {
+                exhaustedCount++;
+              }
+              if (cascadeRes.raisedEscalationId) {
+                postCommitEscalationIds.push(cascadeRes.raisedEscalationId);
+              }
+            }
+          }),
+        ),
+      );
+
+      if (assignmentExpired) {
+        await ReferralsNotificationService.StampNotificationsActionCompleted(
           {
-            ReferralRequestID: assignment.ReferralRequestID,
-            ReferralAssignmentID: assignment.ID,
-            TriggerType: 'SLABreach',
-            EscalationLevel: 1,
-            RecommendedAction: 'ReassignNextCandidate',
-            Notes: `SLA deadline breached at ${asOfDate.toISOString()} for assignment offered to professional; cascading to next candidate.`,
-            DedupKey: `SLABreach:${assignment.ID}`,
+            resourceRecordId: assignment.ID,
+            notificationTypeId: REFERRALS_NOTIFICATION_TYPE_IDS.ASSIGNMENT_OFFERED,
+            notificationTypeName: REFERRALS_NOTIFICATION_TYPES.ASSIGNMENT_OFFERED,
           },
           contextUser,
-          md,
+          txProvider,
         );
+      }
 
-        let request = requestById.get(assignment.ReferralRequestID.toLowerCase());
-        if (!request) {
-          const loadedReq = await md.GetEntityObject<ReferralRequestEntity>(
-            'MJ_BizApps_Referrals: Referral Requests',
-            contextUser,
-          );
-          if (await loadedReq.Load(AssertValidUUID(assignment.ReferralRequestID, 'ReferralRequestID'))) {
-            request = loadedReq;
-          }
-        }
-        if (request) {
-          const nextOffer = await CascadeRoutingService.AdvanceCascade(request, contextUser, txProvider);
-          if (nextOffer) {
-            cascadedCount++;
-          } else {
-            exhaustedCount++;
-          }
-        }
-      });
+      for (const escId of postCommitEscalationIds) {
+        await SlaEscalationService.NotifyEscalation(
+          escId,
+          contextUser,
+          txProvider,
+          'NotificationEngine',
+        );
+      }
+
+      if (nextPromotedOffer) {
+        const promoted = nextPromotedOffer as {
+          assignment: ReferralAssignmentEntity;
+          request: ReferralRequestEntity;
+        };
+        await ReferralsNotificationService.NotifyAssignmentOffered({
+          assignment: promoted.assignment,
+          request: promoted.request,
+          contextUser,
+          provider: txProvider,
+        });
+      }
     }
 
     ReferralTelemetry.RecordOperation({
@@ -1446,7 +1691,14 @@ export class CascadeRoutingService {
     const validAssignmentId = AssertValidUUID(params.ReferralAssignmentID, 'ReferralAssignmentID');
     const txProvider = resolveTransactionalProvider(provider);
 
-    return withEntityTransaction(txProvider, async (md, compensation) => {
+    let postCommitOutcome: {
+      recordId: string;
+      request: ReferralRequestEntity;
+      outcomeStatus: ReferralOutcomeEntity['OutcomeStatus'];
+    } | null = null;
+
+    const completionResult = await ReferralsNotificationService.WithManagedScope('outcome', validAssignmentId, () =>
+      withEntityTransaction(txProvider, async (md, compensation) => {
       const assignment = await md.GetEntityObject<ReferralAssignmentEntity>(
         'MJ_BizApps_Referrals: Referral Assignments',
         contextUser,
@@ -1558,6 +1810,12 @@ export class CascadeRoutingService {
       request.CompletedAt = now;
       await saveOrThrow(request, 'Completed ReferralRequest');
 
+      postCommitOutcome = {
+        recordId: outcome.ID,
+        request,
+        outcomeStatus: outcome.OutcomeStatus,
+      };
+
       return {
         ReferralAssignmentID: assignment.ID,
         ReferralRequestID: request.ID,
@@ -1565,7 +1823,27 @@ export class CascadeRoutingService {
         AssignmentStatus: assignment.Status,
         RequestStatus: request.Status,
       };
-    });
+    }),
+    );
+
+    if (postCommitOutcome) {
+      const outcomeInfo = postCommitOutcome as {
+        recordId: string;
+        request: ReferralRequestEntity;
+        outcomeStatus: ReferralOutcomeEntity['OutcomeStatus'];
+      };
+      await ReferralsNotificationService.NotifyOutcomeOrFeedbackRecorded({
+        kind: 'Outcome',
+        recordId: outcomeInfo.recordId,
+        request: outcomeInfo.request,
+        assignmentId: validAssignmentId,
+        outcomeStatus: outcomeInfo.outcomeStatus,
+        contextUser,
+        provider: txProvider,
+      });
+    }
+
+    return completionResult;
   }
 
   /**
@@ -1597,7 +1875,25 @@ export class CascadeRoutingService {
     const txProvider = resolveTransactionalProvider(provider);
     const rv = new RunView(txProvider);
 
-    return withEntityTransaction(txProvider, async (md) => {
+    let postCommitReopenOffer: {
+      assignment: ReferralAssignmentEntity;
+      request: ReferralRequestEntity;
+    } | null = null;
+
+    const reopenResult = await ReferralsNotificationService.WithManagedScope<{
+      Reopened: boolean;
+      Status: ReferralRequestStatus;
+      ActiveAssignmentID: string | null;
+      ActiveProfessionalID: string | null;
+      SLADeadlineAt: string | null;
+    }>('assignment', validRequestId, () =>
+      withEntityTransaction<{
+        Reopened: boolean;
+        Status: ReferralRequestStatus;
+        ActiveAssignmentID: string | null;
+        ActiveProfessionalID: string | null;
+        SLADeadlineAt: string | null;
+      }>(txProvider, async (md) => {
       const request = await md.GetEntityObject<ReferralRequestEntity>('MJ_BizApps_Referrals: Referral Requests', contextUser);
       if (!(await request.Load(validRequestId))) {
         throw new PersistenceError(`ReferralRequest '${validRequestId}' not found.`);
@@ -1608,16 +1904,22 @@ export class CascadeRoutingService {
         );
       }
 
-      const tier = await md.GetEntityObject<ReferralTierEntity>('MJ_BizApps_Referrals: Referral Tiers', contextUser);
-      if (!(await tier.Load(AssertValidUUID(request.ReferralTierID, 'ReferralTierID')))) {
-        throw new PersistenceError(`ReferralTier '${request.ReferralTierID}' not found.`);
+      await ReferralsEngineBase.Instance.Config(false, contextUser, txProvider);
+      const validTierId = AssertValidUUID(request.ReferralTierID, 'ReferralTierID');
+      let tier = ReferralsEngineBase.Instance.ReferralTierById(validTierId);
+      if (!tier) {
+        const loadedTier = await md.GetEntityObject<ReferralTierEntity>('MJ_BizApps_Referrals: Referral Tiers', contextUser);
+        if (!(await loadedTier.Load(validTierId))) {
+          throw new PersistenceError(`ReferralTier '${request.ReferralTierID}' not found.`);
+        }
+        tier = loadedTier;
       }
 
       const allAssignmentsRes = await rv.RunView<ReferralAssignmentEntity>(
         {
           EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
           ExtraFilter: `ReferralRequestID = '${validRequestId}'`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
         contextUser,
       );
@@ -1629,8 +1931,14 @@ export class CascadeRoutingService {
 
       let practiceAreaId = AssertValidUUID(request.PracticeAreaID, 'PracticeAreaID');
       if (options.ExpandToAncestorPracticeArea) {
-        const pa = await md.GetEntityObject<PracticeAreaEntity>('MJ_BizApps_Referrals: Practice Areas', contextUser);
-        if ((await pa.Load(practiceAreaId)) && pa.ParentID) {
+        let pa = ReferralsEngineBase.Instance.PracticeAreaById(practiceAreaId);
+        if (!pa) {
+          const loadedPa = await md.GetEntityObject<PracticeAreaEntity>('MJ_BizApps_Referrals: Practice Areas', contextUser);
+          if (await loadedPa.Load(practiceAreaId)) {
+            pa = loadedPa;
+          }
+        }
+        if (pa?.ParentID) {
           practiceAreaId = AssertValidUUID(pa.ParentID, 'ParentPracticeAreaID');
         }
       }
@@ -1700,6 +2008,8 @@ export class CascadeRoutingService {
         }
       }
 
+      postCommitReopenOffer = { assignment, request };
+
       return {
         Reopened: true,
         Status: 'Routed',
@@ -1707,6 +2017,22 @@ export class CascadeRoutingService {
         ActiveProfessionalID: assignment.ProfessionalProfileID,
         SLADeadlineAt: slaDeadline.toISOString(),
       };
-    });
+    }),
+    );
+
+    if (postCommitReopenOffer) {
+      const offer = postCommitReopenOffer as {
+        assignment: ReferralAssignmentEntity;
+        request: ReferralRequestEntity;
+      };
+      await ReferralsNotificationService.NotifyAssignmentOffered({
+        assignment: offer.assignment,
+        request: offer.request,
+        contextUser,
+        provider: txProvider,
+      });
+    }
+
+    return reopenResult;
   }
 }

@@ -14,12 +14,14 @@ import type {
   ReferralRequestEntity,
 } from '@mj-biz-apps/referrals-entities';
 import { IsAssociationAdmin } from './CascadeRoutingService.js';
+import { ReferralsNotificationService } from './notifications/ReferralsNotificationService.js';
 import type { FeedbackOutcomeStatus, FeedbackSubmittedByType } from './types.js';
 import {
   AssertValidUUID,
   AuthorizationError,
   EscapeSqlLiteral,
   PersistenceError,
+  REFERRALS_NOTIFICATION_COORDINATOR_ROLES,
   UUIDsEqual,
 } from './validation.js';
 
@@ -161,10 +163,7 @@ export interface SubmitReferralFeedbackResult {
 }
 
 const COORDINATOR_ROLES = new Set([
-  'coordinator',
-  'referral coordinator',
-  'administrator',
-  'association administrator',
+  ...REFERRALS_NOTIFICATION_COORDINATOR_ROLES.map((r) => r.toLowerCase()),
   'system administrator',
   'admin',
   'owner',
@@ -205,7 +204,7 @@ export async function ResolvePersonIdForUser(
     const personRes = await rv.RunView<{ ID: string }>(
       {
         EntityName: 'MJ_BizApps_Common: People',
-        ExtraFilter: `UserID = '${validUserId}'`,
+        ExtraFilter: `LinkedUserID = '${validUserId}'`,
         Fields: ['ID'],
         ResultType: 'simple',
       },
@@ -1876,7 +1875,10 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
     fb.OutcomeStatus = request.OutcomeStatus;
     fb.Comments = request.Comments?.trim() || null;
 
-    if (!(await fb.Save())) {
+    const fbSaved = await ReferralsNotificationService.WithManagedScope('feedback', validAssignmentId, () =>
+      fb.Save(),
+    );
+    if (!fbSaved) {
       throw new PersistenceError('Failed to save ReferralFeedback record.');
     }
 
@@ -1886,6 +1888,18 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
         contextUser,
         dp,
       );
+
+      await ReferralsNotificationService.NotifyOutcomeOrFeedbackRecorded({
+        kind: 'Feedback',
+        recordId: fb.ID,
+        request: referralRequest,
+        assignmentId: assignment.ID,
+        outcomeStatus: request.OutcomeStatus,
+        rating: request.Rating,
+        submittedByType: derivedSubmittedByType,
+        contextUser,
+        provider: dp,
+      });
 
       return {
         Success: true,
@@ -1927,32 +1941,29 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
     }
 
     const rv = new RunView(dp);
-    const [fbRes, assignRes] = await Promise.all([
-      rv.RunView<ReferralFeedbackEntity>(
+    const [fbRes, assignRes] = await rv.RunViews(
+      [
         {
           EntityName: 'MJ_BizApps_Referrals: Referral Feedbacks',
           ExtraFilter: `ProfessionalProfileID = '${validProfileId}'`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
-        contextUser,
-      ),
-      rv.RunView<ReferralAssignmentEntity>(
         {
           EntityName: 'MJ_BizApps_Referrals: Referral Assignments',
           ExtraFilter: `ProfessionalProfileID = '${validProfileId}'`,
-          ResultType: 'entity_object',
+          ResultType: 'simple',
         },
-        contextUser,
-      ),
-    ]);
+      ],
+      contextUser,
+    );
 
-    if (!fbRes.Success) {
+    if (!fbRes?.Success) {
       throw new PersistenceError(
-        `Failed to query ReferralFeedbacks: ${fbRes.ErrorMessage ?? 'RunView failed'}.`,
+        `Failed to query ReferralFeedbacks: ${fbRes?.ErrorMessage ?? 'RunView failed'}.`,
       );
     }
 
-    const rows = fbRes.Results ?? [];
+    const rows = (fbRes.Results ?? []) as ReferralFeedbackEntity[];
     const ratedRows = rows.filter((r) => Number(r.Rating) >= 1 && Number(r.Rating) <= 5);
     const avgRating =
       ratedRows.length > 0
@@ -1966,8 +1977,8 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
         completedAssignmentIds.add(fb.ReferralAssignmentID.toLowerCase());
       }
     }
-    if (assignRes.Success && assignRes.Results) {
-      for (const a of assignRes.Results) {
+    if (assignRes?.Success && assignRes.Results) {
+      for (const a of assignRes.Results as ReferralAssignmentEntity[]) {
         if (String(a.Status) === 'Completed') {
           completedAssignmentIds.add(a.ID.toLowerCase());
         }

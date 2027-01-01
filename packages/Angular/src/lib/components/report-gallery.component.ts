@@ -31,6 +31,7 @@ import {
   ReferralAssignmentEntity,
   ReferralFeedbackEntity,
   ReferralRequestEntity,
+  ReferralsEngineBase,
 } from '@mj-biz-apps/referrals-entities';
 
 export interface SlaDistributionBucket {
@@ -206,6 +207,7 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       display: flex;
       flex-direction: column;
       gap: var(--mj-space-4, 1rem);
+      min-width: 0;
     }
     .panel-heading {
       margin: 0;
@@ -254,6 +256,8 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
     }
     .table-container {
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
     }
     table {
       width: 100%;
@@ -318,6 +322,53 @@ export type DomainFilterKey = 'All' | keyof typeof VOCABULARY_PRESETS;
       background: var(--mj-bg-surface-sunken);
       color: var(--mj-text-secondary);
       border: 1px solid var(--mj-border-subtle);
+    }
+    @media (max-width: 768px) {
+      .report-gallery {
+        padding: var(--mj-space-3, 0.75rem);
+        gap: var(--mj-space-4, 1rem);
+      }
+      .toolbar-group {
+        width: 100%;
+        gap: var(--mj-space-2, 0.5rem);
+      }
+      .domain-select {
+        max-width: 100%;
+      }
+      .filter-pills {
+        flex-wrap: wrap;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--mj-space-3, 0.75rem);
+      }
+      .kpi-card {
+        padding: var(--mj-space-3, 0.75rem);
+        min-width: 0;
+      }
+      .kpi-value {
+        font-size: 1.3rem;
+      }
+      .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--mj-space-4, 1rem);
+      }
+      .chart-panel {
+        padding: var(--mj-space-3-5, 0.85rem);
+        gap: var(--mj-space-3, 0.75rem);
+      }
+      .panel-heading {
+        flex-wrap: wrap;
+        font-size: 0.94rem;
+      }
+      .bar-label-group {
+        flex-wrap: wrap;
+        gap: var(--mj-space-1, 0.25rem);
+      }
+      th, td {
+        padding: var(--mj-space-2, 0.5rem) var(--mj-space-2-5, 0.6rem);
+        font-size: 0.8rem;
+      }
     }
   `],
   template: `
@@ -630,52 +681,38 @@ export class ReferralsReportGalleryComponent extends BaseResourceComponent imple
 
   public async LoadRealTelemetry(): Promise<void> {
     try {
-      const rv = new RunView();
       const md = new Metadata();
       const user = md.CurrentUser;
-      const [reqRes, assignRes, fbRes, proRes, paRes, jurRes, ppaRes, pjurRes] = await Promise.all([
-        rv.RunView<ReferralRequestEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Referral Requests', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<ReferralAssignmentEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Referral Assignments', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<ReferralFeedbackEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Referral Feedbacks', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<ProfessionalProfileEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Professional Profiles', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<PracticeAreaEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Practice Areas', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<JurisdictionEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Jurisdictions', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<ProfessionalPracticeAreaEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Professional Practice Areas', ResultType: 'entity_object' },
-          user,
-        ),
-        rv.RunView<ProfessionalJurisdictionEntity>(
-          { EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions', ResultType: 'entity_object' },
+      const rv =
+        Metadata.Provider && typeof RunView.FromMetadataProvider === 'function'
+          ? RunView.FromMetadataProvider(Metadata.Provider)
+          : new RunView();
+
+      const [, batchResults] = await Promise.all([
+        ReferralsEngineBase.Instance.Config(false, user),
+        rv.RunViews(
+          [
+            { EntityName: 'MJ_BizApps_Referrals: Referral Requests', ResultType: 'simple' },
+            { EntityName: 'MJ_BizApps_Referrals: Referral Assignments', ResultType: 'simple' },
+            { EntityName: 'MJ_BizApps_Referrals: Referral Feedbacks', ResultType: 'simple' },
+            { EntityName: 'MJ_BizApps_Referrals: Professional Profiles', ResultType: 'simple' },
+            { EntityName: 'MJ_BizApps_Referrals: Professional Practice Areas', ResultType: 'simple' },
+            { EntityName: 'MJ_BizApps_Referrals: Professional Jurisdictions', ResultType: 'simple' },
+          ],
           user,
         ),
       ]);
 
-      if (reqRes.Success) this._cachedRequests = reqRes.Results;
-      if (assignRes.Success) this._cachedAssignments = assignRes.Results;
-      if (fbRes.Success) this._cachedFeedbacks = fbRes.Results;
-      if (proRes.Success) this._cachedProfiles = proRes.Results;
-      if (paRes.Success) this._cachedPracticeAreas = paRes.Results;
-      if (jurRes.Success) this._cachedJurisdictions = jurRes.Results;
-      if (ppaRes.Success) this._cachedProPracticeAreas = ppaRes.Results;
-      if (pjurRes.Success) this._cachedProJurisdictions = pjurRes.Results;
+      const [reqRes, assignRes, fbRes, proRes, ppaRes, pjurRes] = batchResults;
+
+      if (reqRes?.Success) this._cachedRequests = reqRes.Results as ReferralRequestEntity[];
+      if (assignRes?.Success) this._cachedAssignments = assignRes.Results as ReferralAssignmentEntity[];
+      if (fbRes?.Success) this._cachedFeedbacks = fbRes.Results as ReferralFeedbackEntity[];
+      if (proRes?.Success) this._cachedProfiles = proRes.Results as ProfessionalProfileEntity[];
+      this._cachedPracticeAreas = [...ReferralsEngineBase.Instance.PracticeAreas];
+      this._cachedJurisdictions = [...ReferralsEngineBase.Instance.Jurisdictions];
+      if (ppaRes?.Success) this._cachedProPracticeAreas = ppaRes.Results as ProfessionalPracticeAreaEntity[];
+      if (pjurRes?.Success) this._cachedProJurisdictions = pjurRes.Results as ProfessionalJurisdictionEntity[];
 
       this.ComputeMetricsFromCache();
     } catch {

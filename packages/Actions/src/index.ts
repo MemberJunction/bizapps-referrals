@@ -23,9 +23,13 @@ import {
   MatchingEngine,
   ReferralCredentialService,
   ReferralRequestStatus,
+  RespondToReferralInput,
+  RespondToReferralOperationBase,
   ResponseOutcome,
   SweepResult,
 } from '@mj-biz-apps/referrals-core';
+
+export type { RespondToReferralInput } from '@mj-biz-apps/referrals-core';
 
 export interface MatchProfessionalsInput {
   PracticeAreaID: string;
@@ -61,13 +65,6 @@ export interface SubmitReferralIntakeOutput {
 
 export interface RouteReferralInput {
   ReferralRequestID: string;
-}
-
-export interface RespondToReferralInput {
-  ReferralAssignmentID: string;
-  Action: AssignmentResponseAction;
-  Notes?: string;
-  DeclineReason?: string;
 }
 
 export interface SweepExpiredSLAsInput {
@@ -246,17 +243,8 @@ export class RouteReferralAction extends BaseAction {
 // =============================================================================
 // 3. RespondToReferral (BaseRemotableOperation + BaseAction)
 // =============================================================================
-@RegisterClass(BaseRemotableOperation, 'Referrals.RespondToReferral')
-export class RespondToReferralOperation extends BaseRemotableOperation<
-  RespondToReferralInput,
-  ResponseOutcome
-> {
-  public readonly OperationKey = 'Referrals.RespondToReferral';
-  public readonly ExposeAsAgentTool = true;
-  public readonly ExposeAsMCPTool = true;
-  public readonly ToolDescription =
-    'Records a professional Accept, Decline, or ConflictReject response and advances the cascade if needed.';
-
+@RegisterClass(BaseRemotableOperation, 'Referrals.RespondToReferral', 10)
+export class RespondToReferralOperation extends RespondToReferralOperationBase {
   protected override async InternalExecute(
     input: RespondToReferralInput,
     provider: IMetadataProvider,
@@ -266,12 +254,19 @@ export class RespondToReferralOperation extends BaseRemotableOperation<
     if (!input.ReferralAssignmentID || !input.Action) {
       throw new RemoteOperationError('INVALID_INPUT', 'ReferralAssignmentID and Action are required.');
     }
+    if (input.Action === 'Accept' && input.ConflictCheckAttested !== true) {
+      throw new RemoteOperationError(
+        'INVALID_INPUT',
+        'Conflict-check attestation is required before accepting a referral assignment.',
+      );
+    }
     return CascadeRoutingService.RespondToAssignment(
       {
         ReferralAssignmentID: AssertValidUUID(input.ReferralAssignmentID, 'ReferralAssignmentID'),
         Action: input.Action,
         Notes: input.Notes,
         DeclineReason: input.DeclineReason,
+        ConflictCheckAttested: input.ConflictCheckAttested,
       },
       user,
       resolveProvider(provider, context),
@@ -292,12 +287,22 @@ export class RespondToReferralAction extends BaseAction {
       };
     }
 
+    const conflictAttested = getBooleanParam(params, 'ConflictCheckAttested');
+    if (action === 'Accept' && conflictAttested !== true) {
+      return {
+        Success: false,
+        ResultCode: 'INVALID_PARAMETERS',
+        Message: 'Conflict-check attestation is required before accepting a referral assignment.',
+      };
+    }
+
     const outcome = await CascadeRoutingService.RespondToAssignment(
       {
         ReferralAssignmentID: assignmentId,
         Action: action,
         Notes: getStringParam(params, 'Notes'),
         DeclineReason: getStringParam(params, 'DeclineReason'),
+        ConflictCheckAttested: conflictAttested,
       },
       params.ContextUser,
       resolveActionProvider(),
