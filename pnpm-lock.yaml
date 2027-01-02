@@ -38,10 +38,10 @@ importers:
   packages/Actions:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/actions':
@@ -75,10 +75,10 @@ importers:
   packages/Angular:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       rxjs:
         specifier: ^7.8.2
@@ -178,7 +178,7 @@ importers:
   packages/Core:
     dependencies:
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/core':
@@ -225,10 +225,10 @@ importers:
   packages/EntitiesServer:
     dependencies:
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
     devDependencies:
       '@memberjunction/core':
@@ -253,19 +253,19 @@ importers:
   packages/IntegrationTests:
     dependencies:
       '@mj-biz-apps/referrals-actions':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Actions
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       '@mj-biz-apps/referrals-entities-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../EntitiesServer
       '@mj-biz-apps/referrals-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Server
     devDependencies:
       '@memberjunction/actions':
@@ -302,16 +302,16 @@ importers:
   packages/Server:
     dependencies:
       '@mj-biz-apps/referrals-actions':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Actions
       '@mj-biz-apps/referrals-core':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Core
       '@mj-biz-apps/referrals-entities':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../Entities
       '@mj-biz-apps/referrals-entities-server':
-        specifier: ^7.0.0
+        specifier: ^7.1.0
         version: link:../EntitiesServer
       class-validator:
         specifier: ^0.14.3

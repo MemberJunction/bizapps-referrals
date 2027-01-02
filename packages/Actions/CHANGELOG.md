@@ -1,5 +1,24 @@
 # @mj-biz-apps/referrals-actions
 
+## 7.1.0
+
+### Minor Changes
+
+- 02b2435: Add shipped Guided Tours, Learning Paths, and tour anchor attributes for the Referrals application (`referrals.intake-matching`, `referrals.directory-reciprocity`, and `referrals.essentials`).
+- 3306226: Wave 4B Unified Inbox notifications integration:
+  - Ship 3 `MJ: User Notification Types` metadata records (`Referrals: Assignment Offered`, `Referrals: SLA Escalation`, `Referrals: Outcome & Feedback Recorded`) with Edge 10 Unified Inbox fields.
+  - Replace raw-SQL unassigned Task INSERT in `BizAppsTasksEscalationNotifier` with `NotificationEngineEscalationNotifier` routing `Referrals: SLA Escalation` cleanly to Referral Coordinators & Admins via `NotificationEngine` (keeping `BizAppsTasks` as a backward-compatible alias).
+  - Emit `Referrals: Assignment Offered` (respecting pre-acceptance conflict-check privacy rules) and `Referrals: Outcome & Feedback Recorded` (excluding actor), and stamp `ActionCompletedAt` automatically when assignments or escalations resolve.
+  - Add `ReferralAssignmentCardDriver` (L0) and `ReferralAssignmentCardComponent` (Angular) custom notification card with inline Accept (conflict-check attestation required) and Decline (with optional reason / conflict flag).
+
+### Patch Changes
+
+- Updated dependencies [5db2c8e]
+- Updated dependencies [8761073]
+- Updated dependencies [3306226]
+  - @mj-biz-apps/referrals-entities@7.1.0
+  - @mj-biz-apps/referrals-core@7.1.0
+
 ## 7.0.0
 
 ### Major Changes
