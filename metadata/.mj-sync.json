@@ -19,7 +19,10 @@
     "notification-types",
     "chief-of-staff-skills",
     "user-views",
-    "resource-permissions"
+    "resource-permissions",
+    "tours",
+    "learning-paths",
+    "tour-publications"
   ],
   "emitSyncNotes": false,
   "sqlLogging": {
