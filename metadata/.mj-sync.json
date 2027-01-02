@@ -16,7 +16,13 @@
     "prompts",
     "agents",
     "applications",
-    "chief-of-staff-skills"
+    "notification-types",
+    "chief-of-staff-skills",
+    "user-views",
+    "resource-permissions",
+    "tours",
+    "learning-paths",
+    "tour-publications"
   ],
   "emitSyncNotes": false,
   "sqlLogging": {

@@ -5,7 +5,7 @@
       "Code": "STANDARD",
       "SLAResponseHours": 24,
       "MaxCascadeAttempts": 3,
-      "PriorityWeight": 1.0,
+      "PriorityWeight": 1,
       "RequireConflictCheck": true,
       "Description": "Standard 24-hour SLA response window with up to 3 cascade attempts.",
       "IsActive": true,
@@ -13,6 +13,9 @@
       "MaxEscalationLevel": 3,
       "UrgentSLAMultiplier": 0.5,
       "EscalationActionType": "Notify"
+    },
+    "primaryKey": {
+      "ID": "fc5feea8-e0dc-4dd6-8d32-823bb6f97358"
     }
   },
   {
@@ -29,6 +32,9 @@
       "MaxEscalationLevel": 3,
       "UrgentSLAMultiplier": 0.35,
       "EscalationActionType": "AdminAlert"
+    },
+    "primaryKey": {
+      "ID": "e99f4f1a-f3ec-4008-ad82-8165dcb7e1e9"
     }
   },
   {
@@ -37,7 +43,7 @@
       "Code": "PRO_BONO",
       "SLAResponseHours": 48,
       "MaxCascadeAttempts": 3,
-      "PriorityWeight": 1.0,
+      "PriorityWeight": 1,
       "RequireConflictCheck": true,
       "Description": "Pro bono referral tier with 48-hour SLA response window.",
       "IsActive": true,
@@ -45,6 +51,9 @@
       "MaxEscalationLevel": 3,
       "UrgentSLAMultiplier": 0.5,
       "EscalationActionType": "Notify"
+    },
+    "primaryKey": {
+      "ID": "db5f10f5-1509-41a8-8a32-37282f142254"
     }
   }
 ]

@@ -129,7 +129,7 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
             }
           </div>
         }
-        <div class="split-workbench">
+        <div class="split-workbench" data-mj-tour-anchor="referrals.inbox.workbench">
           <aside class="lead-list">
             @for (a of Assignments; track a.ID) {
               <button
@@ -195,9 +195,18 @@ import { ProInboxPreferences, ReferralsUiStateHelper } from '../services/referra
 
               @if (active.Status === 'Offered') {
                 <div class="response-box">
+                  <label class="cap-label">
+                    <input
+                      type="checkbox"
+                      [(ngModel)]="ConflictCheckAttested"
+                      [disabled]="IsActing"
+                      aria-label="Confirm conflict check completed"
+                    />
+                    <span>I confirm I have reviewed the conflict-check parties and have no conflict of interest.</span>
+                  </label>
                   <textarea rows="2" [(ngModel)]="ResponseNotes" placeholder="Optional response notes or conflict detail..."></textarea>
                   <div class="response-actions">
-                    <button type="button" mjButton Variant="success" Size="md" (click)="Respond('Accept')" [disabled]="IsActing">Accept Lead</button>
+                    <button type="button" mjButton Variant="success" Size="md" (click)="Respond('Accept')" [disabled]="IsActing || !ConflictCheckAttested">Accept Lead</button>
                     <button type="button" mjButton Variant="warning" Size="md" (click)="Respond('Decline')" [disabled]="IsActing">Decline</button>
                     <button type="button" mjButton Variant="danger" Size="md" (click)="Respond('ConflictReject')" [disabled]="IsActing">Flag Conflict</button>
                   </div>
@@ -535,6 +544,7 @@ export class ReferralsProInboxComponent extends BaseResourceComponent implements
   public ProfileMaxConcurrent = 5;
   public IsSavingCapacity = false;
   public Prefs: ProInboxPreferences = { StatusFilter: 'Offered' };
+  public ConflictCheckAttested = false;
   public ResponseNotes = '';
   public FeedbackRating = 5;
   public FeedbackOutcome: FeedbackOutcomeStatus = 'Engaged';
@@ -778,6 +788,7 @@ export class ReferralsProInboxComponent extends BaseResourceComponent implements
 
   public async SelectAssignment(assignment: ReferralAssignmentEntity): Promise<void> {
     this.SelectedAssignment = assignment;
+    this.ConflictCheckAttested = false;
     this.ActionMessage = '';
     const safeRequestId = AssertValidUUID(assignment.ReferralRequestID, 'ReferralRequestID');
     const rv = new RunView();
@@ -809,6 +820,11 @@ export class ReferralsProInboxComponent extends BaseResourceComponent implements
 
   public async Respond(action: AssignmentResponseAction): Promise<void> {
     if (!this.SelectedAssignment) return;
+    if (action === 'Accept' && !this.ConflictCheckAttested) {
+      this.ActionMessage = 'Conflict-check attestation is required before accepting a referral assignment.';
+      this.cdr.markForCheck();
+      return;
+    }
     this.IsActing = true;
     this.cdr.markForCheck();
     try {
@@ -819,11 +835,13 @@ export class ReferralsProInboxComponent extends BaseResourceComponent implements
           Action: action,
           Notes: this.ResponseNotes || undefined,
           DeclineReason: action !== 'Accept' ? this.ResponseNotes || action : undefined,
+          ConflictCheckAttested: action === 'Accept' ? this.ConflictCheckAttested : undefined,
         },
         md.CurrentUser,
       );
       this.ActionMessage = `Recorded ${outcome.AssignmentStatus}. Request status is now ${outcome.RequestStatus}.`;
       this.ResponseNotes = '';
+      this.ConflictCheckAttested = false;
       await this.Refresh();
     } finally {
       this.IsActing = false;

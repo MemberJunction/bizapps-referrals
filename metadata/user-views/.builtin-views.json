@@ -1,0 +1,523 @@
+[
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests — Cascade Triage Board",
+      "Description": "Stage-ordered Kanban board of non-cancelled referral matters grouped by routing status with SLA Tier swimlanes, urgency indicators, escalation max summaries, and drill-down grid columns.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "FilterState": {
+        "logic": "and",
+        "filters": [
+          { "field": "Status", "operator": "neq", "value": "Cancelled" }
+        ]
+      },
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "SortState": "[{\"field\":\"SubmittedAt\",\"direction\":\"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Kanban",
+      "GridState": {
+        "sortSettings": [
+          { "field": "SubmittedAt", "dir": "desc" }
+        ],
+        "columnSettings": [
+          { "Name": "RequestNumber", "DisplayName": "Request #", "orderIndex": 0, "width": 130, "pinned": "left" },
+          { "Name": "MatterTitle", "DisplayName": "Matter", "orderIndex": 1, "width": 250 },
+          { "Name": "Status", "DisplayName": "Status", "orderIndex": 2, "width": 115 },
+          { "Name": "UrgencyLevel", "DisplayName": "Urgency", "orderIndex": 3, "width": 105 },
+          { "Name": "ReferralTier", "DisplayName": "SLA Tier", "orderIndex": 4, "width": 155 },
+          { "Name": "PracticeArea", "DisplayName": "Practice Area", "orderIndex": 5, "width": 180 },
+          { "Name": "Jurisdiction", "DisplayName": "Jurisdiction", "orderIndex": 6, "width": 155 },
+          { "Name": "SeekerName", "DisplayName": "Seeker", "orderIndex": 7, "width": 175 },
+          { "Name": "CurrentCascadeStep", "DisplayName": "Cascade Step", "orderIndex": 8, "width": 115, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "EscalationLevel", "DisplayName": "Escalation", "orderIndex": 9, "width": 100, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "SubmittedAt", "DisplayName": "Submitted", "orderIndex": 10, "width": 165, "format": { "type": "datetime", "dateFormat": "medium" } }
+        ]
+      },
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Kanban",
+            "config": {
+              "groupByField": "Status",
+              "swimlaneField": "ReferralTier",
+              "summaryField": "EscalationLevel",
+              "summaryOp": "max",
+              "summaryFormat": "integer",
+              "titleField": "MatterTitle",
+              "subtitleField": "SeekerName",
+              "badgeField": "PracticeArea",
+              "priorityField": "UrgencyLevel",
+              "dueDateField": "SubmittedAt",
+              "sortByField": "SubmittedAt",
+              "sortDirection": "desc",
+              "columnOrder": [
+                "Draft",
+                "Submitted",
+                "Matching",
+                "Routed",
+                "Accepted",
+                "InProgress",
+                "Completed",
+                "Exhausted"
+              ],
+              "collapsedColumns": ["Completed"],
+              "allowCardDrag": false,
+              "compactMode": false
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "F85B19C1-7761-4107-BCE1-4FBE51AC702C"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Requests",
+      "Name": "Referral Requests — Matter Operations & Conflict Console",
+      "Description": "Operational referral grid sorted by escalation level with urgency and SLA badges plus Tabbed Master-Detail embedding the live Request Cascade Hero panel, cascade assignments, conflict-check parties, escalations, and outcomes.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "FilterState": {
+        "logic": "and",
+        "filters": []
+      },
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "SortState": "[{\"field\":\"EscalationLevel\",\"direction\":\"desc\"},{\"field\":\"SubmittedAt\",\"direction\":\"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Grid",
+      "GridState": {
+        "sortSettings": [
+          { "field": "EscalationLevel", "dir": "desc" },
+          { "field": "SubmittedAt", "dir": "desc" }
+        ],
+        "columnSettings": [
+          { "Name": "RequestNumber", "DisplayName": "Request #", "orderIndex": 0, "width": 130, "pinned": "left" },
+          { "Name": "MatterTitle", "DisplayName": "Matter", "orderIndex": 1, "width": 240 },
+          { "Name": "Status", "DisplayName": "Status", "orderIndex": 2, "width": 115 },
+          { "Name": "UrgencyLevel", "DisplayName": "Urgency", "orderIndex": 3, "width": 105 },
+          { "Name": "ReferralTier", "DisplayName": "SLA Tier", "orderIndex": 4, "width": 150 },
+          { "Name": "PracticeArea", "DisplayName": "Practice Area", "orderIndex": 5, "width": 175 },
+          { "Name": "Jurisdiction", "DisplayName": "Jurisdiction", "orderIndex": 6, "width": 150 },
+          { "Name": "SeekerName", "DisplayName": "Seeker", "orderIndex": 7, "width": 170 },
+          { "Name": "SourceChannel", "DisplayName": "Channel", "orderIndex": 8, "width": 130 },
+          { "Name": "CurrentCascadeStep", "DisplayName": "Step", "orderIndex": 9, "width": 85, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "EscalationLevel", "DisplayName": "Escalation", "orderIndex": 10, "width": 100, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "SubmittedAt", "DisplayName": "Submitted", "orderIndex": 11, "width": 165, "format": { "type": "datetime", "dateFormat": "medium" } }
+        ]
+      },
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "showTotalsFooter": true,
+              "columnSummaries": {
+                "RequestNumber": "count",
+                "CurrentCascadeStep": "avg",
+                "EscalationLevel": "max"
+              },
+              "conditionalFormatRules": [
+                { "id": "ref-req-urgent", "field": "UrgencyLevel", "style": "badge", "op": "eq", "value": "Urgent", "tone": "error" },
+                { "id": "ref-req-high", "field": "UrgencyLevel", "style": "badge", "op": "eq", "value": "High", "tone": "warning" },
+                { "id": "ref-req-accepted", "field": "Status", "style": "badge", "op": "eq", "value": "Accepted", "tone": "success" },
+                { "id": "ref-req-completed", "field": "Status", "style": "badge", "op": "eq", "value": "Completed", "tone": "success" },
+                { "id": "ref-req-routed", "field": "Status", "style": "badge", "op": "eq", "value": "Routed", "tone": "info" },
+                { "id": "ref-req-exhausted", "field": "Status", "style": "badge", "op": "eq", "value": "Exhausted", "tone": "error" },
+                { "id": "ref-req-cancelled", "field": "Status", "style": "badge", "op": "eq", "value": "Cancelled", "tone": "neutral" },
+                { "id": "ref-req-escalated", "field": "EscalationLevel", "style": "badge", "op": "gt", "value": 0, "tone": "error" }
+              ],
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "ref-req-hero-panel",
+                    "type": "form-contribution",
+                    "title": "Request Cascade Hero",
+                    "contributionKey": "referrals-request-hero",
+                    "registrationKey": "referrals:referral-request-hero-panel",
+                    "source": "class",
+                    "showChrome": false
+                  },
+                  {
+                    "id": "ref-req-assignments",
+                    "type": "related-view",
+                    "title": "Cascade Assignments",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Referral Assignments",
+                    "foreignKeyField": "ReferralRequestID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  },
+                  {
+                    "id": "ref-req-conflicts",
+                    "type": "related-view",
+                    "title": "Conflict Check Parties",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Conflict Check Parties",
+                    "foreignKeyField": "ReferralRequestID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  },
+                  {
+                    "id": "ref-req-escalations",
+                    "type": "related-view",
+                    "title": "SLA Escalations",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Referral Escalations",
+                    "foreignKeyField": "ReferralRequestID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "ref-req-outcomes",
+                    "type": "related-view",
+                    "title": "Outcomes & Fees",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Referral Outcomes",
+                    "foreignKeyField": "ReferralRequestID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "7FF3BD4E-76F0-448D-B168-55FBEC64F62A"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Professional Profiles",
+      "Name": "Professional Profiles — Verified Specialist Directory",
+      "Description": "Availability-grouped masonry Cards directory of active specialists ranked by Readiness Score, with instant switch to Master-Detail Grid featuring the live Readiness Hero panel, practice areas, jurisdictions, credentials, and availability windows.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "FilterState": {
+        "logic": "and",
+        "filters": [
+          { "field": "IsActive", "operator": "eq", "value": true }
+        ]
+      },
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "SortState": "[{\"field\":\"ReadinessScore\",\"direction\":\"desc\"},{\"field\":\"DisplayName\",\"direction\":\"asc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Cards",
+      "GridState": {
+        "sortSettings": [
+          { "field": "ReadinessScore", "dir": "desc" },
+          { "field": "DisplayName", "dir": "asc" }
+        ],
+        "columnSettings": [
+          { "Name": "DisplayName", "DisplayName": "Specialist", "orderIndex": 0, "width": 200, "pinned": "left" },
+          { "Name": "FirmName", "DisplayName": "Firm / Practice", "orderIndex": 1, "width": 210 },
+          { "Name": "VerificationStatus", "DisplayName": "Verification", "orderIndex": 2, "width": 120 },
+          { "Name": "AvailabilityStatus", "DisplayName": "Availability", "orderIndex": 3, "width": 120 },
+          { "Name": "ReadinessScore", "DisplayName": "Readiness", "orderIndex": 4, "width": 100, "format": { "type": "number", "decimals": 1, "align": "right" } },
+          { "Name": "ReciprocityIndex", "DisplayName": "Reciprocity", "orderIndex": 5, "width": 105, "format": { "type": "number", "decimals": 2, "align": "right" } },
+          { "Name": "ActiveReferralCount", "DisplayName": "Active", "orderIndex": 6, "width": 80, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "MaxConcurrentReferrals", "DisplayName": "Capacity", "orderIndex": 7, "width": 90, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "AverageResponseHours", "DisplayName": "Avg Resp (h)", "orderIndex": 8, "width": 110, "format": { "type": "number", "decimals": 1, "align": "right" } },
+          { "Name": "AverageRating", "DisplayName": "Rating", "orderIndex": 9, "width": 85, "format": { "type": "number", "decimals": 2, "align": "right" } }
+        ]
+      },
+      "DisplayState": {
+        "defaultMode": "cards",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Cards",
+            "config": {
+              "layout": "masonry",
+              "titleField": "DisplayName",
+              "subtitleField": "FirmName",
+              "descriptionField": "Bio",
+              "metricField": "ReadinessScore",
+              "metricFormat": "number",
+              "badgeField": "VerificationStatus",
+              "footerFields": [
+                "AvailabilityStatus",
+                "ActiveReferralCount",
+                "AverageResponseHours",
+                "AverageRating"
+              ],
+              "groupByField": "AvailabilityStatus",
+              "showQuickActions": true,
+              "enableMultiSelect": false
+            }
+          },
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "showTotalsFooter": true,
+              "columnSummaries": {
+                "DisplayName": "count",
+                "ActiveReferralCount": "sum",
+                "MaxConcurrentReferrals": "sum",
+                "ReadinessScore": "avg",
+                "ReciprocityIndex": "avg"
+              },
+              "conditionalFormatRules": [
+                { "id": "ref-pro-verified", "field": "VerificationStatus", "style": "badge", "op": "eq", "value": "Verified", "tone": "success" },
+                { "id": "ref-pro-pending", "field": "VerificationStatus", "style": "badge", "op": "eq", "value": "Pending", "tone": "warning" },
+                { "id": "ref-pro-suspended", "field": "VerificationStatus", "style": "badge", "op": "eq", "value": "Suspended", "tone": "error" },
+                { "id": "ref-pro-avail", "field": "AvailabilityStatus", "style": "badge", "op": "eq", "value": "Available", "tone": "success" },
+                { "id": "ref-pro-limited", "field": "AvailabilityStatus", "style": "badge", "op": "eq", "value": "Limited", "tone": "warning" },
+                { "id": "ref-pro-unavail", "field": "AvailabilityStatus", "style": "badge", "op": "eq", "value": "Unavailable", "tone": "error" },
+                { "id": "ref-pro-leave", "field": "AvailabilityStatus", "style": "badge", "op": "eq", "value": "OnLeave", "tone": "neutral" }
+              ],
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 2,
+                "allowMultipleExpanded": true,
+                "panels": [
+                  {
+                    "id": "ref-pro-hero-panel",
+                    "type": "form-contribution",
+                    "title": "Readiness Hero",
+                    "contributionKey": "referrals-profile-hero",
+                    "registrationKey": "referrals:professional-profile-hero-panel",
+                    "source": "class",
+                    "showChrome": false
+                  },
+                  {
+                    "id": "ref-pro-practice-areas",
+                    "type": "related-view",
+                    "title": "Practice Areas",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Professional Practice Areas",
+                    "foreignKeyField": "ProfessionalProfileID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "ref-pro-jurisdictions",
+                    "type": "related-view",
+                    "title": "Jurisdictions",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Professional Jurisdictions",
+                    "foreignKeyField": "ProfessionalProfileID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "ref-pro-credentials",
+                    "type": "related-view",
+                    "title": "Credentials",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Professional Credentials",
+                    "foreignKeyField": "ProfessionalProfileID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  },
+                  {
+                    "id": "ref-pro-windows",
+                    "type": "related-view",
+                    "title": "Availability Windows",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Professional Availability Windows",
+                    "foreignKeyField": "ProfessionalProfileID",
+                    "viewType": "Grid",
+                    "maxRows": 25
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "47C2DC93-7334-49DA-ABBC-742391DDD31B"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Referral Assignments",
+      "Name": "Referral Assignments — Conflict & Cascade Conversion Matrix",
+      "Description": "ConflictStatus and CascadeOrder × Assignment Status Pivot table with per-column data bars, conversion share percentages, average match scores, and average SLA response times.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "FilterState": {
+        "logic": "and",
+        "filters": []
+      },
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "SortState": "[{\"field\":\"OfferedAt\",\"direction\":\"desc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Pivot",
+      "GridState": {
+        "sortSettings": [
+          { "field": "OfferedAt", "dir": "desc" }
+        ],
+        "columnSettings": [
+          { "Name": "CascadeOrder", "DisplayName": "Cascade #", "orderIndex": 0, "width": 100, "pinned": "left", "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "Status", "DisplayName": "Status", "orderIndex": 1, "width": 135 },
+          { "Name": "ConflictStatus", "DisplayName": "Conflict Check", "orderIndex": 2, "width": 130 },
+          { "Name": "MatchScore", "DisplayName": "Match Score", "orderIndex": 3, "width": 115, "format": { "type": "number", "decimals": 1, "align": "right" } },
+          { "Name": "ResponseHours", "DisplayName": "Response (h)", "orderIndex": 4, "width": 115, "format": { "type": "number", "decimals": 1, "align": "right" } },
+          { "Name": "OfferedAt", "DisplayName": "Offered", "orderIndex": 5, "width": 165, "format": { "type": "datetime", "dateFormat": "medium" } },
+          { "Name": "SLADeadlineAt", "DisplayName": "SLA Deadline", "orderIndex": 6, "width": 165, "format": { "type": "datetime", "dateFormat": "medium" } },
+          { "Name": "RespondedAt", "DisplayName": "Responded", "orderIndex": 7, "width": 165, "format": { "type": "datetime", "dateFormat": "medium" } },
+          { "Name": "DeclineReason", "DisplayName": "Decline Reason", "orderIndex": 8, "width": 200 },
+          { "Name": "ConflictReason", "DisplayName": "Conflict Reason", "orderIndex": 9, "width": 200 }
+        ]
+      },
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Pivot",
+            "config": {
+              "rowFields": ["ConflictStatus", "CascadeOrder"],
+              "columnFields": ["Status"],
+              "values": [
+                { "field": "ID", "op": "count", "label": "Offers", "format": "integer" },
+                { "field": "ID", "op": "count", "label": "Conversion Share", "showAs": "percent_of_row", "format": "percent", "decimals": 1 },
+                { "field": "MatchScore", "op": "avg", "label": "Avg Match Score", "format": "number", "decimals": 1 },
+                { "field": "ResponseHours", "op": "avg", "label": "Avg Response (h)", "format": "number", "decimals": 1 }
+              ],
+              "showGrandTotals": true,
+              "showSubtotals": true,
+              "cellVisualization": "databars",
+              "colorScale": "distinct-columns",
+              "colorByColumn": true,
+              "iconSet": "check-warn-x"
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "A7CC293D-9A41-40D0-8ECB-04AA20BA6916"
+    }
+  },
+  {
+    "fields": {
+      "UserID": "@lookup:MJ: Users.Email=not.set@nowhere.com",
+      "EntityID": "@lookup:MJ: Entities.Name=MJ_BizApps_Referrals: Practice Areas",
+      "Name": "Practice Areas — Specialty Taxonomy Tree",
+      "Description": "Interactive hierarchy tree of active practice areas with category subtitles and icons, paired with recursive ParentID Master-Detail expansion into sub-specialties, referral requests, and enrolled specialists.",
+      "CategoryID": null,
+      "IsShared": true,
+      "IsDefault": false,
+      "CustomFilterState": false,
+      "SmartFilterEnabled": false,
+      "FilterState": {
+        "logic": "and",
+        "filters": [
+          { "field": "IsActive", "operator": "eq", "value": true }
+        ]
+      },
+      "WhereClause": "",
+      "CustomWhereClause": false,
+      "SortState": "[{\"field\":\"DisplayRank\",\"direction\":\"asc\"},{\"field\":\"Name\",\"direction\":\"asc\"}]",
+      "ViewTypeID": "@lookup:MJ: View Types.Name=Hierarchy",
+      "GridState": {
+        "sortSettings": [
+          { "field": "DisplayRank", "dir": "asc" },
+          { "field": "Name", "dir": "asc" }
+        ],
+        "columnSettings": [
+          { "Name": "Name", "DisplayName": "Practice Area", "orderIndex": 0, "width": 230, "pinned": "left" },
+          { "Name": "Code", "DisplayName": "Code", "orderIndex": 1, "width": 120 },
+          { "Name": "Category", "DisplayName": "Category", "orderIndex": 2, "width": 170 },
+          { "Name": "Parent", "DisplayName": "Parent Specialty", "orderIndex": 3, "width": 200 },
+          { "Name": "DisplayRank", "DisplayName": "Rank", "orderIndex": 4, "width": 85, "format": { "type": "number", "decimals": 0, "align": "right" } },
+          { "Name": "IsActive", "DisplayName": "Active", "orderIndex": 5, "width": 85, "format": { "type": "boolean", "booleanDisplay": "icon" } },
+          { "Name": "Description", "DisplayName": "Description", "orderIndex": 6, "width": 320 }
+        ]
+      },
+      "DisplayState": {
+        "defaultMode": "grid",
+        "viewTypeConfigs": [
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Hierarchy",
+            "config": {
+              "parentField": "ParentID",
+              "nameField": "Name",
+              "subtitleField": "Category",
+              "iconField": "IconClass",
+              "orientation": "left-to-right",
+              "nodeStyle": "card",
+              "initialExpandDepth": 3,
+              "allowDragDropReparent": false,
+              "showSearch": true
+            }
+          },
+          {
+            "viewTypeId": "@lookup:MJ: View Types.Name=Grid",
+            "config": {
+              "density": "comfortable",
+              "showColumnFilters": false,
+              "masterDetail": {
+                "enabled": true,
+                "layout": "tabbed",
+                "maxDepth": 4,
+                "panels": [
+                  {
+                    "id": "ref-pa-children",
+                    "type": "self-hierarchy",
+                    "title": "Sub-Specialties",
+                    "parentKeyField": "ParentID",
+                    "showEmptyChildrenState": true,
+                    "maxRows": 50
+                  },
+                  {
+                    "id": "ref-pa-requests",
+                    "type": "related-view",
+                    "title": "Referral Requests",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Referral Requests",
+                    "foreignKeyField": "PracticeAreaID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  },
+                  {
+                    "id": "ref-pa-specialists",
+                    "type": "related-view",
+                    "title": "Enrolled Specialists",
+                    "relatedEntityName": "MJ_BizApps_Referrals: Professional Practice Areas",
+                    "foreignKeyField": "PracticeAreaID",
+                    "viewType": "Grid",
+                    "maxRows": 50
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ApprovalStatus": "Approved"
+    },
+    "primaryKey": {
+      "ID": "7E9951AD-4D14-4099-9DB4-4F9DDAD94971"
+    }
+  }
+]

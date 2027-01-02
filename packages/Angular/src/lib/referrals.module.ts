@@ -18,6 +18,21 @@ import { ReferralsReportGalleryComponent } from './components/report-gallery.com
 import { ReferralsSeekerIntakeComponent } from './components/seeker-intake.component.js';
 import { ReferralsFinderWidgetComponent } from './finder-widget/referrals-finder-widget.component.js';
 import {
+  ReferralAssignmentCardComponent,
+  RegisterReferralAssignmentNotificationCard,
+} from './notifications/referral-assignment-card.component.js';
+import {
+  LoadReferralsDashboardWidgetParts,
+  ReferralsAnalyticsSnapshotWidgetPartComponent,
+  ReferralsCredentialVerificationQueueWidgetPartComponent,
+  ReferralsEscalationQueueWidgetPartComponent,
+  ReferralsFinderWidgetPartComponent,
+  ReferralsOpsKpiWidgetPartComponent,
+  ReferralsPendingOffersWidgetPartComponent,
+  ReferralsReciprocityLeaderboardWidgetPartComponent,
+  ReferralsSupplyDemandGapsWidgetPartComponent,
+} from './widgets/index.js';
+import {
   ConflictCheckPartyHeroPanel,
   JurisdictionHeroPanel,
   OrganizationReferralsOverviewPanel,
@@ -68,6 +83,15 @@ import {
     ReferralsReportGalleryComponent,
     ReferralsCredentialDirectoryComponent,
     ReferralsFinderWidgetComponent,
+    ReferralAssignmentCardComponent,
+    ReferralsPendingOffersWidgetPartComponent,
+    ReferralsOpsKpiWidgetPartComponent,
+    ReferralsSupplyDemandGapsWidgetPartComponent,
+    ReferralsEscalationQueueWidgetPartComponent,
+    ReferralsReciprocityLeaderboardWidgetPartComponent,
+    ReferralsAnalyticsSnapshotWidgetPartComponent,
+    ReferralsCredentialVerificationQueueWidgetPartComponent,
+    ReferralsFinderWidgetPartComponent,
     ReferralsEscalationConsoleComponent,
     ReferralsReciprocityScorecardComponent,
     ReferralRequestHeroPanel,
@@ -98,6 +122,15 @@ import {
     ReferralsReportGalleryComponent,
     ReferralsCredentialDirectoryComponent,
     ReferralsFinderWidgetComponent,
+    ReferralAssignmentCardComponent,
+    ReferralsPendingOffersWidgetPartComponent,
+    ReferralsOpsKpiWidgetPartComponent,
+    ReferralsSupplyDemandGapsWidgetPartComponent,
+    ReferralsEscalationQueueWidgetPartComponent,
+    ReferralsReciprocityLeaderboardWidgetPartComponent,
+    ReferralsAnalyticsSnapshotWidgetPartComponent,
+    ReferralsCredentialVerificationQueueWidgetPartComponent,
+    ReferralsFinderWidgetPartComponent,
     ReferralsEscalationConsoleComponent,
     ReferralsReciprocityScorecardComponent,
     ReferralRequestHeroPanel,
@@ -128,6 +161,9 @@ export function LoadBizAppsReferralsClient(): void {
   void ReferralsEngineBase;
 
   // Ensures client workspace resources, form panels, and left-rail form components are preserved
+  LoadReferralsDashboardWidgetParts();
+  RegisterReferralAssignmentNotificationCard();
+  void ReferralAssignmentCardComponent;
   void ReferralsSeekerIntakeComponent;
   void ReferralsProInboxComponent;
   void ReferralsOpsTelemetryComponent;

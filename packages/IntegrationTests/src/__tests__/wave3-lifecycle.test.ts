@@ -402,7 +402,7 @@ describe('@mj-biz-apps/referrals-integration-tests Wave 3 Slice 2 closed-loop li
 
     // 8. Pro-4 accepts the reopened offer.
     const acceptRes = await CascadeRoutingService.RespondToAssignment(
-      { ReferralAssignmentID: reopenRes.ActiveAssignmentID!, Action: 'Accept' },
+      { ReferralAssignmentID: reopenRes.ActiveAssignmentID!, Action: 'Accept', ConflictCheckAttested: true },
       pro4User,
       provider,
     );

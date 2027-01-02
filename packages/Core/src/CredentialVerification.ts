@@ -14,12 +14,14 @@ import type {
   ReferralRequestEntity,
 } from '@mj-biz-apps/referrals-entities';
 import { IsAssociationAdmin } from './CascadeRoutingService.js';
+import { ReferralsNotificationService } from './notifications/ReferralsNotificationService.js';
 import type { FeedbackOutcomeStatus, FeedbackSubmittedByType } from './types.js';
 import {
   AssertValidUUID,
   AuthorizationError,
   EscapeSqlLiteral,
   PersistenceError,
+  REFERRALS_NOTIFICATION_COORDINATOR_ROLES,
   UUIDsEqual,
 } from './validation.js';
 
@@ -161,10 +163,7 @@ export interface SubmitReferralFeedbackResult {
 }
 
 const COORDINATOR_ROLES = new Set([
-  'coordinator',
-  'referral coordinator',
-  'administrator',
-  'association administrator',
+  ...REFERRALS_NOTIFICATION_COORDINATOR_ROLES.map((r) => r.toLowerCase()),
   'system administrator',
   'admin',
   'owner',
@@ -1876,7 +1875,10 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
     fb.OutcomeStatus = request.OutcomeStatus;
     fb.Comments = request.Comments?.trim() || null;
 
-    if (!(await fb.Save())) {
+    const fbSaved = await ReferralsNotificationService.WithManagedScope('feedback', validAssignmentId, () =>
+      fb.Save(),
+    );
+    if (!fbSaved) {
       throw new PersistenceError('Failed to save ReferralFeedback record.');
     }
 
@@ -1886,6 +1888,18 @@ export class ReferralCredentialService extends BaseSingleton<ReferralCredentialS
         contextUser,
         dp,
       );
+
+      await ReferralsNotificationService.NotifyOutcomeOrFeedbackRecorded({
+        kind: 'Feedback',
+        recordId: fb.ID,
+        request: referralRequest,
+        assignmentId: assignment.ID,
+        outcomeStatus: request.OutcomeStatus,
+        rating: request.Rating,
+        submittedByType: derivedSubmittedByType,
+        contextUser,
+        provider: dp,
+      });
 
       return {
         Success: true,

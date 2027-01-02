@@ -8,6 +8,9 @@
       "IconClass": "fa-solid fa-building",
       "DisplayRank": 10,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "a1c94b27-abfa-4394-9f6d-a89a17dbc1b7"
     }
   },
   {
@@ -19,6 +22,9 @@
       "IconClass": "fa-solid fa-gavel",
       "DisplayRank": 20,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "2d83f5c9-d388-4145-810d-299890894b8a"
     }
   },
   {
@@ -30,6 +36,9 @@
       "IconClass": "fa-solid fa-users",
       "DisplayRank": 30,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "fb88656a-683b-4c6a-afbc-410b4ac0bf65"
     }
   },
   {
@@ -41,6 +50,9 @@
       "IconClass": "fa-solid fa-lightbulb",
       "DisplayRank": 40,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "6ecd983f-22aa-4a8c-9891-85bbdf56d4ed"
     }
   },
   {
@@ -52,6 +64,9 @@
       "IconClass": "fa-solid fa-city",
       "DisplayRank": 50,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "acdc7d9b-db29-4d88-8f4c-2902029bef05"
     }
   },
   {
@@ -63,6 +78,9 @@
       "IconClass": "fa-solid fa-cloud",
       "DisplayRank": 60,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "55c8f8c2-d4f7-4a3e-af57-c61467250cd8"
     }
   },
   {
@@ -74,6 +92,9 @@
       "IconClass": "fa-solid fa-shield-halved",
       "DisplayRank": 70,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "0b22fb66-5553-43a9-a746-0a652b7a2949"
     }
   },
   {
@@ -85,6 +106,9 @@
       "IconClass": "fa-solid fa-brain",
       "DisplayRank": 80,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "d2f06df0-b5ac-4b2a-a7df-8e05932a3ef3"
     }
   },
   {
@@ -96,6 +120,9 @@
       "IconClass": "fa-solid fa-database",
       "DisplayRank": 90,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "4ddb1a8b-5213-4851-b084-24d7e022e7f5"
     }
   },
   {
@@ -107,6 +134,9 @@
       "IconClass": "fa-solid fa-diagram-project",
       "DisplayRank": 100,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "69ce0155-fac4-42a4-b21d-69ddf6e102c6"
     }
   },
   {
@@ -118,6 +148,9 @@
       "IconClass": "fa-solid fa-calculator",
       "DisplayRank": 110,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "42ce42d7-c62c-49c6-8bb3-645a65114616"
     }
   },
   {
@@ -129,6 +162,9 @@
       "IconClass": "fa-solid fa-stethoscope",
       "DisplayRank": 120,
       "IsActive": true
+    },
+    "primaryKey": {
+      "ID": "b5dce8b5-f56a-4f96-88ed-114d757e8381"
     }
   }
 ]

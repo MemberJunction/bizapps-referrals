@@ -91,8 +91,10 @@ export async function ensureReferralsWorld(ctx: IntegrationCheckContext): Promis
   const md = new Metadata();
   const rv = new RunView();
 
-  const amithUserId = await resolveUserIdByEmail('amith@bluecypress.io', ctx.User);
-  const robotUserId = await resolveUserIdByEmail('da-robot-tester@bluecypress.io', ctx.User);
+  const primaryProEmail = process.env.REFERRALS_TEST_PRIMARY_USER_EMAIL ?? 'alex.morgan@example.com';
+  const secondaryProEmail = process.env.REFERRALS_TEST_SECONDARY_USER_EMAIL ?? 'test-runner@example.com';
+  const primaryUserId = await resolveUserIdByEmail(primaryProEmail, ctx.User);
+  const secondaryUserId = await resolveUserIdByEmail(secondaryProEmail, ctx.User);
 
   const proSpecs: Array<{
     key: string;
@@ -124,7 +126,7 @@ export async function ensureReferralsWorld(ctx: IntegrationCheckContext): Promis
       proBono: false,
       practiceCodes: ['CORP_MA', 'IP_LAW'],
       jurisdictionCodes: ['US-NY', 'US-DE'],
-      userId: amithUserId,
+      userId: primaryUserId,
     },
     {
       key: 'THORNE',
@@ -140,7 +142,7 @@ export async function ensureReferralsWorld(ctx: IntegrationCheckContext): Promis
       proBono: true,
       practiceCodes: ['COMM_LIT', 'CORP_MA'],
       jurisdictionCodes: ['US-CA', 'US-FED'],
-      userId: robotUserId,
+      userId: secondaryUserId,
     },
     {
       key: 'NAIR',
