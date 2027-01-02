@@ -5,7 +5,7 @@
  * and captures 8 crisp PNGs under docs/images/readme/ with zero console errors.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, statSync, existsSync } from 'node:fs';
+import { mkdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,10 +18,7 @@ mkdirSync(WORK_DIR, { recursive: true });
 
 const BASE_URL = process.env.MJ_EXPLORER_URL ?? 'http://localhost:4207';
 const SESSION = process.env.PW_SESSION ?? 'pod2-pw';
-const PW_BIN = process.env.PLAYWRIGHT_CLI_BIN ??
-  (existsSync('/Users/amith/.nvm/versions/node/v20.20.1/bin/playwright-cli')
-    ? '/Users/amith/.nvm/versions/node/v20.20.1/bin/playwright-cli'
-    : 'playwright-cli');
+const PW_BIN = process.env.PLAYWRIGHT_CLI_BIN ?? process.env.PLAYWRIGHT_CLI_PATH ?? 'playwright-cli';
 
 const args = process.argv.slice(2);
 const SKIP_CHAT_LLM = args.includes('--skip-chat');
